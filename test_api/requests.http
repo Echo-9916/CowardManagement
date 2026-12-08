@@ -1,0 +1,166 @@
+### 众筹管理系统 · 接口冒烟测试
+### 用法：
+###   1. VS Code 安装 REST Client 插件，直接点 Send Request；
+###   2. 或把本文件导入 Apifox / Postman（选 "HTTP" 或 "REST Client" 格式）；
+###   3. 后端未就绪时，把 @host 指向 Mock（见 mock/README.md）。
+
+@host = http://localhost:8080
+@contentType = application/json
+
+### ───────────────── 用户端 ─────────────────
+
+### 1. 登录（演示账号）
+POST {{host}}/api/auth/login
+Content-Type: {{contentType}}
+
+{
+  "email": "lin@backer.com",
+  "password": "123456"
+}
+
+### 2. 注册
+POST {{host}}/api/auth/register
+Content-Type: {{contentType}}
+
+{
+  "username": "张小明",
+  "email": "zhang@example.com",
+  "password": "123456",
+  "verifyCode": "123456"
+}
+
+### 3. 当前用户
+GET {{host}}/api/auth/me
+
+### 4. 项目大厅（按分类 + 完成率筛选，按金额排序）
+GET {{host}}/api/projects?categoryId=1&minSuccessRate=50&sort=amount&pageNum=1&pageSize=9
+
+### 5. 项目详情
+GET {{host}}/api/projects/1
+
+### 6. 签署认购合同（金额需 ≤ 单人限额）
+POST {{host}}/api/contracts/sign
+Content-Type: {{contentType}}
+
+{
+  "projectId": 1,
+  "supportAmount": 10000.00
+}
+
+### 7. 我的认购
+GET {{host}}/api/contracts?pageNum=1&pageSize=10
+
+### 8. 合同详情
+GET {{host}}/api/contracts/2
+
+### 9. 我发起的项目
+GET {{host}}/api/my/projects
+
+### 10. 发布项目（提交后 STATUS = 0）
+POST {{host}}/api/projects
+Content-Type: {{contentType}}
+
+{
+  "title": "校园二手书循环计划",
+  "categoryId": 5,
+  "description": "校内每年毕业季会产生约 2 万册闲置教材，多数被当作废纸处理……",
+  "targetAmount": 60000.00,
+  "limitAmount": 600.00,
+  "deadline": "2027-03-10 23:59:59",
+  "materialsUrl": "IMG|./assets/images/project-01.jpg"
+}
+
+### 11. 重新提交被驳回的项目（STATUS 4 → 0）
+POST {{host}}/api/projects/13/resubmit
+Content-Type: {{contentType}}
+
+{
+  "description": "补充了资金用途说明与商业计划书……"
+}
+
+### 12. 消息会话
+GET {{host}}/api/messages/conversations
+
+### 13. 会话消息
+GET {{host}}/api/messages?peerId=17&projectId=7
+
+### 14. 发送消息
+POST {{host}}/api/messages
+Content-Type: {{contentType}}
+
+{
+  "receiverId": 17,
+  "content": "支持平板，课程按学期更新。"
+}
+
+### 15. 融资统计
+GET {{host}}/api/stats/summary?categoryId=1
+
+### ───────────────── 管理端 ─────────────────
+
+### 16. 工作台概览
+GET {{host}}/api/admin/workbench/overview
+
+### 17. 待审核队列（项目管理接口 + status=0）
+GET {{host}}/api/admin/projects?status=0&sort=createTime&pageNum=1&pageSize=10
+
+### 18. 全平台项目列表（众筹中）
+GET {{host}}/api/admin/projects?status=1&pageNum=1&pageSize=10
+
+### 19. 项目详情（管理端）
+GET {{host}}/api/admin/projects/1041
+
+### 20. 审核通过
+POST {{host}}/api/admin/projects/1041/audit
+Content-Type: {{contentType}}
+
+{
+  "action": "APPROVE",
+  "rejectReason": ""
+}
+
+### 21. 审核驳回（原因必填）
+POST {{host}}/api/admin/projects/1039/audit
+Content-Type: {{contentType}}
+
+{
+  "action": "REJECT",
+  "rejectReason": "材料中缺少商业计划书，请补齐后重新提交。"
+}
+
+### 22. 分类列表（按引用数排序）
+GET {{host}}/api/admin/categories?sort=countDesc&usage=all
+
+### 23. 新增分类
+POST {{host}}/api/admin/categories
+Content-Type: {{contentType}}
+
+{
+  "categoryName": "教育"
+}
+
+### 24. 修改分类（仅无关联项目可改）
+PUT {{host}}/api/admin/categories/7
+Content-Type: {{contentType}}
+
+{
+  "categoryName": "数码"
+}
+
+### 25. 删除分类（仅无关联项目可删）
+DELETE {{host}}/api/admin/categories/7
+
+### 26. 平台统计（近 6 个月）
+GET {{host}}/api/admin/stats/summary?range=6
+
+### 27. 平台统计（近 12 个月）
+GET {{host}}/api/admin/stats/summary?range=12
+
+### 28. 操作日志（默认倒序）
+GET {{host}}/api/admin/logs?pageNum=1&pageSize=10
+
+### 29. 操作日志（只看失败 + 分类管理）
+GET {{host}}/api/admin/logs?module=分类管理&outcome=FAIL&pageNum=1&pageSize=10
+
+### 30. 操作日志（近 30 天 + 关键词）
+GET {{host}}/api/admin/logs?range=30&keyword=审核驳回&pageNum=1&pageSize=10

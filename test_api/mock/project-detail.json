@@ -1,0 +1,37 @@
+{
+  "code": 200,
+  "message": "查询成功",
+  "data": {
+    "projectId": 1,
+    "title": "青禾智能温室控制终端",
+    "description": "青禾把温湿度传感、灌溉阀控和手机端提醒做进一台 300 元级的终端，农户不需要改造大棚电路，插上就能用。目前已在 3 个县域的 60 个大棚完成试点，平均节水 23%、减少病害损失 18%。本轮募集用于模具开模与小批量生产。",
+    "categoryId": 1,
+    "categoryName": "科技",
+    "creatorName": "青禾农业科技",
+    "creatorEmail": "qinghe@creator.com",
+    "targetAmount": 300000.00,
+    "intentAmount": 216500.00,
+    "limitAmount": 5000.00,
+    "successRate": 72.17,
+    "supporterCount": 268,
+    "deadline": "2027-01-18 23:59:59",
+    "daysLeft": 41,
+    "status": 1,
+    "materials": {
+      "images": [
+        "./assets/images/project-01.jpg",
+        "./assets/images/project-03.jpg",
+        "./assets/images/project-07.jpg"
+      ],
+      "videos": [
+        { "url": "./assets/media/5s_video.mp4", "name": "项目宣传片.mp4", "size": "3.4 MB" }
+      ],
+      "docs": [
+        { "format": "PDF", "name": "商业计划书.pdf", "size": "1.2 KB", "url": "./assets/docs/business-plan-demo.pdf" },
+        { "format": "PPTX", "name": "项目演示文稿.pptx", "size": "29 KB", "url": "./assets/docs/pitch-deck-demo.pptx" }
+      ]
+    },
+    "projectCreateTime": "2026-10-08 00:00:00",
+    "projectUpdateTime": "2026-10-09 10:30:00"
+  }
+}

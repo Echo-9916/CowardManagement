@@ -1,0 +1,14 @@
+# 操作系统 / 编辑器
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# 临时文件
+*.tmp
+*.bak
+*.log
+
+# 设计工作台的本地参考截图（原型不引用，仅本地比对用）
+design/admin/refs/

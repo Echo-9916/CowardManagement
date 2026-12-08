@@ -1,0 +1,53 @@
+{
+  "screens": {
+    "index.html": {
+      "original": {
+        "kind": "web",
+        "size": "1440x900"
+      }
+    },
+    "review.html": {
+      "original": {
+        "kind": "web",
+        "size": "1440x900"
+      }
+    },
+    "review-detail.html": {
+      "original": {
+        "kind": "web",
+        "size": "1440x900"
+      }
+    },
+    "projects.html": {
+      "original": {
+        "kind": "web",
+        "size": "1440x900"
+      }
+    },
+    "project-detail.html": {
+      "original": {
+        "kind": "web",
+        "size": "1440x900"
+      }
+    },
+    "categories.html": {
+      "original": {
+        "kind": "web",
+        "size": "1440x900"
+      }
+    },
+    "stats.html": {
+      "original": {
+        "kind": "web",
+        "size": "1440x900"
+      }
+    },
+    "logs.html": {
+      "original": {
+        "kind": "web",
+        "size": "1440x900"
+      }
+    }
+  },
+  "format": "dsh-design-studio/page-settings@1"
+}

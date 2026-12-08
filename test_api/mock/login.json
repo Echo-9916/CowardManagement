@@ -1,0 +1,11 @@
+{
+  "code": 200,
+  "message": "登录成功",
+  "data": {
+    "userId": 1,
+    "username": "林知远",
+    "email": "lin@backer.com",
+    "role": 0,
+    "userCreateTime": "2026-03-12 10:20:00"
+  }
+}
