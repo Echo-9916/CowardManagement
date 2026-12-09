@@ -135,10 +135,7 @@ onMounted(load)
             <tr v-for="log in logs" :key="log.logId">
               <td class="is-muted is-nowrap">{{ formatDateTime(log.opertationTime) }}</td>
               <td class="is-nowrap">{{ log.module }}</td>
-              <td class="is-nowrap">
-                <span>{{ log.bearTitle || '—' }}</span>
-                <span v-if="log.bearId" class="is-muted" style="margin-left: 8px">#{{ log.bearId }}</span>
-              </td>
+              <td class="is-nowrap">{{ log.bearTitle || '—' }}</td>
               <td class="is-nowrap">{{ log.operationTypr }}</td>
               <td>
                 <span class="a-badge" :class="log.outcome === 'SUCCESS' ? 'a-badge--success' : 'a-badge--danger'">
