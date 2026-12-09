@@ -1,0 +1,109 @@
+# 性能测试说明
+
+Apifox 负责接口功能、场景和回归；性能测试单独执行，避免把功能断言和压测混在一起。当前仓库提供一个无第三方依赖的只读压测脚本，并用它得到本地基线。
+
+## 一、测试目标
+
+| 场景 | 目标 |
+|---|---|
+| 项目大厅 / 项目详情 | 验证公开读接口在并发下的响应和错误率 |
+| 融资统计 | 验证统计聚合的开销 |
+| 我的合同 | 验证登录态下个人合同查询 |
+| 管理工作台 / 操作日志 | 验证管理端只读接口 |
+| 登录 | BCrypt 校验是 CPU 密集点，单独压测 |
+| 合同签署 | 验证 Oracle 行锁和 `CURRENT_AMOUNT` 累加，需独立测试数据 |
+| 管理员审核 | 有状态变更，不适合反复压同一项目，建议只做小并发验证 |
+
+## 二、只读基线
+
+执行：
+
+```bash
+node perf/readonly-load.mjs
+```
+
+可用环境变量：
+
+```bash
+BASE_URL=http://localhost:8080 \
+CONCURRENCY=20 \
+ITERATIONS=10 \
+node perf/readonly-load.mjs
+```
+
+脚本会：
+
+1. 分别登录普通用户和管理员。
+2. 对 6 个只读接口各发 `CONCURRENCY × ITERATIONS` 个请求。
+3. 输出平均、P50、P95、P99、RPS、错误率和状态码分布。
+4. 将结果写入 `perf/results/`。
+
+本地一次基线结果见 [baseline-readonly.json](results/baseline-readonly.json)：
+
+| 接口 | 请求数 | 平均 | P95 | P99 | RPS | 错误 |
+|---|---:|---:|---:|---:|---:|---:|
+| 项目大厅 | 200 | 15.4 ms | 27.7 ms | 33.7 ms | 1154.0 | 0 |
+| 项目详情 | 200 | 9.3 ms | 19.9 ms | 22.4 ms | 1984.5 | 0 |
+| 融资统计 | 200 | 13.4 ms | 17.8 ms | 19.2 ms | 1388.5 | 0 |
+| 我的合同 | 200 | 9.7 ms | 12.3 ms | 14.1 ms | 1976.9 | 0 |
+| 管理工作台 | 200 | 23.2 ms | 36.6 ms | 39.9 ms | 816.0 | 0 |
+| 操作日志 | 200 | 10.8 ms | 15.9 ms | 18.5 ms | 1719.8 | 0 |
+
+环境：本机 Spring Boot + Oracle Docker，单实例，20 并发 × 10 轮；这是开发基线，不是生产容量结论。
+
+## 三、建议验收阈值
+
+| 指标 | 只读接口 | 写入接口 |
+|---|---|---|
+| P95 | ≤ 500 ms | ≤ 1000 ms |
+| 错误率 | ≤ 1% | ≤ 1% |
+| 2xx 比例 | ≥ 99% | ≥ 99% |
+| 数据库 | 无持续锁等待、连接池不耗尽 | 观察行锁等待 |
+
+脚本默认在错误率 > 1% 或 P95 > 500 ms 时返回非 0。
+
+## 四、JMeter 对应配置
+
+已提供可直接打开的 [crowdfunding-readonly.jmx](jmeter/crowdfunding-readonly.jmx)：
+
+```bash
+jmeter -n -t perf/jmeter/crowdfunding-readonly.jmx \
+  -l perf/results/jmeter-readonly.jtl \
+  -e -o perf/results/jmeter-html
+```
+
+打开 JMeter GUI 后补充 Aggregate Report / Summary Report 和 JSON 断言即可。计划结构如下：
+
+- 线程组「用户读接口」：20 threads，ramp-up 5s，loop 10。
+- HTTP Cookie Manager。
+- HTTP Request Defaults：`localhost` / `8080`。
+- HTTP Header Manager：`Content-Type: application/json`。
+- 请求顺序：
+  1. `POST /api/auth/login`（`lin@backer.com` / `123456`）
+  2. `GET /api/projects`
+  3. `GET /api/projects/1`
+  4. `GET /api/stats/summary`
+  5. `GET /api/contracts`
+- 线程组「管理读接口」：10 threads，先登录 `zhoumin@admin.com`，再请求 `/api/admin/workbench/overview`、`/api/admin/logs`。
+- 监听器：Aggregate Report、Summary Report；正式报告用 HTML dashboard。
+- 断言：HTTP 200、`$.code == 200`、`$.data` 存在。
+
+脚本和 JMeter 使用同一批 URL、账号和阈值，结果可横向对照。
+
+## 五、写入接口压测
+
+合同签署会修改 `CURRENT_AMOUNT` 并写日志，不能直接对演示库无限压测。建议：
+
+1. 新建专用测试项目（高目标金额、足够单人限额）。
+2. 用多个测试账号登录，每个线程持独立 Cookie。
+3. 只对同一个测试项目签署少量合同，观察 Oracle 行锁等待和 P95。
+4. 压测后执行 `crebas.sql → plsql.sql → demo_projects.sql → verify.sql` 恢复演示数据。
+
+管理员审核是一次性状态流转，不建议作为持续压力接口；只做少量并发验证即可。
+
+## 六、结果解读
+
+- RPS 高不代表生产容量：本地 Oracle、单 JVM、回环网络会显著放大数字。
+- 关注 P95/P99 和错误率，不只看平均值。
+- 登录压测要单独看 CPU；BCrypt 会增加延迟。
+- 写入压测要同时看 Oracle `v$session`、锁等待和连接池指标。

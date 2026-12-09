@@ -27,3 +27,8 @@ backend/uploads/
 
 # Apifox CLI local branch cache
 .apifox/
+
+# 性能测试运行产物
+perf/results/*.jtl
+perf/results/jmeter-html/
+perf/results/readonly-*.json
