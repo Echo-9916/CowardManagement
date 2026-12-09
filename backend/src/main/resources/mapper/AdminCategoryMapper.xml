@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
-<mapper namespace="com.crowdfunding.admin.category.mapper.AdminCategoryMapper">
+<mapper namespace="com.crowdfunding.category.mapper.AdminCategoryMapper">
 
-    <select id="selectCategories" resultType="com.crowdfunding.admin.category.dto.AdminCategoryRow">
+    <select id="selectCategories" resultType="com.crowdfunding.category.dto.AdminCategoryRow">
         SELECT c.CATEGORY_ID AS category_id,
                c.CATEGORY_NAME AS category_name,
                COUNT(p.PROJECT_ID) AS project_count,
@@ -27,7 +27,7 @@
         </choose>
     </select>
 
-    <select id="selectById" resultType="com.crowdfunding.admin.category.dto.AdminCategoryRow">
+    <select id="selectById" resultType="com.crowdfunding.category.dto.AdminCategoryRow">
         SELECT c.CATEGORY_ID AS category_id,
                c.CATEGORY_NAME AS category_name,
                (SELECT COUNT(*) FROM CROWD_PROJECT p WHERE p.CATEGORY_ID = c.CATEGORY_ID) AS project_count,

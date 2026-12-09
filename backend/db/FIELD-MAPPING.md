@@ -318,7 +318,7 @@ DOC|WAV|项目介绍音频.wav|32 KB|./assets/media/intro-demo.wav
 - `design/client/data.js`：用户端页面投影，字段名与列名对应关系见文件内行内注释。
 - `design/admin/admin-data.js`：管理员端投影，`ADMIN_PROJECTS` ↔ `CROWD_PROJECT`、`ADMIN_CATEGORIES` ↔ `PROJECT_CATEGORY`、`ADMIN_ACTIVITY` ↔ `OPERATION_LOG`。
 
-> 早期另有一份 `seed.sql` 专门做校验 fixture，已合并进本文件：两者的差异只在「已筹金额是否等于合同合计」，而演示数据需要在页面上显示历史累计值，因此该项校验随合并一并取消。
+> 早期另有一份 `seed.sql` 专门做校验 fixture，已合并进本文件：两者的差异只在「意向认购金额是否等于合同合计」，而演示数据需要在页面上显示历史累计值，因此该项校验随合并一并取消。
 
 ---
 

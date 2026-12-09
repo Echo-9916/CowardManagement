@@ -360,11 +360,11 @@ async function checkAdmin() {
   if (
     page.status !== 200 ||
     !page.text.includes('id="admin-app"') ||
-    !page.text.includes('/src/admin/main.js')
+    !page.text.includes('/src/admin.js')
   ) {
     throw new Error(`管理端入口异常：HTTP ${page.status}`)
   }
-  pass('管理端 / 页面入口', 'HTTP 200，Vue 入口 /src/admin/main.js')
+  pass('管理端 / 页面入口', 'HTTP 200，Vue 入口 /src/admin.js')
 
   const normal = await loginCookie()
   const forbidden = await request(`${FRONTEND}/api/admin/projects`, {

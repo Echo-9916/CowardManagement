@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
-<mapper namespace="com.crowdfunding.admin.stats.mapper.AdminStatsMapper">
+<mapper namespace="com.crowdfunding.stats.mapper.AdminStatsMapper">
 
-    <select id="selectProjects" resultType="com.crowdfunding.admin.stats.dto.AdminStatsRow">
+    <select id="selectProjects" resultType="com.crowdfunding.stats.dto.AdminStatsRow">
         SELECT p.PROJECT_ID AS project_id,
                p.CATEGORY_ID AS category_id,
                c.CATEGORY_NAME AS category_name,

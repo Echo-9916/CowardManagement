@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
-<mapper namespace="com.crowdfunding.admin.project.mapper.AdminProjectMapper">
+<mapper namespace="com.crowdfunding.project.mapper.AdminProjectMapper">
 
     <sql id="projectColumns">
         p.PROJECT_ID AS project_id,
@@ -50,7 +50,7 @@
         <include refid="projectFilters"/>
     </select>
 
-    <select id="selectProjects" resultType="com.crowdfunding.admin.project.dto.AdminProjectRow">
+    <select id="selectProjects" resultType="com.crowdfunding.project.dto.AdminProjectRow">
         SELECT <include refid="projectColumns"/>
         <include refid="projectFilters"/>
         <choose>
@@ -60,7 +60,7 @@
         OFFSET #{offset} ROWS FETCH NEXT #{pageSize} ROWS ONLY
     </select>
 
-    <select id="selectProjectById" resultType="com.crowdfunding.admin.project.dto.AdminProjectRow">
+    <select id="selectProjectById" resultType="com.crowdfunding.project.dto.AdminProjectRow">
         SELECT <include refid="projectColumns"/>
         FROM CROWD_PROJECT p
         JOIN PROJECT_CATEGORY c ON c.CATEGORY_ID = p.CATEGORY_ID

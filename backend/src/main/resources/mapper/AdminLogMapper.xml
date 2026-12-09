@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
-<mapper namespace="com.crowdfunding.admin.log.mapper.AdminLogMapper">
+<mapper namespace="com.crowdfunding.log.mapper.AdminLogMapper">
 
     <sql id="filters">
         FROM OPERATION_LOG
@@ -34,7 +34,7 @@
         <include refid="filters"/>
     </select>
 
-    <select id="selectLogs" resultType="com.crowdfunding.admin.log.dto.AdminLogRow">
+    <select id="selectLogs" resultType="com.crowdfunding.log.dto.AdminLogRow">
         SELECT LOG_ID AS log_id,
                OPTERATION_TIME AS opertation_time,
                MODULE AS module,

@@ -2,9 +2,9 @@
 import { computed, onMounted, provide, ref } from 'vue'
 import { useRoute } from 'vue-router'
 import api from './api'
-import AccountModal from './components/AccountModal.vue'
-import SiteFooter from './components/SiteFooter.vue'
-import SiteHeader from './components/SiteHeader.vue'
+import AccountModal from './components/client/AccountModal.vue'
+import SiteFooter from './components/client/SiteFooter.vue'
+import SiteHeader from './components/client/SiteHeader.vue'
 
 const route = useRoute()
 const user = ref(null)

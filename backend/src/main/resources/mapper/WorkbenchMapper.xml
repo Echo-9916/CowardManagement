@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
-<mapper namespace="com.crowdfunding.admin.workbench.mapper.WorkbenchMapper">
+<mapper namespace="com.crowdfunding.workbench.mapper.WorkbenchMapper">
 
-    <select id="selectKpi" resultType="com.crowdfunding.admin.workbench.dto.WorkbenchKpiRow">
+    <select id="selectKpi" resultType="com.crowdfunding.workbench.dto.WorkbenchKpiRow">
         SELECT (SELECT COUNT(*) FROM CROWD_PROJECT WHERE STATUS = 0) AS pending_count,
                (SELECT NVL(CEIL(MAX(SYSDATE - CAST(PROJECT_CREATE_TIME AS DATE)) * 24), 0)
                   FROM CROWD_PROJECT WHERE STATUS = 0) AS longest_wait_hours,
@@ -14,7 +14,7 @@
         FROM DUAL
     </select>
 
-    <select id="selectPassRate7d" resultType="com.crowdfunding.admin.workbench.dto.PassRateRow">
+    <select id="selectPassRate7d" resultType="com.crowdfunding.workbench.dto.PassRateRow">
         SELECT COUNT(CASE WHEN OPERATION_RESULT LIKE '成功%' THEN 1 END) AS success_count,
                COUNT(*) AS total_count
         FROM OPERATION_LOG
@@ -22,7 +22,7 @@
           AND OPTERATION_TIME &gt;= SYSDATE - 7
     </select>
 
-    <select id="selectQueue" resultType="com.crowdfunding.admin.workbench.dto.QueueRow">
+    <select id="selectQueue" resultType="com.crowdfunding.workbench.dto.QueueRow">
         SELECT p.PROJECT_ID AS project_id,
                p.TITLE AS title,
                c.CATEGORY_NAME AS category_name,
@@ -37,7 +37,7 @@
         ORDER BY p.PROJECT_CREATE_TIME ASC
     </select>
 
-    <select id="selectRecentLogs" resultType="com.crowdfunding.admin.workbench.vo.WorkbenchVO$RecentLogVO">
+    <select id="selectRecentLogs" resultType="com.crowdfunding.workbench.vo.WorkbenchVO$RecentLogVO">
         SELECT LOG_ID AS log_id,
                OPTERATION_TIME AS opertation_time,
                MODULE AS module,
@@ -48,7 +48,7 @@
         FETCH FIRST #{limit} ROWS ONLY
     </select>
 
-    <select id="selectDailyIntents" resultType="com.crowdfunding.admin.workbench.dto.DailyIntentRow">
+    <select id="selectDailyIntents" resultType="com.crowdfunding.workbench.dto.DailyIntentRow">
         SELECT TRUNC(SIGN_TIME) AS day,
                SUM(SUPPORT_AMOUNT) AS amount
         FROM FUNDING_CONTRACT
