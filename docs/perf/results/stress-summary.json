@@ -1,0 +1,87 @@
+{
+  "generatedAt": "2026-12-09T05:26:31.484Z",
+  "tool": "Apache JMeter 5.5",
+  "java": "Temurin 21",
+  "baseUrl": "http://localhost:8080",
+  "adminThreads": 10,
+  "results": [
+    {
+      "threads": 50,
+      "loops": 10,
+      "requests": 2260,
+      "errors": 0,
+      "errorRate": 0,
+      "rps": 227.82258064516128,
+      "avgMs": 4.98716814159292,
+      "p95Ms": 9,
+      "p99Ms": 52,
+      "maxMs": 84,
+      "durationSeconds": 9.92
+    },
+    {
+      "threads": 100,
+      "loops": 10,
+      "requests": 4310,
+      "errors": 0,
+      "errorRate": 0,
+      "rps": 429.9680766161213,
+      "avgMs": 4.324593967517401,
+      "p95Ms": 7,
+      "p99Ms": 52,
+      "maxMs": 82,
+      "durationSeconds": 10.024
+    },
+    {
+      "threads": 200,
+      "loops": 10,
+      "requests": 8410,
+      "errors": 0,
+      "errorRate": 0,
+      "rps": 838.150289017341,
+      "avgMs": 4.764209274673008,
+      "p95Ms": 8,
+      "p99Ms": 56,
+      "maxMs": 82,
+      "durationSeconds": 10.034
+    },
+    {
+      "threads": 500,
+      "loops": 5,
+      "requests": 10610,
+      "errors": 0,
+      "errorRate": 0,
+      "rps": 706.4855506725263,
+      "avgMs": 5.508388312912347,
+      "p95Ms": 9,
+      "p99Ms": 57,
+      "maxMs": 80,
+      "durationSeconds": 15.018
+    },
+    {
+      "threads": 1000,
+      "loops": 3,
+      "requests": 13070,
+      "errors": 0,
+      "errorRate": 0,
+      "rps": 871.1591015130307,
+      "avgMs": 7.663351185921958,
+      "p95Ms": 56,
+      "p99Ms": 61,
+      "maxMs": 97,
+      "durationSeconds": 15.003
+    },
+    {
+      "threads": 2000,
+      "loops": 2,
+      "requests": 18050,
+      "errors": 0,
+      "errorRate": 0,
+      "rps": 601.8070883206082,
+      "avgMs": 9.598227146814404,
+      "p95Ms": 58,
+      "p99Ms": 62,
+      "maxMs": 100,
+      "durationSeconds": 29.993
+    }
+  ]
+}

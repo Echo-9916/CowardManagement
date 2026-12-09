@@ -105,6 +105,35 @@ JMeter 本次结果（20 用户线程 × 10 轮 + 10 管理线程 × 10 轮）�
 HTML 报告：`docs/perf/results/jmeter-html/index.html`。
 
 
+## 四之一、压力递增测试
+
+20 并发 × 10 轮只是基线，不足以观察抗压能力。JMeter 计划已参数化，可逐级提高并发：
+
+```bash
+jmeter -n -t docs/perf/jmeter/crowdfunding-readonly.jmx   -Jthreads=1000   -JadminThreads=10   -Jloops=3   -Jramp=15   -l docs/perf/results/stress/stress-1000.jtl   -e -o docs/perf/results/stress/html-1000
+```
+
+本次实测曲线（管理端固定 10 线程，用户端线程递增）：
+
+| 用户线程 | 轮数 | 请求数 | RPS | P95 | P99 | 错误 |
+|---:|---:|---:|---:|---:|---:|---:|
+| 50 | 10 | 2,260 | 227.8 | 9 ms | 52 ms | 0 |
+| 100 | 10 | 4,310 | 430.0 | 7 ms | 52 ms | 0 |
+| 200 | 10 | 8,410 | 838.2 | 8 ms | 56 ms | 0 |
+| 500 | 5 | 10,610 | 706.5 | 9 ms | 57 ms | 0 |
+| 1,000 | 3 | 13,070 | 871.2 | 56 ms | 61 ms | 0 |
+| 2,000 | 2 | 18,050 | 601.8 | 58 ms | 62 ms | 0 |
+
+说明：
+
+- 1,000 / 2,000 线程时 P95 从个位数上升到约 56–58 ms，但错误率仍为 0。
+- 轮数不同，RPS 不能直接横向比较；这里主要观察同一批接口在并发上升时的延迟和错误。
+- 2,000 线程时吞吐下降，可能是 JMeter 单机线程调度/客户端瓶颈，而不是后端已经饱和。
+- 当前只读链路在本地单实例上仍未压出错误；如需找饱和点，继续提高到 5,000 线程或改用多台 JMeter 压测机，并做 30 分钟 soak。
+- 登录接口包含 BCrypt，单次约 54–74 ms，是比普通读接口更明显的 CPU 热点。
+
+结果文件：[stress-summary.json](results/stress-summary.json)。
+
 ## 五、写入接口压测
 
 合同签署会修改 `CURRENT_AMOUNT` 并写日志，不能直接对演示库无限压测。建议：
