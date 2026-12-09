@@ -1,7 +1,7 @@
 {
   "name": "审核列表：状态类型错误",
   "categoryId": 15131410,
-  "apiDetailId": 546345869,
+  "apiDetailId": 546609143,
   "method": "get",
   "path": "/api/admin/projects",
   "parameters": {

@@ -1,7 +1,7 @@
 {
   "name": "登录成功",
   "categoryId": 15131409,
-  "apiDetailId": 546345853,
+  "apiDetailId": 546609127,
   "method": "post",
   "path": "/api/auth/login",
   "parameters": {

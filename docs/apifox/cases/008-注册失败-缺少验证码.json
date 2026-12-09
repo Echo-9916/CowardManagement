@@ -1,7 +1,7 @@
 {
   "name": "注册失败：缺少验证码",
   "categoryId": 15131410,
-  "apiDetailId": 546345854,
+  "apiDetailId": 546609128,
   "method": "post",
   "path": "/api/auth/register",
   "parameters": {

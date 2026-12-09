@@ -1,7 +1,7 @@
 {
   "name": "注册失败：用户名仅 1 个字符",
   "categoryId": 15131411,
-  "apiDetailId": 546345854,
+  "apiDetailId": 546609128,
   "method": "post",
   "path": "/api/auth/register",
   "parameters": {

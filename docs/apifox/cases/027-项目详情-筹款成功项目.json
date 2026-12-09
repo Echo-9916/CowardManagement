@@ -1,7 +1,7 @@
 {
   "name": "项目详情：筹款成功项目",
   "categoryId": 15131409,
-  "apiDetailId": 546345859,
+  "apiDetailId": 546609133,
   "method": "get",
   "path": "/api/projects/{id}",
   "parameters": {

@@ -1,7 +1,7 @@
 {
   "name": "签署合同：项目非众筹中",
   "categoryId": 15131410,
-  "apiDetailId": 546345863,
+  "apiDetailId": 546609137,
   "method": "post",
   "path": "/api/contracts/sign",
   "parameters": {

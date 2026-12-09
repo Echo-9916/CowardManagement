@@ -1,7 +1,7 @@
 {
   "name": "我的项目：未登录",
   "categoryId": 15131412,
-  "apiDetailId": 546345862,
+  "apiDetailId": 546609136,
   "method": "get",
   "path": "/api/my/projects",
   "parameters": {

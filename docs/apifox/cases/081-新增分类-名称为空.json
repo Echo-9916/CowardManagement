@@ -1,7 +1,7 @@
 {
   "name": "新增分类：名称为空",
   "categoryId": 15131411,
-  "apiDetailId": 546345873,
+  "apiDetailId": 546609147,
   "method": "post",
   "path": "/api/admin/categories",
   "parameters": {

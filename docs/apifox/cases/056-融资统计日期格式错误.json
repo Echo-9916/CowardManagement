@@ -1,7 +1,7 @@
 {
   "name": "融资统计日期格式错误",
   "categoryId": 15131410,
-  "apiDetailId": 546345866,
+  "apiDetailId": 546609140,
   "method": "get",
   "path": "/api/stats/summary",
   "parameters": {

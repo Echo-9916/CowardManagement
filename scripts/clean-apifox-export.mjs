@@ -45,16 +45,18 @@ data.schemaCollection = dedupeByName((data.schemaCollection || []).map((root) =>
 })))
 for (const root of data.schemaCollection) root.items = dedupeByName(root.items)
 
-// The native export currently omits single test-case definitions; keep the suite importable.
+// Keep the suite groups; dedupe their references without dropping the single-case group.
 for (const root of data.testSuiteCollection || []) {
   for (const suite of root.items || []) {
-    suite.items = (suite.items || []).filter((group) => group.type !== 'STATIC_TEST_CASE')
-    for (const group of suite.items) {
+    for (const group of suite.items || []) {
+      if (group.type === 'STATIC_TEST_CASE') {
+        group.testCases = (group.testCases || []).filter((item, index, all) => all.findIndex((x) => x.id === item.id) === index)
+      }
       if (group.type === 'STATIC_TEST_SCENARIO') {
         group.testScenarios = (group.testScenarios || []).filter((item, index, all) => all.findIndex((x) => x.id === item.id) === index)
       }
     }
-    suite.description = '只读场景回归；单接口用例见 docs/apifox/cases/。'
+    suite.description = '92 个单接口用例 + 2 条只读场景。'
   }
 }
 writeFileSync(file, `${JSON.stringify(data, null, 2)}\n`)

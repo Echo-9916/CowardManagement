@@ -1,7 +1,7 @@
 {
   "name": "审核项目：普通用户",
   "categoryId": 15131412,
-  "apiDetailId": 546345871,
+  "apiDetailId": 546609145,
   "method": "post",
   "path": "/api/admin/projects/{id}/audit",
   "parameters": {

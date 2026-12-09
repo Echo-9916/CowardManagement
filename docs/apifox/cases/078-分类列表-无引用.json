@@ -1,7 +1,7 @@
 {
   "name": "分类列表：无引用",
   "categoryId": 15131411,
-  "apiDetailId": 546345872,
+  "apiDetailId": 546609146,
   "method": "get",
   "path": "/api/admin/categories",
   "parameters": {

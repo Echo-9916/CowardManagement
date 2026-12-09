@@ -1,7 +1,7 @@
 {
   "name": "修改分类：有引用",
   "categoryId": 15131410,
-  "apiDetailId": 546345874,
+  "apiDetailId": 546609148,
   "method": "put",
   "path": "/api/admin/categories/{id}",
   "parameters": {

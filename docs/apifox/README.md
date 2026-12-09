@@ -7,14 +7,14 @@
 | 项         | 值                                              |
 | ---------- | ----------------------------------------------- |
 | 项目名     | 双创众筹管理系统接口测试                        |
-| 项目 ID    | `9131724`                                     |
-| 编辑分支   | `ai/20261209-from-main-ai-crowdfunding-tests` |
-| 环境       | 本地联调（`50982638`）                        |
+| 项目 ID    | `9134096`                                     |
+| 编辑分支   | `ai/20261209-from-main-full-cases` |
+| 环境       | 本地联调（`50999216`）                        |
 | Base URL   | `http://localhost:8080`                       |
 | 管理员账号 | `zhoumin@admin.com` / `123456`              |
 | 用户账号   | `lin@backer.com` / `123456`                 |
 
-> AI 分支尚未合并回主分支；确认资产无误后，在 Apifox 中发起合并或让 CLI 执行合并。
+> 单接口测试用例目前保存在 AI 分支 `ai/20261209-from-main-full-cases`；Apifox 原生导出不会携带单接口用例定义，导入文件后请切换到该 AI 分支查看/运行，或在确认后合并回 main。
 >
 > 导入前请使用干净项目，或先删除目标项目中已有的同名目录/接口；导入到已有同名资源会再次产生重复目录。
 
@@ -23,7 +23,7 @@
 | 文件/目录                      | 内容                                                        |
 | ------------------------------ | ----------------------------------------------------------- |
 | `openapi.json`               | OpenAPI 3.0.3 接口定义，25 个接口、22 个路径、31 个数据模型 |
-| `crowdfunding.apifox.json`   | 已清理重复目录的原生导出：1 个模块、12 个目录、25 个接口、53 条调试用例、2 条场景、31 个数据模型 |
+| `crowdfunding.apifox.json`   | 已清理重复目录的原生导出：25 个接口、53 条调试用例、2 条场景、31 个数据模型；不含单接口测试用例定义 |
 | `cases/`                     | 92 个单接口用例的 `test-case-create` 载荷，均包含三层断言 |
 | `suites/full-suite.json`     | 全量回归套件定义（92 个用例 + 2 条场景）                    |
 | `test-data/`                 | 账号、项目、合同 CSV 测试数据                               |
@@ -47,7 +47,7 @@ apifox import --project <目标项目ID> --format apifox \
   --module-import-mode match-name
 ```
 
-原生文件已通过 `scripts/clean-apifox-export.mjs` 清理重复目录；包含接口、调试用例、两条场景和数据模型。单接口测试用例定义以 `cases/` 源文件为准，建议导入到干净项目。
+原生文件已通过 `scripts/clean-apifox-export.mjs` 清理重复目录；包含接口、调试用例、两条场景和数据模型。**Apifox 原生导出不会携带单接口测试用例**，92 个用例需在 AI 分支中查看，或使用 `cases/` 中的载荷重新创建。
 
 ### 方式 B：导入 OpenAPI 后创建单接口用例
 
@@ -60,7 +60,7 @@ apifox test-case create --project <目标项目ID> \
   --file docs/apifox/cases/001-登录成功.json
 ```
 
-> `cases/` 中的 `apiDetailId` 对应本次项目 `9131724` 的接口 ID；导入到其他项目后需按新接口 ID 更新。
+> `cases/` 中的 `apiDetailId` 对应本次项目 `9134096` 的接口 ID；导入到其他项目后需按新接口 ID 更新。
 
 ## 四、单接口用例（92 个）
 
@@ -116,17 +116,17 @@ apifox test-case create --project <目标项目ID> \
 
 ## 六、测试套件
 
-套件：`双创众筹系统全量接口回归`（ID `47030`）
+套件：`双创众筹系统全量接口回归`（ID `47161`）
 
-Apifox 项目内包含 92 个单接口用例和 2 条只读场景；本地执行退出码 0。原生导出文件因当前导出限制，保留场景组；单接口用例定义以 `cases/` 源文件为准。
+Apifox 项目 AI 分支内包含 92 个单接口用例和 2 条只读场景；本地执行退出码 0。原生导出文件因 Apifox 导出限制不包含单接口用例定义，需切换到 AI 分支查看。
 
 运行：
 
 ```bash
-apifox test-suite run 47030 \
-  --project 9131724 \
-  --branch ai/20261209-from-main-ai-crowdfunding-tests \
-  --environment 50982638 \
+apifox test-suite run 47161 \
+  --project 9134096 \
+  --branch ai/20261209-from-main-full-cases \
+  --environment 50999216 \
   --reporters cli,json,junit \
   --out-dir ./apifox-reports
 ```
@@ -145,9 +145,9 @@ CSV 可直接作为 Apifox 迭代运行数据：
 
 ```bash
 apifox test-case run 440238490 \
-  --project 9131724 \
-  --branch ai/20261209-from-main-ai-crowdfunding-tests \
-  --environment 50982638 \
+  --project 9134096 \
+  --branch ai/20261209-from-main-full-cases \
+  --environment 50999216 \
   --iteration-data docs/apifox/test-data/accounts.csv
 ```
 
