@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-09T05:34:34.758Z",
+  "generatedAt": "2026-12-09T05:37:33.097Z",
   "tool": "Apache JMeter 5.5",
   "java": "Temurin 21",
   "baseUrl": "http://localhost:8080",
@@ -95,6 +95,19 @@
       "p99Ms": 553,
       "maxMs": 1390,
       "durationSeconds": 30.046
+    },
+    {
+      "threads": 10000,
+      "loops": 1,
+      "requests": 50030,
+      "errors": 0,
+      "errorRate": 0,
+      "rps": 833.9306252396112,
+      "avgMs": 36.27585448730762,
+      "p95Ms": 161,
+      "p99Ms": 363,
+      "maxMs": 1140,
+      "durationSeconds": 59.993
     }
   ]
 }
