@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.crowdfunding.admin.project.mapper.AdminProjectMapper">
+
+    <sql id="projectColumns">
+        p.PROJECT_ID AS project_id,
+        p.TITLE AS title,
+        p.USER_ID AS user_id,
+        u.USERNAME AS creator_name,
+        u.EMAIL AS creator_email,
+        p.CATEGORY_ID AS category_id,
+        c.CATEGORY_NAME AS category_name,
+        DBMS_LOB.SUBSTR(p.DESCRIPTION, 1000, 1) AS description,
+        p.TARGET_AMOUNT AS target_amount,
+        p.CURRENT_AMOUNT AS intent_amount,
+        p.LIMIT_AMOUNT AS limit_amount,
+        NVL(ROUND(p.CURRENT_AMOUNT / NULLIF(p.TARGET_AMOUNT, 0) * 100, 2), 0) AS success_rate,
+        (SELECT COUNT(*) FROM FUNDING_CONTRACT f WHERE f.PROJECT_ID = p.PROJECT_ID) AS supporter_count,
+        p.DEADLINE AS deadline,
+        CEIL(CAST(p.DEADLINE AS DATE) - SYSDATE) AS days_left,
+        p.STATUS AS status,
+        p.REJECT_REASON AS reject_reason,
+        p.MATERIALS_URL AS materials_url,
+        p.PROJECT_CREATE_TIME AS project_create_time,
+        p.PROJECT_UPDATE_TIME AS project_update_time
+    </sql>
+
+    <sql id="projectFilters">
+        FROM CROWD_PROJECT p
+        JOIN PROJECT_CATEGORY c ON c.CATEGORY_ID = p.CATEGORY_ID
+        JOIN USER_INFO u ON u.USER_ID = p.USER_ID
+        <where>
+            <if test="q.status != null">
+                AND p.STATUS = #{q.status}
+            </if>
+            <if test="q.categoryId != null">
+                AND p.CATEGORY_ID = #{q.categoryId}
+            </if>
+            <if test="q.keyword != null and q.keyword != ''">
+                AND (p.TITLE LIKE '%' || #{q.keyword} || '%'
+                     OR u.USERNAME LIKE '%' || #{q.keyword} || '%'
+                     OR TO_CHAR(p.PROJECT_ID) LIKE '%' || #{q.keyword} || '%')
+            </if>
+        </where>
+    </sql>
+
+    <select id="countProjects" resultType="long">
+        SELECT COUNT(*)
+        <include refid="projectFilters"/>
+    </select>
+
+    <select id="selectProjects" resultType="com.crowdfunding.admin.project.dto.AdminProjectRow">
+        SELECT <include refid="projectColumns"/>
+        <include refid="projectFilters"/>
+        <choose>
+            <when test="q.sort == 'deadline'">ORDER BY p.DEADLINE ASC</when>
+            <otherwise>ORDER BY p.PROJECT_CREATE_TIME DESC</otherwise>
+        </choose>
+        OFFSET #{offset} ROWS FETCH NEXT #{pageSize} ROWS ONLY
+    </select>
+
+    <select id="selectProjectById" resultType="com.crowdfunding.admin.project.dto.AdminProjectRow">
+        SELECT <include refid="projectColumns"/>
+        FROM CROWD_PROJECT p
+        JOIN PROJECT_CATEGORY c ON c.CATEGORY_ID = p.CATEGORY_ID
+        JOIN USER_INFO u ON u.USER_ID = p.USER_ID
+        WHERE p.PROJECT_ID = #{id}
+    </select>
+</mapper>

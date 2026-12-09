@@ -259,7 +259,7 @@ index.html#hall ──卡片──▶ project.html?id=N ──参与支持──
 
 **提交结果**：确认声明后不跳转页面，弹出与合同签署同款的提示弹窗——「已提交，等待审核」+「5 秒后返回项目大厅」倒计时，两个按钮：「再发布一个」（清空表单留在本页）与「返回项目大厅」（立即跳转）。倒计时结束自动回大厅。
 
-**数据**：表单字段与 `CROWD_PROJECT` 列一一对应，提交即 `STATUS = 0`，映射见 `db_sql/FIELD-MAPPING.md` 第 2.7 节。
+**数据**：表单字段与 `CROWD_PROJECT` 列一一对应，提交即 `STATUS = 0`，映射见 `backend/db/FIELD-MAPPING.md` 第 2.7 节。
 
 ## 八、融资统计 `stats.html`
 
@@ -275,12 +275,12 @@ index.html#hall ──卡片──▶ project.html?id=N ──参与支持──
 
 > 用户视角与管理员视角的分工：本页给普通用户做「投哪个」的决策参考；平台维度的总量趋势、分类金额构成属于运营看板，留给管理后台的统计模块（另建页面）。
 
-四个维度与 SQL 的对应见 `db_sql/FIELD-MAPPING.md` 第 2.8 节。
+四个维度与 SQL 的对应见 `backend/db/FIELD-MAPPING.md` 第 2.8 节。
 
 ## 九、交互与数据流
 
 - 所有项目数据来自 `data.js` 的同一份数组，首页 / 详情 / 合同三页共享，改一处三页同步。
-- **数据与数据库**：`data.js` 是数据库表在页面侧的投影，字段与列一一对应。封面 / 图集 / 视频 / 材料都来自 `CROWD_PROJECT.MATERIALS_URL`（多行编码，解析见 `parseMaterialsUrl()`）；已认购人数、完成率、剩余天数、金额「万」文案均为派生值。完整映射见 `db_sql/FIELD-MAPPING.md`，与页面一一对应的演示数据见 `db_sql/demo_projects.sql`。
+- **数据与数据库**：`data.js` 是数据库表在页面侧的投影，字段与列一一对应。封面 / 图集 / 视频 / 材料都来自 `CROWD_PROJECT.MATERIALS_URL`（多行编码，解析见 `parseMaterialsUrl()`）；已认购人数、完成率、剩余天数、金额「万」文案均为派生值。完整映射见 `backend/db/FIELD-MAPPING.md`，与页面一一对应的演示数据见 `backend/db/demo_projects.sql`。
 - 签署状态存在浏览器本地（键 `crowd:signed:<项目ID>`），详情页据此决定「参与支持 / 已支持」；URL 上的 `signed=1` 作为换环境时的兜底。
 - 筛选、搜索、分页都是前端内存计算，不请求接口。
 - 未开发的入口（参与支付）统一为演示态：按压反馈或 toast；管理后台是独立的一套原型，见 design/admin/。

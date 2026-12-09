@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.crowdfunding.contract.mapper.ContractMapper">
+
+    <select id="selectProjectForSign" resultType="com.crowdfunding.contract.dto.ProjectForSignRow">
+        SELECT p.PROJECT_ID AS project_id,
+               p.TITLE AS title,
+               p.LIMIT_AMOUNT AS limit_amount,
+               p.STATUS AS status,
+               u.USERNAME AS creator_name,
+               u.EMAIL AS creator_email
+        FROM CROWD_PROJECT p
+        JOIN USER_INFO u ON u.USER_ID = p.USER_ID
+        WHERE p.PROJECT_ID = #{projectId}
+    </select>
+
+    <select id="selectSummary" resultType="com.crowdfunding.contract.dto.ContractSummaryRow">
+        SELECT COUNT(*) AS contract_count,
+               NVL(SUM(SUPPORT_AMOUNT), 0) AS total_amount
+        FROM FUNDING_CONTRACT
+        WHERE USER_ID = #{userId}
+    </select>
+
+    <select id="selectContracts" resultType="com.crowdfunding.contract.dto.ContractListRow">
+        SELECT c.CONTRACT_ID AS contract_id,
+               c.CONTRACT_NO AS contract_no,
+               c.PROJECT_ID AS project_id,
+               p.TITLE AS project_title,
+               p.MATERIALS_URL AS materials_url,
+               c.SUPPORT_AMOUNT AS support_amount,
+               c.SIGN_TIME AS sign_time
+        FROM FUNDING_CONTRACT c
+        JOIN CROWD_PROJECT p ON p.PROJECT_ID = c.PROJECT_ID
+        WHERE c.USER_ID = #{userId}
+        ORDER BY c.SIGN_TIME DESC
+        OFFSET #{offset} ROWS FETCH NEXT #{pageSize} ROWS ONLY
+    </select>
+
+    <select id="selectContractDetail" resultType="com.crowdfunding.contract.dto.ContractDetailRow">
+        SELECT c.CONTRACT_ID AS contract_id,
+               c.CONTRACT_NO AS contract_no,
+               c.PROJECT_ID AS project_id,
+               p.TITLE AS project_title,
+               p.TARGET_AMOUNT AS target_amount,
+               cu.USERNAME AS creator_name,
+               cu.EMAIL AS creator_email,
+               c.USER_ID AS user_id,
+               iu.USERNAME AS investor_name,
+               iu.EMAIL AS investor_email,
+               c.SUPPORT_AMOUNT AS support_amount,
+               c.AMOUNT_UPPER AS amount_upper,
+               c.SIGN_TIME AS sign_time,
+               p.PROJECT_CREATE_TIME AS project_create_time
+        FROM FUNDING_CONTRACT c
+        JOIN CROWD_PROJECT p ON p.PROJECT_ID = c.PROJECT_ID
+        JOIN USER_INFO cu ON cu.USER_ID = p.USER_ID
+        JOIN USER_INFO iu ON iu.USER_ID = c.USER_ID
+        WHERE c.CONTRACT_ID = #{contractId}
+    </select>
+</mapper>

@@ -12,3 +12,15 @@ desktop.ini
 
 # 设计工作台的本地参考截图（原型不引用，仅本地比对用）
 design/admin/refs/
+
+# 前后端构建产物 / 依赖
+backend/target/
+frontend/node_modules/
+frontend/dist/
+
+# Superpowers 执行台账
+.superpowers/
+
+# 后台上传的演示文件
+uploads/
+backend/uploads/

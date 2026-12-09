@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.crowdfunding.admin.log.mapper.AdminLogMapper">
+
+    <sql id="filters">
+        FROM OPERATION_LOG
+        <where>
+            <if test="q.module != null and q.module != ''">
+                AND MODULE = #{q.module}
+            </if>
+            <if test="q.operationTypr != null and q.operationTypr != ''">
+                AND OPERATION_TYPR = #{q.operationTypr}
+            </if>
+            <if test="q.outcome == 'SUCCESS'">
+                AND OPERATION_RESULT LIKE '成功%'
+            </if>
+            <if test="q.outcome == 'FAIL'">
+                AND OPERATION_RESULT LIKE '失败%'
+            </if>
+            <if test="q.range != null">
+                AND OPTERATION_TIME &gt;= SYSDATE - #{q.range}
+            </if>
+            <if test="q.keyword != null and q.keyword != ''">
+                AND (OPERATION_TYPR LIKE '%' || #{q.keyword} || '%'
+                     OR OPERATION_RESULT LIKE '%' || #{q.keyword} || '%'
+                     OR TO_CHAR(OPTERATION_TIME, 'YYYY-MM-DD HH24:MI:SS') LIKE '%' || #{q.keyword} || '%')
+            </if>
+        </where>
+    </sql>
+
+    <select id="countLogs" resultType="long">
+        SELECT COUNT(*)
+        <include refid="filters"/>
+    </select>
+
+    <select id="selectLogs" resultType="com.crowdfunding.admin.log.dto.AdminLogRow">
+        SELECT LOG_ID AS log_id,
+               OPTERATION_TIME AS opertation_time,
+               MODULE AS module,
+               OPERATION_TYPR AS operation_typr,
+               OPERATION_RESULT AS operation_result
+        <include refid="filters"/>
+        ORDER BY OPTERATION_TIME DESC
+        OFFSET #{offset} ROWS FETCH NEXT #{pageSize} ROWS ONLY
+    </select>
+</mapper>

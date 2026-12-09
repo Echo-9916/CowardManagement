@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.crowdfunding.stats.mapper.StatsMapper">
+
+    <select id="selectStatsProjects" resultType="com.crowdfunding.project.dto.ProjectCardRow">
+        SELECT p.PROJECT_ID AS project_id,
+               p.TITLE AS title,
+               p.CATEGORY_ID AS category_id,
+               c.CATEGORY_NAME AS category_name,
+               DBMS_LOB.SUBSTR(p.DESCRIPTION, 200, 1) AS description,
+               p.TARGET_AMOUNT AS target_amount,
+               p.CURRENT_AMOUNT AS intent_amount,
+               p.LIMIT_AMOUNT AS limit_amount,
+               NVL(ROUND(p.CURRENT_AMOUNT / NULLIF(p.TARGET_AMOUNT, 0) * 100, 2), 0) AS success_rate,
+               (SELECT COUNT(*) FROM FUNDING_CONTRACT f WHERE f.PROJECT_ID = p.PROJECT_ID) AS supporter_count,
+               p.DEADLINE AS deadline,
+               CEIL(CAST(p.DEADLINE AS DATE) - SYSDATE) AS days_left,
+               p.STATUS AS status,
+               p.MATERIALS_URL AS materials_url,
+               p.PROJECT_CREATE_TIME AS project_create_time
+        FROM CROWD_PROJECT p
+        JOIN PROJECT_CATEGORY c ON c.CATEGORY_ID = p.CATEGORY_ID
+        WHERE p.STATUS IN (1, 2, 3)
+        <if test="q.categoryId != null">
+            AND p.CATEGORY_ID = #{q.categoryId}
+        </if>
+        <if test="q.startTime != null">
+            AND p.PROJECT_CREATE_TIME &gt;= #{q.startTime}
+        </if>
+        <if test="q.endTime != null">
+            AND p.PROJECT_CREATE_TIME &lt;= #{q.endTime}
+        </if>
+        <if test="q.minAmount != null">
+            AND p.TARGET_AMOUNT &gt;= #{q.minAmount}
+        </if>
+        <if test="q.maxAmount != null">
+            AND p.TARGET_AMOUNT &lt;= #{q.maxAmount}
+        </if>
+        <if test="q.minSuccessRate != null">
+            AND NVL(p.CURRENT_AMOUNT / NULLIF(p.TARGET_AMOUNT, 0) * 100, 0) &gt;= #{q.minSuccessRate}
+        </if>
+        <if test="q.maxSuccessRate != null">
+            AND NVL(p.CURRENT_AMOUNT / NULLIF(p.TARGET_AMOUNT, 0) * 100, 0) &lt;= #{q.maxSuccessRate}
+        </if>
+        ORDER BY p.PROJECT_ID ASC
+    </select>
+</mapper>

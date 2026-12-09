@@ -1,6 +1,6 @@
 // 全站共用的项目数据与格式化工具。
 //
-// 数据来源：本文件是数据库表在页面侧的一层投影，字段一一对应，映射关系见 db_sql/FIELD-MAPPING.md。
+// 数据来源：本文件是数据库表在页面侧的一层投影，字段一一对应，映射关系见 backend/db/FIELD-MAPPING.md。
 //   projects[]      ← CROWD_PROJECT + PROJECT_CATEGORY + USER_INFO（发起人）
 //   材料/图集/视频   ← CROWD_PROJECT.MATERIALS_URL（多行资源清单，格式见下）
 //   已认购人数       ← COUNT(FUNDING_CONTRACT)，演示值暂以常量占位

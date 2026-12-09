@@ -1157,7 +1157,7 @@ a[data-demo-link]:active {
   height: 6px;
   border-radius: 9999px;
   background-color: oklch(var(--background-500));
-  content: ";
+  content: "";
 }
 
 .detail-status[data-tone=live]::before {
@@ -2413,7 +2413,7 @@ a[data-demo-link]:active {
   height: 18px;
   border-radius: 2px;
   background-color: oklch(var(--primary-500));
-  content: ";
+  content: "";
   transform: translateY(-50%);
 }
 

@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.crowdfunding.admin.workbench.mapper.WorkbenchMapper">
+
+    <select id="selectKpi" resultType="com.crowdfunding.admin.workbench.dto.WorkbenchKpiRow">
+        SELECT (SELECT COUNT(*) FROM CROWD_PROJECT WHERE STATUS = 0) AS pending_count,
+               (SELECT NVL(CEIL(MAX(SYSDATE - CAST(PROJECT_CREATE_TIME AS DATE)) * 24), 0)
+                  FROM CROWD_PROJECT WHERE STATUS = 0) AS longest_wait_hours,
+               (SELECT NVL(SUM(SUPPORT_AMOUNT), 0)
+                  FROM FUNDING_CONTRACT
+                 WHERE SIGN_TIME &gt;= TRUNC(SYSDATE)) AS today_intent_amount,
+               (SELECT COUNT(*) FROM CROWD_PROJECT WHERE STATUS = 1) AS funding_count
+        FROM DUAL
+    </select>
+
+    <select id="selectPassRate7d" resultType="com.crowdfunding.admin.workbench.dto.PassRateRow">
+        SELECT COUNT(CASE WHEN OPERATION_RESULT LIKE '成功%' THEN 1 END) AS success_count,
+               COUNT(*) AS total_count
+        FROM OPERATION_LOG
+        WHERE MODULE = '项目审核'
+          AND OPTERATION_TIME &gt;= SYSDATE - 7
+    </select>
+
+    <select id="selectQueue" resultType="com.crowdfunding.admin.workbench.dto.QueueRow">
+        SELECT p.PROJECT_ID AS project_id,
+               p.TITLE AS title,
+               c.CATEGORY_NAME AS category_name,
+               u.USERNAME AS creator_name,
+               p.TARGET_AMOUNT AS target_amount,
+               p.PROJECT_CREATE_TIME AS submit_time,
+               FLOOR((SYSDATE - CAST(p.PROJECT_CREATE_TIME AS DATE)) * 24) AS wait_hours
+        FROM CROWD_PROJECT p
+        JOIN PROJECT_CATEGORY c ON c.CATEGORY_ID = p.CATEGORY_ID
+        JOIN USER_INFO u ON u.USER_ID = p.USER_ID
+        WHERE p.STATUS = 0
+        ORDER BY p.PROJECT_CREATE_TIME ASC
+    </select>
+
+    <select id="selectRecentLogs" resultType="com.crowdfunding.admin.workbench.vo.WorkbenchVO$RecentLogVO">
+        SELECT LOG_ID AS log_id,
+               OPTERATION_TIME AS opertation_time,
+               MODULE AS module,
+               OPERATION_TYPR AS operation_typr,
+               OPERATION_RESULT AS operation_result
+        FROM OPERATION_LOG
+        ORDER BY OPTERATION_TIME DESC
+        FETCH FIRST #{limit} ROWS ONLY
+    </select>
+
+    <select id="selectDailyIntents" resultType="com.crowdfunding.admin.workbench.dto.DailyIntentRow">
+        SELECT TRUNC(SIGN_TIME) AS day,
+               SUM(SUPPORT_AMOUNT) AS amount
+        FROM FUNDING_CONTRACT
+        WHERE SIGN_TIME &gt;= TRUNC(SYSDATE) - #{days}
+        GROUP BY TRUNC(SIGN_TIME)
+        ORDER BY 1
+    </select>
+
+    <select id="selectLongestPendingTitle" resultType="string">
+        SELECT TITLE
+        FROM (SELECT TITLE FROM CROWD_PROJECT WHERE STATUS = 0 ORDER BY PROJECT_CREATE_TIME ASC)
+        WHERE ROWNUM = 1
+    </select>
+</mapper>

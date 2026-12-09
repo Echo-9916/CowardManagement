@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.crowdfunding.admin.category.mapper.AdminCategoryMapper">
+
+    <select id="selectCategories" resultType="com.crowdfunding.admin.category.dto.AdminCategoryRow">
+        SELECT c.CATEGORY_ID AS category_id,
+               c.CATEGORY_NAME AS category_name,
+               COUNT(p.PROJECT_ID) AS project_count,
+               c.CREATE_TIME AS create_time,
+               c.UPDATE_TIME AS update_time
+        FROM PROJECT_CATEGORY c
+        LEFT JOIN CROWD_PROJECT p ON p.CATEGORY_ID = c.CATEGORY_ID
+        <where>
+            <if test="q.keyword != null and q.keyword != ''">
+                c.CATEGORY_NAME LIKE '%' || #{q.keyword} || '%'
+            </if>
+        </where>
+        GROUP BY c.CATEGORY_ID, c.CATEGORY_NAME, c.CREATE_TIME, c.UPDATE_TIME
+        <choose>
+            <when test="q.usage == 'used'">HAVING COUNT(p.PROJECT_ID) &gt; 0</when>
+            <when test="q.usage == 'empty'">HAVING COUNT(p.PROJECT_ID) = 0</when>
+        </choose>
+        <choose>
+            <when test="q.sort == 'countAsc'">ORDER BY project_count ASC, c.CATEGORY_ID ASC</when>
+            <otherwise>ORDER BY project_count DESC, c.CATEGORY_ID ASC</otherwise>
+        </choose>
+    </select>
+
+    <select id="selectById" resultType="com.crowdfunding.admin.category.dto.AdminCategoryRow">
+        SELECT c.CATEGORY_ID AS category_id,
+               c.CATEGORY_NAME AS category_name,
+               (SELECT COUNT(*) FROM CROWD_PROJECT p WHERE p.CATEGORY_ID = c.CATEGORY_ID) AS project_count,
+               c.CREATE_TIME AS create_time,
+               c.UPDATE_TIME AS update_time
+        FROM PROJECT_CATEGORY c
+        WHERE c.CATEGORY_ID = #{id}
+    </select>
+</mapper>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.crowdfunding.admin.stats.mapper.AdminStatsMapper">
+
+    <select id="selectProjects" resultType="com.crowdfunding.admin.stats.dto.AdminStatsRow">
+        SELECT p.PROJECT_ID AS project_id,
+               p.CATEGORY_ID AS category_id,
+               c.CATEGORY_NAME AS category_name,
+               p.TARGET_AMOUNT AS target_amount,
+               p.CURRENT_AMOUNT AS intent_amount,
+               p.STATUS AS status,
+               p.PROJECT_CREATE_TIME AS project_create_time
+        FROM CROWD_PROJECT p
+        JOIN PROJECT_CATEGORY c ON c.CATEGORY_ID = p.CATEGORY_ID
+        WHERE TRUNC(p.PROJECT_CREATE_TIME, 'MM') &gt;=
+              ADD_MONTHS(TRUNC(SYSDATE, 'MM'), -(#{months} - 1))
+        ORDER BY p.PROJECT_CREATE_TIME
+    </select>
+</mapper>

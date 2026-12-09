@@ -11,7 +11,7 @@ if (!isAuthed()) {
 
 const app = document.querySelector("#app");
 
-// 表单状态：键名与 CROWD_PROJECT 的列一一对应（见 db_sql/FIELD-MAPPING.md）
+// 表单状态：键名与 CROWD_PROJECT 的列一一对应（见 backend/db/FIELD-MAPPING.md）
 const state = {
   title: "", // TITLE
   category: "", // CATEGORY_ID（页面用分类名，提交时换 ID）
