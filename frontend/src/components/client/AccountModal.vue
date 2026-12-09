@@ -10,6 +10,7 @@ const props = defineProps({
 const emit = defineEmits(['close', 'logged-in', 'toast'])
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+const INVISIBLE_EMAIL_CHARS = /[​-‍﻿]/g
 const DEMO_CODE = '123456'
 
 const activeMode = ref(props.mode || 'login')
@@ -72,8 +73,12 @@ function sendCode() {
   }, 1000)
 }
 
+function normalizeEmail() {
+  return email.value.replace(INVISIBLE_EMAIL_CHARS, '').trim()
+}
+
 function validate() {
-  if (!EMAIL_PATTERN.test(email.value.trim())) {
+  if (!EMAIL_PATTERN.test(normalizeEmail())) {
     error.value = '请输入正确的电子邮箱'
     return false
   }
@@ -97,8 +102,9 @@ async function submit() {
 
   submitting.value = true
   error.value = ''
+  email.value = normalizeEmail()
   const payload = {
-    email: email.value.trim(),
+    email: email.value,
     password: password.value,
   }
 
@@ -185,7 +191,7 @@ onUnmounted(() => {
         <h2 class="acct-title" id="acct-title">{{ heading }}</h2>
         <p class="acct-sub">{{ copy }}</p>
 
-        <form class="acct-form" @submit.prevent="submit">
+        <form class="acct-form" novalidate @submit.prevent="submit">
           <label class="acct-field">
             <span class="acct-label">电子邮箱</span>
             <input
