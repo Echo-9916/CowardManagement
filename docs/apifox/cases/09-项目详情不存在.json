@@ -1,0 +1,56 @@
+{
+  "name": "项目详情不存在",
+  "categoryId": 15131410,
+  "apiDetailId": 546286621,
+  "method": "get",
+  "path": "/api/projects/9999",
+  "parameters": {
+    "path": [],
+    "query": [],
+    "header": [],
+    "cookie": []
+  },
+  "commonParameters": {
+    "query": [],
+    "body": [],
+    "cookie": [],
+    "header": []
+  },
+  "requestBody": {
+    "type": "none",
+    "data": "",
+    "parameters": [],
+    "generateMode": "Normal"
+  },
+  "preProcessors": [],
+  "postProcessors": [
+    {
+      "id": "postProcessors.0.assertion",
+      "type": "assertion",
+      "data": {
+        "name": "HTTP 404",
+        "subject": "httpCode",
+        "comparison": "equal",
+        "value": "404",
+        "path": ""
+      },
+      "defaultEnable": true,
+      "enable": true
+    },
+    {
+      "id": "postProcessors.1.assertion",
+      "type": "assertion",
+      "data": {
+        "name": "业务码 404",
+        "subject": "responseJson",
+        "comparison": "equal",
+        "value": "404",
+        "path": "$.code"
+      },
+      "defaultEnable": true,
+      "enable": true
+    }
+  ],
+  "inheritPreProcessors": {},
+  "inheritPostProcessors": {}
+}

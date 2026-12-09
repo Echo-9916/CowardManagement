@@ -24,3 +24,6 @@ frontend/dist/
 # 后台上传的演示文件
 uploads/
 backend/uploads/
+
+# Apifox CLI local branch cache
+.apifox/

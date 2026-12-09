@@ -133,6 +133,8 @@ Open [docs/api/requests.http](docs/api/requests.http) with the VS Code REST Clie
 
 [docs/api/README.md](docs/api/README.md) is the contract authority: uniform `{ code, message, data }` envelope, camelCase JSON mapped from `UPPER_SNAKE` columns, two-decimal amounts in yuan, `yyyy-MM-dd HH:mm:ss` times, `pageNum`/`pageSize` with `{ list, total }`, and a fixed 5-part format per endpoint in `client-api.md` / `admin-api.md`. This directory documents contracts only — do not change prototype pages or SQL while editing it.
 
+PL/SQL call sites, parameters, error codes, and transaction semantics are documented in [docs/PLSQL.md](docs/PLSQL.md). Apifox OpenAPI, single-interface cases, scenarios, suite, and test-data files live in [docs/apifox/](docs/apifox/).
+
 ### Design systems
 
 | End | Directory | System | Authoritative tokens |

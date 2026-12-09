@@ -1,0 +1,56 @@
+{
+  "name": "登录密码错误",
+  "categoryId": 15131410,
+  "apiDetailId": 546286615,
+  "method": "post",
+  "path": "/api/auth/login",
+  "parameters": {
+    "path": [],
+    "query": [],
+    "header": [],
+    "cookie": []
+  },
+  "commonParameters": {
+    "query": [],
+    "body": [],
+    "cookie": [],
+    "header": []
+  },
+  "requestBody": {
+    "type": "application/json",
+    "data": "{\n  \"email\": \"lin@backer.com\",\n  \"password\": \"wrong123\"\n}",
+    "parameters": [],
+    "generateMode": "Normal"
+  },
+  "preProcessors": [],
+  "postProcessors": [
+    {
+      "id": "postProcessors.0.assertion",
+      "type": "assertion",
+      "data": {
+        "name": "HTTP 401",
+        "subject": "httpCode",
+        "comparison": "equal",
+        "value": "401",
+        "path": ""
+      },
+      "defaultEnable": true,
+      "enable": true
+    },
+    {
+      "id": "postProcessors.1.assertion",
+      "type": "assertion",
+      "data": {
+        "name": "业务码 401",
+        "subject": "responseJson",
+        "comparison": "equal",
+        "value": "401",
+        "path": "$.code"
+      },
+      "defaultEnable": true,
+      "enable": true
+    }
+  ],
+  "inheritPreProcessors": {},
+  "inheritPostProcessors": {}
+}

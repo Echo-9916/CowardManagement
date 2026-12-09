@@ -1,0 +1,69 @@
+{
+  "name": "融资统计",
+  "categoryId": 15131409,
+  "apiDetailId": 546286628,
+  "method": "get",
+  "path": "/api/stats/summary",
+  "parameters": {
+    "path": [],
+    "query": [],
+    "header": [],
+    "cookie": []
+  },
+  "commonParameters": {
+    "query": [],
+    "body": [],
+    "cookie": [],
+    "header": []
+  },
+  "requestBody": {
+    "type": "none",
+    "data": "",
+    "parameters": [],
+    "generateMode": "Normal"
+  },
+  "preProcessors": [],
+  "postProcessors": [
+    {
+      "id": "postProcessors.0.assertion",
+      "type": "assertion",
+      "data": {
+        "name": "HTTP 200",
+        "subject": "httpCode",
+        "comparison": "equal",
+        "value": "200",
+        "path": ""
+      },
+      "defaultEnable": true,
+      "enable": true
+    },
+    {
+      "id": "postProcessors.1.assertion",
+      "type": "assertion",
+      "data": {
+        "name": "统计项目数 28",
+        "subject": "responseJson",
+        "comparison": "equal",
+        "value": "28",
+        "path": "$.data.overview.totalProjects"
+      },
+      "defaultEnable": true,
+      "enable": true
+    },
+    {
+      "id": "postProcessors.2.assertion",
+      "type": "assertion",
+      "data": {
+        "name": "支持人次 2407",
+        "subject": "responseJson",
+        "comparison": "equal",
+        "value": "2407",
+        "path": "$.data.overview.totalSupporters"
+      },
+      "defaultEnable": true,
+      "enable": true
+    }
+  ],
+  "inheritPreProcessors": {},
+  "inheritPostProcessors": {}
+}

@@ -1,0 +1,3128 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "双创众筹管理系统 API",
+    "version": "1.0.0",
+    "description": "双创众筹管理系统 C 端与管理端接口契约，可直接导入 Apifox。"
+  },
+  "servers": [
+    {
+      "url": "http://localhost:8080",
+      "description": "本地后端"
+    }
+  ],
+  "tags": [
+    {
+      "name": "认证"
+    },
+    {
+      "name": "项目大厅"
+    },
+    {
+      "name": "项目发布"
+    },
+    {
+      "name": "合同"
+    },
+    {
+      "name": "个人中心"
+    },
+    {
+      "name": "融资统计"
+    },
+    {
+      "name": "文件上传"
+    },
+    {
+      "name": "管理端-工作台"
+    },
+    {
+      "name": "管理端-项目审核"
+    },
+    {
+      "name": "管理端-分类"
+    },
+    {
+      "name": "管理端-统计"
+    },
+    {
+      "name": "管理端-日志"
+    }
+  ],
+  "paths": {
+    "/api/auth/login": {
+      "post": {
+        "tags": [
+          "认证"
+        ],
+        "summary": "登录",
+        "operationId": "login",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LoginRequest"
+              },
+              "example": {
+                "email": "lin@backer.com",
+                "password": "123456"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "操作成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "integer",
+                      "example": 200
+                    },
+                    "message": {
+                      "type": "string",
+                      "example": "操作成功"
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/User"
+                    }
+                  },
+                  "required": [
+                    "code",
+                    "message"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/auth/register": {
+      "post": {
+        "tags": [
+          "认证"
+        ],
+        "summary": "注册",
+        "operationId": "register",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RegisterRequest"
+              },
+              "example": {
+                "username": "张小明",
+                "email": "zhang@example.com",
+                "password": "123456",
+                "verifyCode": "123456"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "注册成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "integer",
+                      "example": 201
+                    },
+                    "message": {
+                      "type": "string",
+                      "example": "注册成功"
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/User"
+                    }
+                  },
+                  "required": [
+                    "code",
+                    "message"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/auth/password/reset": {
+      "post": {
+        "tags": [
+          "认证"
+        ],
+        "summary": "重置密码",
+        "operationId": "resetPassword",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ResetPasswordRequest"
+              },
+              "example": {
+                "email": "lin@backer.com",
+                "password": "654321",
+                "verifyCode": "123456"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "操作成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "integer",
+                      "example": 200
+                    },
+                    "message": {
+                      "type": "string",
+                      "example": "操作成功"
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/Success"
+                    }
+                  },
+                  "required": [
+                    "code",
+                    "message"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/auth/me": {
+      "get": {
+        "tags": [
+          "认证"
+        ],
+        "summary": "当前登录用户",
+        "operationId": "me",
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "操作成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "integer",
+                      "example": 200
+                    },
+                    "message": {
+                      "type": "string",
+                      "example": "操作成功"
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/User"
+                    }
+                  },
+                  "required": [
+                    "code",
+                    "message"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/auth/logout": {
+      "post": {
+        "tags": [
+          "认证"
+        ],
+        "summary": "退出登录",
+        "operationId": "logout",
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "操作成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "integer",
+                      "example": 200
+                    },
+                    "message": {
+                      "type": "string",
+                      "example": "操作成功"
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/Success"
+                    }
+                  },
+                  "required": [
+                    "code",
+                    "message"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/projects": {
+      "get": {
+        "tags": [
+          "项目大厅"
+        ],
+        "summary": "项目大厅列表",
+        "operationId": "listProjects",
+        "parameters": [
+          {
+            "name": "keyword",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "categoryId",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "minAmount",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "maxAmount",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "minSuccessRate",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "maxSuccessRate",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "createdWithinDays",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "sort",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "default",
+                "latest",
+                "ending",
+                "amount",
+                "rate"
+              ]
+            }
+          },
+          {
+            "name": "pageNum",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "default": 1
+            }
+          },
+          {
+            "name": "pageSize",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "default": 12
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "操作成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "integer",
+                      "example": 200
+                    },
+                    "message": {
+                      "type": "string",
+                      "example": "操作成功"
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/ProjectPage"
+                    }
+                  },
+                  "required": [
+                    "code",
+                    "message"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "项目发布"
+        ],
+        "summary": "发布项目",
+        "operationId": "publishProject",
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PublishProjectRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "项目已提交，等待审核",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "integer",
+                      "example": 201
+                    },
+                    "message": {
+                      "type": "string",
+                      "example": "项目已提交，等待审核"
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/ProjectStatus"
+                    }
+                  },
+                  "required": [
+                    "code",
+                    "message"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/projects/{id}": {
+      "get": {
+        "tags": [
+          "项目大厅"
+        ],
+        "summary": "项目详情",
+        "operationId": "getProject",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "操作成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "integer",
+                      "example": 200
+                    },
+                    "message": {
+                      "type": "string",
+                      "example": "操作成功"
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/ProjectDetail"
+                    }
+                  },
+                  "required": [
+                    "code",
+                    "message"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/projects/{id}/resubmit": {
+      "post": {
+        "tags": [
+          "项目发布"
+        ],
+        "summary": "重新提交项目",
+        "operationId": "resubmitProject",
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ResubmitProjectRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "已重新提交，等待审核",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "integer",
+                      "example": 200
+                    },
+                    "message": {
+                      "type": "string",
+                      "example": "已重新提交，等待审核"
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/ProjectStatus"
+                    }
+                  },
+                  "required": [
+                    "code",
+                    "message"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/my/projects": {
+      "get": {
+        "tags": [
+          "个人中心"
+        ],
+        "summary": "我发起的项目",
+        "operationId": "myProjects",
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "操作成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "integer",
+                      "example": 200
+                    },
+                    "message": {
+                      "type": "string",
+                      "example": "操作成功"
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/MyProjectPage"
+                    }
+                  },
+                  "required": [
+                    "code",
+                    "message"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/contracts/sign": {
+      "post": {
+        "tags": [
+          "合同"
+        ],
+        "summary": "签署认购合同",
+        "operationId": "signContract",
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SignContractRequest"
+              },
+              "example": {
+                "projectId": 1,
+                "supportAmount": 1000
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "电子认购协议签署成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "integer",
+                      "example": 201
+                    },
+                    "message": {
+                      "type": "string",
+                      "example": "电子认购协议签署成功"
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/ContractDetail"
+                    }
+                  },
+                  "required": [
+                    "code",
+                    "message"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/contracts": {
+      "get": {
+        "tags": [
+          "合同"
+        ],
+        "summary": "我的认购合同",
+        "operationId": "listContracts",
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "pageNum",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "default": 1
+            }
+          },
+          {
+            "name": "pageSize",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "default": 10
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "操作成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "integer",
+                      "example": 200
+                    },
+                    "message": {
+                      "type": "string",
+                      "example": "操作成功"
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/ContractPage"
+                    }
+                  },
+                  "required": [
+                    "code",
+                    "message"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/contracts/{id}": {
+      "get": {
+        "tags": [
+          "合同"
+        ],
+        "summary": "合同详情",
+        "operationId": "getContract",
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "操作成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "integer",
+                      "example": 200
+                    },
+                    "message": {
+                      "type": "string",
+                      "example": "操作成功"
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/ContractDetail"
+                    }
+                  },
+                  "required": [
+                    "code",
+                    "message"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/stats/summary": {
+      "get": {
+        "tags": [
+          "融资统计"
+        ],
+        "summary": "融资统计",
+        "operationId": "statsSummary",
+        "parameters": [
+          {
+            "name": "categoryId",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "startTime",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            }
+          },
+          {
+            "name": "endTime",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            }
+          },
+          {
+            "name": "minAmount",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "maxAmount",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "minSuccessRate",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "maxSuccessRate",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "操作成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "integer",
+                      "example": 200
+                    },
+                    "message": {
+                      "type": "string",
+                      "example": "操作成功"
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/StatsSummary"
+                    }
+                  },
+                  "required": [
+                    "code",
+                    "message"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/uploads": {
+      "post": {
+        "tags": [
+          "文件上传"
+        ],
+        "summary": "上传材料",
+        "operationId": "upload",
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "file": {
+                    "type": "string",
+                    "format": "binary"
+                  }
+                },
+                "required": [
+                  "file"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "操作成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "integer",
+                      "example": 200
+                    },
+                    "message": {
+                      "type": "string",
+                      "example": "操作成功"
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/Upload"
+                    }
+                  },
+                  "required": [
+                    "code",
+                    "message"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/admin/workbench/overview": {
+      "get": {
+        "tags": [
+          "管理端-工作台"
+        ],
+        "summary": "工作台概览",
+        "operationId": "workbenchOverview",
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "操作成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "integer",
+                      "example": 200
+                    },
+                    "message": {
+                      "type": "string",
+                      "example": "操作成功"
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/Workbench"
+                    }
+                  },
+                  "required": [
+                    "code",
+                    "message"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/admin/projects": {
+      "get": {
+        "tags": [
+          "管理端-项目审核"
+        ],
+        "summary": "项目管理/审核列表",
+        "operationId": "adminProjects",
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "status",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "categoryId",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "keyword",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "sort",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "createTime",
+                "deadline"
+              ]
+            }
+          },
+          {
+            "name": "pageNum",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "default": 1
+            }
+          },
+          {
+            "name": "pageSize",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "default": 10
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "操作成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "integer",
+                      "example": 200
+                    },
+                    "message": {
+                      "type": "string",
+                      "example": "操作成功"
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/AdminProjectPage"
+                    }
+                  },
+                  "required": [
+                    "code",
+                    "message"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/admin/projects/{id}": {
+      "get": {
+        "tags": [
+          "管理端-项目审核"
+        ],
+        "summary": "管理端项目详情",
+        "operationId": "adminProjectDetail",
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "操作成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "integer",
+                      "example": 200
+                    },
+                    "message": {
+                      "type": "string",
+                      "example": "操作成功"
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/AdminProjectDetail"
+                    }
+                  },
+                  "required": [
+                    "code",
+                    "message"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/admin/projects/{id}/audit": {
+      "post": {
+        "tags": [
+          "管理端-项目审核"
+        ],
+        "summary": "审核项目",
+        "operationId": "auditProject",
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AuditRequest"
+              },
+              "example": {
+                "action": "REJECT",
+                "rejectReason": "缺少商业计划书"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "审核操作完成",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "integer",
+                      "example": 200
+                    },
+                    "message": {
+                      "type": "string",
+                      "example": "审核操作完成"
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/AuditResult"
+                    }
+                  },
+                  "required": [
+                    "code",
+                    "message"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/admin/categories": {
+      "get": {
+        "tags": [
+          "管理端-分类"
+        ],
+        "summary": "分类列表",
+        "operationId": "adminCategories",
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "usage",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "all",
+                "used",
+                "empty"
+              ]
+            }
+          },
+          {
+            "name": "keyword",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "sort",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "countDesc",
+                "countAsc"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "操作成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "integer",
+                      "example": 200
+                    },
+                    "message": {
+                      "type": "string",
+                      "example": "操作成功"
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/CategoryPage"
+                    }
+                  },
+                  "required": [
+                    "code",
+                    "message"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "管理端-分类"
+        ],
+        "summary": "新增分类",
+        "operationId": "createCategory",
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CategoryRequest"
+              },
+              "example": {
+                "categoryName": "教育"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "分类已创建",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "integer",
+                      "example": 201
+                    },
+                    "message": {
+                      "type": "string",
+                      "example": "分类已创建"
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/Category"
+                    }
+                  },
+                  "required": [
+                    "code",
+                    "message"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/admin/categories/{id}": {
+      "put": {
+        "tags": [
+          "管理端-分类"
+        ],
+        "summary": "修改分类",
+        "operationId": "updateCategory",
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CategoryRequest"
+              },
+              "example": {
+                "categoryName": "数码"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "已保存",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "integer",
+                      "example": 200
+                    },
+                    "message": {
+                      "type": "string",
+                      "example": "已保存"
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/Category"
+                    }
+                  },
+                  "required": [
+                    "code",
+                    "message"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "管理端-分类"
+        ],
+        "summary": "删除分类",
+        "operationId": "deleteCategory",
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "已删除",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "integer",
+                      "example": 204
+                    },
+                    "message": {
+                      "type": "string",
+                      "example": "已删除"
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/Success"
+                    }
+                  },
+                  "required": [
+                    "code",
+                    "message"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/admin/stats/summary": {
+      "get": {
+        "tags": [
+          "管理端-统计"
+        ],
+        "summary": "平台统计",
+        "operationId": "adminStats",
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "range",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "enum": [
+                6,
+                12
+              ],
+              "default": 6
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "操作成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "integer",
+                      "example": 200
+                    },
+                    "message": {
+                      "type": "string",
+                      "example": "操作成功"
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/AdminStats"
+                    }
+                  },
+                  "required": [
+                    "code",
+                    "message"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/admin/logs": {
+      "get": {
+        "tags": [
+          "管理端-日志"
+        ],
+        "summary": "操作日志",
+        "operationId": "adminLogs",
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "module",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "operationTypr",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "outcome",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "SUCCESS",
+                "FAIL"
+              ]
+            }
+          },
+          {
+            "name": "range",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "keyword",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "pageNum",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "default": 1
+            }
+          },
+          {
+            "name": "pageSize",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "default": 10
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "操作成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "integer",
+                      "example": 200
+                    },
+                    "message": {
+                      "type": "string",
+                      "example": "操作成功"
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/LogPage"
+                    }
+                  },
+                  "required": [
+                    "code",
+                    "message"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "sessionCookie": {
+        "type": "apiKey",
+        "in": "cookie",
+        "name": "JSESSIONID"
+      }
+    },
+    "schemas": {
+      "User": {
+        "type": "object",
+        "properties": {
+          "userId": {
+            "type": "integer",
+            "example": 1
+          },
+          "username": {
+            "type": "string",
+            "example": "林知远"
+          },
+          "email": {
+            "type": "string",
+            "example": "lin@backer.com"
+          },
+          "role": {
+            "type": "integer",
+            "example": 0,
+            "description": "0 普通用户，1 管理员"
+          },
+          "userCreateTime": {
+            "type": "string",
+            "example": "2026-03-12 10:20:00"
+          }
+        }
+      },
+      "ProjectCard": {
+        "type": "object",
+        "properties": {
+          "projectId": {
+            "type": "integer",
+            "example": 1
+          },
+          "title": {
+            "type": "string",
+            "example": "青禾智能温室控制终端"
+          },
+          "categoryId": {
+            "type": "integer",
+            "example": 1
+          },
+          "categoryName": {
+            "type": "string",
+            "example": "科技"
+          },
+          "summary": {
+            "type": "string",
+            "example": "项目简介摘要"
+          },
+          "targetAmount": {
+            "type": "number",
+            "example": 300000
+          },
+          "intentAmount": {
+            "type": "number",
+            "example": 216500
+          },
+          "successRate": {
+            "type": "number",
+            "example": 72.17
+          },
+          "supporterCount": {
+            "type": "integer",
+            "example": 107
+          },
+          "deadline": {
+            "type": "string",
+            "example": "2027-01-18 23:59:59"
+          },
+          "daysLeft": {
+            "type": "integer",
+            "example": 41
+          },
+          "status": {
+            "type": "integer",
+            "example": 1
+          },
+          "coverUrl": {
+            "type": "string",
+            "example": "./assets/images/project-01.jpg"
+          },
+          "projectCreateTime": {
+            "type": "string",
+            "example": "2026-10-08 00:00:00"
+          }
+        }
+      },
+      "ProjectDetail": {
+        "type": "object",
+        "properties": {
+          "projectId": {
+            "type": "integer",
+            "example": 1
+          },
+          "title": {
+            "type": "string",
+            "example": "青禾智能温室控制终端"
+          },
+          "description": {
+            "type": "string",
+            "example": "项目详细介绍"
+          },
+          "categoryId": {
+            "type": "integer",
+            "example": 1
+          },
+          "categoryName": {
+            "type": "string",
+            "example": "科技"
+          },
+          "creatorName": {
+            "type": "string",
+            "example": "青禾农业科技"
+          },
+          "creatorEmail": {
+            "type": "string",
+            "example": "qinghe@creator.com"
+          },
+          "targetAmount": {
+            "type": "number",
+            "example": 300000
+          },
+          "intentAmount": {
+            "type": "number",
+            "example": 216500
+          },
+          "limitAmount": {
+            "type": "number",
+            "example": 5000
+          },
+          "successRate": {
+            "type": "number",
+            "example": 72.17
+          },
+          "supporterCount": {
+            "type": "integer",
+            "example": 107
+          },
+          "deadline": {
+            "type": "string",
+            "example": "2027-01-18 23:59:59"
+          },
+          "daysLeft": {
+            "type": "integer",
+            "example": 41
+          },
+          "status": {
+            "type": "integer",
+            "example": 1
+          },
+          "materials": {
+            "type": "object",
+            "properties": {
+              "images": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "videos": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "url": {
+                      "type": "string"
+                    },
+                    "name": {
+                      "type": "string"
+                    },
+                    "size": {
+                      "type": "string"
+                    }
+                  }
+                }
+              },
+              "docs": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "format": {
+                      "type": "string",
+                      "example": "PDF"
+                    },
+                    "name": {
+                      "type": "string"
+                    },
+                    "size": {
+                      "type": "string"
+                    },
+                    "url": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "projectCreateTime": {
+            "type": "string",
+            "example": "2026-10-08 00:00:00"
+          },
+          "projectUpdateTime": {
+            "type": "string",
+            "example": "2026-10-09 10:30:00"
+          }
+        }
+      },
+      "MyProject": {
+        "type": "object",
+        "properties": {
+          "projectId": {
+            "type": "integer",
+            "example": 11
+          },
+          "title": {
+            "type": "string",
+            "example": "AI 智能错题本"
+          },
+          "categoryId": {
+            "type": "integer",
+            "example": 1
+          },
+          "categoryName": {
+            "type": "string",
+            "example": "科技"
+          },
+          "description": {
+            "type": "string",
+            "example": "项目介绍"
+          },
+          "targetAmount": {
+            "type": "number",
+            "example": 800000
+          },
+          "intentAmount": {
+            "type": "number",
+            "example": 0
+          },
+          "limitAmount": {
+            "type": "number",
+            "example": 5000
+          },
+          "successRate": {
+            "type": "number",
+            "example": 0
+          },
+          "supporterCount": {
+            "type": "integer",
+            "example": 0
+          },
+          "status": {
+            "type": "integer",
+            "example": 4
+          },
+          "rejectReason": {
+            "type": "string",
+            "example": "缺少商业计划书"
+          },
+          "deadline": {
+            "type": "string",
+            "example": "2027-03-01 23:59:59"
+          },
+          "daysLeft": {
+            "type": "integer",
+            "example": 82
+          },
+          "materialsUrl": {
+            "type": "string",
+            "example": "IMG|./assets/images/project-01.jpg"
+          },
+          "coverUrl": {
+            "type": "string",
+            "example": "./assets/images/project-01.jpg"
+          },
+          "projectCreateTime": {
+            "type": "string",
+            "example": "2026-12-06 11:05:00"
+          }
+        }
+      },
+      "Contract": {
+        "type": "object",
+        "properties": {
+          "contractId": {
+            "type": "integer",
+            "example": 2
+          },
+          "contractNo": {
+            "type": "string",
+            "example": "CF-20261201-0001"
+          },
+          "projectId": {
+            "type": "integer",
+            "example": 7
+          },
+          "projectTitle": {
+            "type": "string",
+            "example": "星图少儿编程机器人"
+          },
+          "coverUrl": {
+            "type": "string",
+            "example": "./assets/images/project-07.jpg"
+          },
+          "supportAmount": {
+            "type": "number",
+            "example": 5000
+          },
+          "signTime": {
+            "type": "string",
+            "example": "2026-12-01 09:15:44"
+          }
+        }
+      },
+      "ContractDetail": {
+        "type": "object",
+        "properties": {
+          "contractId": {
+            "type": "integer",
+            "example": 2
+          },
+          "contractNo": {
+            "type": "string",
+            "example": "CF-20261201-0001"
+          },
+          "projectId": {
+            "type": "integer",
+            "example": 7
+          },
+          "projectTitle": {
+            "type": "string",
+            "example": "星图少儿编程机器人"
+          },
+          "targetAmount": {
+            "type": "number",
+            "example": 400000
+          },
+          "creatorName": {
+            "type": "string",
+            "example": "星图教育科技"
+          },
+          "creatorEmail": {
+            "type": "string",
+            "example": "xingtu@creator.com"
+          },
+          "investorName": {
+            "type": "string",
+            "example": "林知远"
+          },
+          "investorEmail": {
+            "type": "string",
+            "example": "lin@backer.com"
+          },
+          "supportAmount": {
+            "type": "number",
+            "example": 5000
+          },
+          "amountUpper": {
+            "type": "string",
+            "example": "伍仟元整"
+          },
+          "signTime": {
+            "type": "string",
+            "example": "2026-12-01 09:15:44"
+          },
+          "projectCreateTime": {
+            "type": "string",
+            "example": "2026-11-12 00:00:00"
+          }
+        }
+      },
+      "StatsSummary": {
+        "type": "object",
+        "properties": {
+          "overview": {
+            "type": "object",
+            "properties": {
+              "totalProjects": {
+                "type": "integer",
+                "example": 28
+              },
+              "totalIntentAmount": {
+                "type": "number",
+                "example": 4220100
+              },
+              "totalSupporters": {
+                "type": "integer",
+                "example": 2407
+              },
+              "averageAmount": {
+                "type": "number",
+                "example": 1753.26
+              },
+              "overallSuccessRate": {
+                "type": "number",
+                "example": 54.55
+              }
+            }
+          },
+          "byCategory": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "categoryId": {
+                  "type": "integer",
+                  "example": 1
+                },
+                "categoryName": {
+                  "type": "string",
+                  "example": "科技"
+                },
+                "projectCount": {
+                  "type": "integer",
+                  "example": 6
+                },
+                "targetAmount": {
+                  "type": "number",
+                  "example": 2450000
+                },
+                "intentAmount": {
+                  "type": "number",
+                  "example": 1526500
+                },
+                "successRate": {
+                  "type": "number",
+                  "example": 50
+                }
+              }
+            }
+          },
+          "byPeriod": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "periodLabel": {
+                  "type": "string",
+                  "example": "2026-11"
+                },
+                "projectCount": {
+                  "type": "integer",
+                  "example": 4
+                },
+                "intentAmount": {
+                  "type": "number",
+                  "example": 736600
+                }
+              }
+            }
+          },
+          "ranking": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ProjectCard"
+            }
+          },
+          "scatter": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ProjectCard"
+            }
+          }
+        }
+      },
+      "AdminProject": {
+        "type": "object",
+        "properties": {
+          "projectId": {
+            "type": "integer",
+            "example": 1
+          },
+          "title": {
+            "type": "string",
+            "example": "青禾智能温室控制终端"
+          },
+          "creatorName": {
+            "type": "string",
+            "example": "青禾农业科技"
+          },
+          "categoryId": {
+            "type": "integer",
+            "example": 1
+          },
+          "categoryName": {
+            "type": "string",
+            "example": "科技"
+          },
+          "targetAmount": {
+            "type": "number",
+            "example": 300000
+          },
+          "intentAmount": {
+            "type": "number",
+            "example": 216500
+          },
+          "successRate": {
+            "type": "number",
+            "example": 72.17
+          },
+          "supporterCount": {
+            "type": "integer",
+            "example": 107
+          },
+          "deadline": {
+            "type": "string",
+            "example": "2027-01-18 23:59:59"
+          },
+          "daysLeft": {
+            "type": "integer",
+            "example": 41
+          },
+          "status": {
+            "type": "integer",
+            "example": 1
+          },
+          "statusText": {
+            "type": "string",
+            "example": "众筹中"
+          },
+          "projectCreateTime": {
+            "type": "string",
+            "example": "2026-10-08 00:00:00"
+          },
+          "projectUpdateTime": {
+            "type": "string",
+            "example": "2026-10-09 10:30:00"
+          }
+        }
+      },
+      "AdminProjectDetail": {
+        "type": "object",
+        "properties": {
+          "projectId": {
+            "type": "integer",
+            "example": 31
+          },
+          "title": {
+            "type": "string",
+            "example": "开源农业气象站"
+          },
+          "categoryId": {
+            "type": "integer",
+            "example": 1
+          },
+          "categoryName": {
+            "type": "string",
+            "example": "科技"
+          },
+          "creatorName": {
+            "type": "string",
+            "example": "林知远"
+          },
+          "creatorEmail": {
+            "type": "string",
+            "example": "lin@backer.com"
+          },
+          "description": {
+            "type": "string",
+            "example": "项目介绍"
+          },
+          "targetAmount": {
+            "type": "number",
+            "example": 180000
+          },
+          "intentAmount": {
+            "type": "number",
+            "example": 0
+          },
+          "limitAmount": {
+            "type": "number",
+            "example": 3600
+          },
+          "successRate": {
+            "type": "number",
+            "example": 0
+          },
+          "supporterCount": {
+            "type": "integer",
+            "example": 0
+          },
+          "status": {
+            "type": "integer",
+            "example": 0
+          },
+          "statusText": {
+            "type": "string",
+            "example": "审核中"
+          },
+          "rejectReason": {
+            "type": "string"
+          },
+          "deadline": {
+            "type": "string",
+            "example": "2027-05-31 23:59:59"
+          },
+          "daysLeft": {
+            "type": "integer",
+            "example": 173
+          },
+          "projectCreateTime": {
+            "type": "string",
+            "example": "2026-12-05 09:00:00"
+          },
+          "projectUpdateTime": {
+            "type": "string",
+            "example": "2026-12-05 09:00:00"
+          },
+          "materials": {
+            "type": "object",
+            "properties": {
+              "images": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "videos": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "url": {
+                      "type": "string"
+                    },
+                    "name": {
+                      "type": "string"
+                    },
+                    "size": {
+                      "type": "string"
+                    }
+                  }
+                }
+              },
+              "docs": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "format": {
+                      "type": "string",
+                      "example": "PDF"
+                    },
+                    "name": {
+                      "type": "string"
+                    },
+                    "size": {
+                      "type": "string"
+                    },
+                    "url": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "checks": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "key": {
+                  "type": "string",
+                  "example": "DESCRIPTION_FILLED"
+                },
+                "label": {
+                  "type": "string",
+                  "example": "项目介绍"
+                },
+                "pass": {
+                  "type": "boolean",
+                  "example": true
+                },
+                "note": {
+                  "type": "string",
+                  "example": "已填写项目介绍"
+                }
+              }
+            }
+          },
+          "history": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "action": {
+                  "type": "string",
+                  "example": "提交审核"
+                },
+                "time": {
+                  "type": "string",
+                  "example": "2026-12-05 09:00:00"
+                },
+                "note": {
+                  "type": "string",
+                  "example": "由林知远提交"
+                }
+              }
+            }
+          }
+        }
+      },
+      "Workbench": {
+        "type": "object",
+        "properties": {
+          "kpi": {
+            "type": "object",
+            "properties": {
+              "pendingCount": {
+                "type": "integer",
+                "example": 3
+              },
+              "longestWaitHours": {
+                "type": "integer",
+                "example": 90
+              },
+              "todayIntentAmount": {
+                "type": "number",
+                "example": 43886
+              },
+              "fundingCount": {
+                "type": "integer",
+                "example": 17
+              },
+              "passRate7d": {
+                "type": "number",
+                "example": 75
+              }
+            }
+          },
+          "queue": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "projectId": {
+                  "type": "integer",
+                  "example": 31
+                },
+                "title": {
+                  "type": "string",
+                  "example": "开源农业气象站"
+                },
+                "categoryName": {
+                  "type": "string",
+                  "example": "科技"
+                },
+                "creatorName": {
+                  "type": "string",
+                  "example": "林知远"
+                },
+                "targetAmount": {
+                  "type": "number",
+                  "example": 180000
+                },
+                "submitTime": {
+                  "type": "string",
+                  "example": "2026-12-05 09:00:00"
+                },
+                "waitHours": {
+                  "type": "integer",
+                  "example": 89
+                },
+                "overdue": {
+                  "type": "boolean",
+                  "example": true
+                }
+              }
+            }
+          },
+          "recentLogs": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "logId": {
+                  "type": "integer",
+                  "example": 20
+                },
+                "opertationTime": {
+                  "type": "string",
+                  "example": "2026-12-07 18:07:00"
+                },
+                "module": {
+                  "type": "string",
+                  "example": "项目审核"
+                },
+                "operationTypr": {
+                  "type": "string",
+                  "example": "审核通过"
+                },
+                "operationResult": {
+                  "type": "string",
+                  "example": "成功 · 转入众筹中"
+                }
+              }
+            }
+          },
+          "attention": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "type": "string",
+                  "example": "OVERDUE_AUDIT"
+                },
+                "count": {
+                  "type": "integer",
+                  "example": 1
+                },
+                "note": {
+                  "type": "string",
+                  "example": "最长等待项目：开源农业气象站"
+                }
+              }
+            }
+          },
+          "trend": {
+            "type": "object",
+            "properties": {
+              "7": {
+                "type": "object",
+                "properties": {
+                  "labels": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "current": {
+                    "type": "array",
+                    "items": {
+                      "type": "number"
+                    }
+                  },
+                  "previous": {
+                    "type": "array",
+                    "items": {
+                      "type": "number"
+                    }
+                  }
+                }
+              },
+              "30": {
+                "type": "object",
+                "properties": {
+                  "labels": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "current": {
+                    "type": "array",
+                    "items": {
+                      "type": "number"
+                    }
+                  },
+                  "previous": {
+                    "type": "array",
+                    "items": {
+                      "type": "number"
+                    }
+                  }
+                }
+              },
+              "90": {
+                "type": "object",
+                "properties": {
+                  "labels": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "current": {
+                    "type": "array",
+                    "items": {
+                      "type": "number"
+                    }
+                  },
+                  "previous": {
+                    "type": "array",
+                    "items": {
+                      "type": "number"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "Category": {
+        "type": "object",
+        "properties": {
+          "categoryId": {
+            "type": "integer",
+            "example": 1
+          },
+          "categoryName": {
+            "type": "string",
+            "example": "科技"
+          },
+          "projectCount": {
+            "type": "integer",
+            "example": 6
+          },
+          "createTime": {
+            "type": "string",
+            "example": "2026-03-12 09:20:00"
+          },
+          "updateTime": {
+            "type": "string",
+            "example": "2026-11-26 15:40:00"
+          },
+          "editable": {
+            "type": "boolean",
+            "example": false
+          },
+          "deletable": {
+            "type": "boolean",
+            "example": false
+          }
+        }
+      },
+      "AdminStats": {
+        "type": "object",
+        "properties": {
+          "range": {
+            "type": "integer",
+            "example": 6
+          },
+          "overview": {
+            "type": "object",
+            "properties": {
+              "totalProjects": {
+                "type": "integer",
+                "example": 20
+              },
+              "totalTargetAmount": {
+                "type": "number",
+                "example": 4410000
+              },
+              "totalIntentAmount": {
+                "type": "number",
+                "example": 2144100
+              },
+              "endedCount": {
+                "type": "integer",
+                "example": 1
+              },
+              "successCount": {
+                "type": "integer",
+                "example": 1
+              },
+              "failedCount": {
+                "type": "integer",
+                "example": 0
+              },
+              "successRate": {
+                "type": "number",
+                "example": 100
+              }
+            }
+          },
+          "statusDistribution": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "status": {
+                  "type": "integer",
+                  "example": 0
+                },
+                "statusText": {
+                  "type": "string",
+                  "example": "审核中"
+                },
+                "count": {
+                  "type": "integer",
+                  "example": 3
+                }
+              }
+            }
+          },
+          "byCategory": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "categoryId": {
+                  "type": "integer",
+                  "example": 1
+                },
+                "categoryName": {
+                  "type": "string",
+                  "example": "科技"
+                },
+                "projectCount": {
+                  "type": "integer",
+                  "example": 5
+                },
+                "targetAmount": {
+                  "type": "number",
+                  "example": 1880000
+                },
+                "intentAmount": {
+                  "type": "number",
+                  "example": 698500
+                }
+              }
+            }
+          },
+          "byPeriod": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "periodLabel": {
+                  "type": "string",
+                  "example": "2026-11"
+                },
+                "projectCount": {
+                  "type": "integer",
+                  "example": 4
+                },
+                "intentAmount": {
+                  "type": "number",
+                  "example": 736600
+                }
+              }
+            }
+          },
+          "targetBuckets": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "label": {
+                  "type": "string",
+                  "example": "10 万以下"
+                },
+                "projectCount": {
+                  "type": "integer",
+                  "example": 7
+                }
+              }
+            }
+          },
+          "rateBuckets": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "label": {
+                  "type": "string",
+                  "example": "20% 以下"
+                },
+                "projectCount": {
+                  "type": "integer",
+                  "example": 0
+                }
+              }
+            }
+          }
+        }
+      },
+      "Log": {
+        "type": "object",
+        "properties": {
+          "logId": {
+            "type": "integer",
+            "example": 20
+          },
+          "opertationTime": {
+            "type": "string",
+            "example": "2026-12-07 18:07:00"
+          },
+          "module": {
+            "type": "string",
+            "example": "项目审核"
+          },
+          "operationTypr": {
+            "type": "string",
+            "example": "审核通过"
+          },
+          "operationResult": {
+            "type": "string",
+            "example": "成功 · 转入众筹中"
+          },
+          "outcome": {
+            "type": "string",
+            "example": "SUCCESS"
+          },
+          "detail": {
+            "type": "string",
+            "example": "转入众筹中"
+          }
+        }
+      },
+      "Upload": {
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string",
+            "example": "/uploads/example.jpg"
+          },
+          "name": {
+            "type": "string",
+            "example": "project-01.jpg"
+          },
+          "size": {
+            "type": "string",
+            "example": "120 KB"
+          }
+        }
+      },
+      "Success": {
+        "type": "object",
+        "properties": {}
+      },
+      "ProjectStatus": {
+        "type": "object",
+        "properties": {
+          "projectId": {
+            "type": "integer",
+            "example": 1000
+          },
+          "status": {
+            "type": "integer",
+            "example": 0
+          }
+        }
+      },
+      "AuditResult": {
+        "type": "object",
+        "properties": {
+          "projectId": {
+            "type": "integer",
+            "example": 31
+          },
+          "status": {
+            "type": "integer",
+            "example": 1
+          },
+          "rejectReason": {
+            "type": "string"
+          },
+          "projectUpdateTime": {
+            "type": "string",
+            "example": "2026-12-09 10:00:00"
+          }
+        }
+      },
+      "ProjectPage": {
+        "type": "object",
+        "properties": {
+          "total": {
+            "type": "integer",
+            "example": 1,
+            "description": "项目总数"
+          },
+          "list": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ProjectCard"
+            }
+          }
+        },
+        "required": [
+          "total",
+          "list"
+        ]
+      },
+      "ContractPage": {
+        "type": "object",
+        "properties": {
+          "total": {
+            "type": "integer",
+            "example": 21
+          },
+          "summary": {
+            "type": "object",
+            "properties": {
+              "contractCount": {
+                "type": "integer",
+                "example": 21
+              },
+              "totalAmount": {
+                "type": "number",
+                "example": 41204
+              }
+            }
+          },
+          "list": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Contract"
+            }
+          }
+        }
+      },
+      "MyProjectPage": {
+        "type": "object",
+        "properties": {
+          "total": {
+            "type": "integer",
+            "example": 1,
+            "description": "我发起的项目数"
+          },
+          "list": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/MyProject"
+            }
+          }
+        },
+        "required": [
+          "total",
+          "list"
+        ]
+      },
+      "AdminProjectPage": {
+        "type": "object",
+        "properties": {
+          "total": {
+            "type": "integer",
+            "example": 1,
+            "description": "管理端项目数"
+          },
+          "list": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AdminProject"
+            }
+          }
+        },
+        "required": [
+          "total",
+          "list"
+        ]
+      },
+      "CategoryPage": {
+        "type": "object",
+        "properties": {
+          "total": {
+            "type": "integer",
+            "example": 1,
+            "description": "分类数"
+          },
+          "list": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Category"
+            }
+          }
+        },
+        "required": [
+          "total",
+          "list"
+        ]
+      },
+      "LogPage": {
+        "type": "object",
+        "properties": {
+          "total": {
+            "type": "integer",
+            "example": 1,
+            "description": "日志数"
+          },
+          "list": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Log"
+            }
+          }
+        },
+        "required": [
+          "total",
+          "list"
+        ]
+      },
+      "LoginRequest": {
+        "type": "object",
+        "properties": {
+          "email": {
+            "type": "string",
+            "format": "email"
+          },
+          "password": {
+            "type": "string",
+            "minLength": 6
+          }
+        },
+        "required": [
+          "email",
+          "password"
+        ]
+      },
+      "RegisterRequest": {
+        "type": "object",
+        "properties": {
+          "username": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 50
+          },
+          "email": {
+            "type": "string",
+            "format": "email"
+          },
+          "password": {
+            "type": "string",
+            "minLength": 6
+          },
+          "verifyCode": {
+            "type": "string",
+            "example": "123456"
+          }
+        },
+        "required": [
+          "username",
+          "email",
+          "password",
+          "verifyCode"
+        ]
+      },
+      "ResetPasswordRequest": {
+        "type": "object",
+        "properties": {
+          "email": {
+            "type": "string",
+            "format": "email"
+          },
+          "password": {
+            "type": "string",
+            "minLength": 6
+          },
+          "verifyCode": {
+            "type": "string",
+            "example": "123456"
+          }
+        },
+        "required": [
+          "email",
+          "password",
+          "verifyCode"
+        ]
+      },
+      "PublishProjectRequest": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "example": "校园共享自习舱"
+          },
+          "categoryId": {
+            "type": "integer",
+            "example": 1
+          },
+          "description": {
+            "type": "string",
+            "example": "项目内容、资金用途和团队情况"
+          },
+          "targetAmount": {
+            "type": "number",
+            "example": 100000
+          },
+          "limitAmount": {
+            "type": "number",
+            "example": 2000
+          },
+          "deadline": {
+            "type": "string",
+            "example": "2027-06-30 23:59:59"
+          },
+          "materialsUrl": {
+            "type": "string",
+            "example": "IMG|/uploads/example.jpg"
+          }
+        },
+        "required": [
+          "title",
+          "categoryId",
+          "description",
+          "targetAmount",
+          "limitAmount",
+          "deadline"
+        ]
+      },
+      "ResubmitProjectRequest": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "example": "AI 智能错题本"
+          },
+          "categoryId": {
+            "type": "integer",
+            "example": 1
+          },
+          "description": {
+            "type": "string",
+            "example": "补充后的项目介绍"
+          },
+          "targetAmount": {
+            "type": "number",
+            "example": 800000
+          },
+          "limitAmount": {
+            "type": "number",
+            "example": 5000
+          },
+          "deadline": {
+            "type": "string",
+            "example": "2027-03-01 23:59:59"
+          },
+          "materialsUrl": {
+            "type": "string",
+            "example": "IMG|/uploads/example.jpg\nDOC|PDF|商业计划书.pdf|1.2 KB|/uploads/demo.pdf"
+          }
+        }
+      },
+      "SignContractRequest": {
+        "type": "object",
+        "properties": {
+          "projectId": {
+            "type": "integer",
+            "example": 1
+          },
+          "supportAmount": {
+            "type": "number",
+            "example": 1000
+          }
+        },
+        "required": [
+          "projectId",
+          "supportAmount"
+        ]
+      },
+      "AuditRequest": {
+        "type": "object",
+        "properties": {
+          "action": {
+            "type": "string",
+            "enum": [
+              "APPROVE",
+              "REJECT"
+            ]
+          },
+          "rejectReason": {
+            "type": "string",
+            "example": "缺少商业计划书"
+          }
+        },
+        "required": [
+          "action"
+        ]
+      },
+      "CategoryRequest": {
+        "type": "object",
+        "properties": {
+          "categoryName": {
+            "type": "string",
+            "example": "教育"
+          }
+        },
+        "required": [
+          "categoryName"
+        ]
+      }
+    }
+  }
+}
