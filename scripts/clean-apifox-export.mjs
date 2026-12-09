@@ -2,7 +2,6 @@ import { readFileSync, writeFileSync } from 'node:fs'
 
 const file = new URL('../docs/apifox/crowdfunding.apifox.json', import.meta.url)
 const data = JSON.parse(readFileSync(file, 'utf8'))
-const moduleId = 9026762
 
 const dedupeByName = (items = []) => {
   const seen = new Set()
@@ -14,9 +13,12 @@ const dedupeByName = (items = []) => {
   })
 }
 
-// Keep only the real API module; the empty default module duplicates the root directory on import.
-data.moduleSettings = (data.moduleSettings || []).filter((m) => String(m.id) === String(moduleId))
-data.apiCollection = (data.apiCollection || []).filter((root) => String(root.moduleId) === String(moduleId))
+// Keep one copy of each module/root/folder, whichever module ID the export currently uses.
+data.moduleSettings = dedupeByName(data.moduleSettings || [])
+data.apiCollection = dedupeByName((data.apiCollection || []).map((root) => ({
+  ...root,
+  name: root.name || `module-${root.moduleId}`,
+})))
 for (const root of data.apiCollection) {
   root.items = dedupeByName(root.items)
 }
@@ -26,12 +28,21 @@ for (const root of data.apiTestCaseCollection || []) {
   root.items = dedupeByName(root.items)
 }
 
-// Remove the empty default response/security/schema roots and duplicate schemas.
-data.responseCollection = (data.responseCollection || []).filter((root) => String(root.moduleId) === String(moduleId))
-data.securitySchemeCollection = (data.securitySchemeCollection || []).filter((root) => String(root.moduleId) === String(moduleId))
+// Deduplicate response/security/schema roots and their items.
+data.responseCollection = dedupeByName((data.responseCollection || []).map((root) => ({
+  ...root,
+  name: root.name || `module-${root.moduleId}`,
+})))
+data.securitySchemeCollection = dedupeByName((data.securitySchemeCollection || []).map((root) => ({
+  ...root,
+  name: root.name || `module-${root.moduleId}`,
+})))
 for (const root of data.securitySchemeCollection) root.items = dedupeByName(root.items)
 
-data.schemaCollection = (data.schemaCollection || []).filter((root) => String(root.moduleId) === String(moduleId))
+data.schemaCollection = dedupeByName((data.schemaCollection || []).map((root) => ({
+  ...root,
+  name: root.name || `module-${root.moduleId}`,
+})))
 for (const root of data.schemaCollection) root.items = dedupeByName(root.items)
 
 // The native export currently omits single test-case definitions; keep the suite importable.

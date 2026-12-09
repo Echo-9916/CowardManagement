@@ -47,13 +47,8 @@
       {
         "id": "default",
         "name": "默认服务",
+        "importSourceServerId": "9026762",
         "moduleId": 9026737
-      },
-      {
-        "id": "9026762",
-        "name": "默认服务",
-        "moduleId": 9026762,
-        "importSourceServerId": "9026762"
       }
     ],
     "cloudMock": {
@@ -66,7 +61,7 @@
   "apiCollection": [
     {
       "name": "根目录",
-      "id": 101462258,
+      "id": 101462003,
       "auth": {
         "type": "noauth"
       },
@@ -83,7 +78,7 @@
       },
       "shareSettings": {},
       "visibility": "SHARED",
-      "moduleId": 9026762,
+      "moduleId": 9026737,
       "preProcessors": [
         {
           "id": "inheritProcessors",
@@ -103,7 +98,7 @@
       "items": [
         {
           "name": "认证",
-          "id": 101462264,
+          "id": 101471639,
           "auth": {},
           "securityScheme": {},
           "parentId": 0,
@@ -118,7 +113,7 @@
           },
           "shareSettings": {},
           "visibility": "INHERITED",
-          "moduleId": 9026762,
+          "moduleId": 9026737,
           "preProcessors": [
             {
               "id": "inheritProcessors",
@@ -139,7 +134,7 @@
             {
               "name": "登录",
               "api": {
-                "id": "546286615",
+                "id": "546345853",
                 "method": "post",
                 "path": "/api/auth/login",
                 "parameters": {
@@ -153,7 +148,7 @@
                 "commonParameters": {},
                 "responses": [
                   {
-                    "id": "173387798",
+                    "id": "176085764",
                     "code": "200",
                     "headers": [],
                     "jsonSchema": {
@@ -172,7 +167,7 @@
                           ]
                         },
                         "data": {
-                          "$ref": "#/definitions/335439317"
+                          "$ref": "#/definitions/335478553"
                         }
                       },
                       "required": [
@@ -195,21 +190,21 @@
                 "responseExamples": [],
                 "requestBody": {
                   "type": "application/json",
-                  "jsonSchema": {
-                    "$ref": "#/definitions/335439340"
-                  },
                   "parameters": [],
-                  "mediaType": "application/json",
-                  "oasExtensions": "",
-                  "required": true,
-                  "additionalContentTypes": [],
+                  "jsonSchema": {
+                    "$ref": "#/definitions/335478576"
+                  },
                   "examples": [
                     {
                       "value": "{\n    \"email\": \"lin@backer.com\",\n    \"password\": \"123456\"\n}",
                       "mediaType": "application/json",
                       "description": ""
                     }
-                  ]
+                  ],
+                  "mediaType": "application/json",
+                  "oasExtensions": "",
+                  "required": true,
+                  "additionalContentTypes": []
                 },
                 "description": "",
                 "tags": [
@@ -222,11 +217,11 @@
                 "ordering": 6,
                 "cases": [
                   {
-                    "id": 440237842,
+                    "id": 440284883,
                     "type": "DEBUG_CASE",
                     "path": null,
                     "name": "Success",
-                    "responseId": "173387798",
+                    "responseId": "176085764",
                     "parameters": {
                       "path": [],
                       "query": [],
@@ -235,8 +230,8 @@
                     },
                     "commonParameters": {},
                     "requestBody": {
-                      "data": "{\n    \"email\": \"lin@backer.com\",\n    \"password\": \"123456\"\n}",
                       "parameters": [],
+                      "data": "{\n    \"email\": \"lin@backer.com\",\n    \"password\": \"123456\"\n}",
                       "type": "application/json",
                       "generateMode": "normal"
                     },
@@ -247,23 +242,17 @@
                     },
                     "requestResult": null,
                     "visibility": "INHERITED",
-                    "moduleId": 9026762,
+                    "moduleId": 9026737,
                     "categoryId": 0,
                     "tagIds": [],
                     "apiTestDataList": [],
                     "preProcessors": [],
                     "postProcessors": [],
-                    "inheritPostProcessors": {
-                      "enable": {},
-                      "defaultEnable": {}
-                    },
-                    "inheritPreProcessors": {
-                      "enable": {},
-                      "defaultEnable": {}
-                    }
+                    "inheritPostProcessors": {},
+                    "inheritPreProcessors": {}
                   },
                   {
-                    "id": 440281238,
+                    "id": 440284884,
                     "type": "DEBUG_CASE",
                     "path": "/api/auth/login",
                     "name": "登录失败：密码错误",
@@ -271,8 +260,8 @@
                     "parameters": {
                       "path": [],
                       "query": [],
-                      "header": [],
-                      "cookie": []
+                      "cookie": [],
+                      "header": []
                     },
                     "commonParameters": {
                       "query": [],
@@ -281,9 +270,9 @@
                       "cookie": []
                     },
                     "requestBody": {
-                      "type": "application/json",
-                      "data": "{\n  \"email\": \"lin@backer.com\",\n  \"password\": \"wrong123\"\n}",
                       "parameters": [],
+                      "data": "{\n  \"email\": \"lin@backer.com\",\n  \"password\": \"wrong123\"\n}",
+                      "type": "application/json",
                       "generateMode": "normal"
                     },
                     "auth": {},
@@ -293,7 +282,7 @@
                     },
                     "requestResult": null,
                     "visibility": "INHERITED",
-                    "moduleId": 9026762,
+                    "moduleId": 9026737,
                     "categoryId": 0,
                     "tagIds": [],
                     "apiTestDataList": [],
@@ -316,7 +305,7 @@
                     "inheritPreProcessors": {}
                   },
                   {
-                    "id": 440281240,
+                    "id": 440284885,
                     "type": "DEBUG_CASE",
                     "path": "/api/auth/login",
                     "name": "登录失败：邮箱格式错误",
@@ -324,8 +313,8 @@
                     "parameters": {
                       "path": [],
                       "query": [],
-                      "header": [],
-                      "cookie": []
+                      "cookie": [],
+                      "header": []
                     },
                     "commonParameters": {
                       "query": [],
@@ -334,9 +323,9 @@
                       "cookie": []
                     },
                     "requestBody": {
-                      "type": "application/json",
-                      "data": "{\n  \"email\": \"not-an-email\",\n  \"password\": \"123456\"\n}",
                       "parameters": [],
+                      "data": "{\n  \"email\": \"not-an-email\",\n  \"password\": \"123456\"\n}",
+                      "type": "application/json",
                       "generateMode": "normal"
                     },
                     "auth": {},
@@ -346,7 +335,7 @@
                     },
                     "requestResult": null,
                     "visibility": "INHERITED",
-                    "moduleId": 9026762,
+                    "moduleId": 9026737,
                     "categoryId": 0,
                     "tagIds": [],
                     "apiTestDataList": [],
@@ -379,7 +368,7 @@
                 "commonResponseStatus": {},
                 "responseChildren": [],
                 "visibility": "INHERITED",
-                "moduleId": 9026762,
+                "moduleId": 9026737,
                 "oasExtensions": "",
                 "type": "http",
                 "preProcessors": [],
@@ -391,7 +380,7 @@
             {
               "name": "注册",
               "api": {
-                "id": "546286616",
+                "id": "546345854",
                 "method": "post",
                 "path": "/api/auth/register",
                 "parameters": {
@@ -405,7 +394,7 @@
                 "commonParameters": {},
                 "responses": [
                   {
-                    "id": "138003174",
+                    "id": "199062576",
                     "code": "201",
                     "headers": [],
                     "jsonSchema": {
@@ -424,7 +413,7 @@
                           ]
                         },
                         "data": {
-                          "$ref": "#/definitions/335439317"
+                          "$ref": "#/definitions/335478553"
                         }
                       },
                       "required": [
@@ -447,21 +436,21 @@
                 "responseExamples": [],
                 "requestBody": {
                   "type": "application/json",
-                  "jsonSchema": {
-                    "$ref": "#/definitions/335439341"
-                  },
                   "parameters": [],
-                  "mediaType": "application/json",
-                  "oasExtensions": "",
-                  "required": true,
-                  "additionalContentTypes": [],
+                  "jsonSchema": {
+                    "$ref": "#/definitions/335478577"
+                  },
                   "examples": [
                     {
                       "value": "{\n    \"username\": \"张小明\",\n    \"email\": \"zhang@example.com\",\n    \"password\": \"123456\",\n    \"verifyCode\": \"123456\"\n}",
                       "mediaType": "application/json",
                       "description": ""
                     }
-                  ]
+                  ],
+                  "mediaType": "application/json",
+                  "oasExtensions": "",
+                  "required": true,
+                  "additionalContentTypes": []
                 },
                 "description": "",
                 "tags": [
@@ -474,11 +463,11 @@
                 "ordering": 12,
                 "cases": [
                   {
-                    "id": 440237843,
+                    "id": 440284886,
                     "type": "DEBUG_CASE",
                     "path": null,
                     "name": "Success",
-                    "responseId": "138003174",
+                    "responseId": "199062576",
                     "parameters": {
                       "path": [],
                       "query": [],
@@ -487,8 +476,8 @@
                     },
                     "commonParameters": {},
                     "requestBody": {
-                      "data": "{\n    \"username\": \"张小明\",\n    \"email\": \"zhang@example.com\",\n    \"password\": \"123456\",\n    \"verifyCode\": \"123456\"\n}",
                       "parameters": [],
+                      "data": "{\n    \"username\": \"张小明\",\n    \"email\": \"zhang@example.com\",\n    \"password\": \"123456\",\n    \"verifyCode\": \"123456\"\n}",
                       "type": "application/json",
                       "generateMode": "normal"
                     },
@@ -499,23 +488,17 @@
                     },
                     "requestResult": null,
                     "visibility": "INHERITED",
-                    "moduleId": 9026762,
+                    "moduleId": 9026737,
                     "categoryId": 0,
                     "tagIds": [],
                     "apiTestDataList": [],
                     "preProcessors": [],
                     "postProcessors": [],
-                    "inheritPostProcessors": {
-                      "enable": {},
-                      "defaultEnable": {}
-                    },
-                    "inheritPreProcessors": {
-                      "enable": {},
-                      "defaultEnable": {}
-                    }
+                    "inheritPostProcessors": {},
+                    "inheritPreProcessors": {}
                   },
                   {
-                    "id": 440281300,
+                    "id": 440284887,
                     "type": "DEBUG_CASE",
                     "path": "/api/auth/register",
                     "name": "注册失败：缺少验证码",
@@ -523,8 +506,8 @@
                     "parameters": {
                       "path": [],
                       "query": [],
-                      "header": [],
-                      "cookie": []
+                      "cookie": [],
+                      "header": []
                     },
                     "commonParameters": {
                       "query": [],
@@ -533,9 +516,9 @@
                       "cookie": []
                     },
                     "requestBody": {
-                      "type": "application/json",
-                      "data": "{\n  \"username\": \"测试用户\",\n  \"email\": \"newuser@example.com\",\n  \"password\": \"123456\"\n}",
                       "parameters": [],
+                      "data": "{\n  \"username\": \"测试用户\",\n  \"email\": \"newuser@example.com\",\n  \"password\": \"123456\"\n}",
+                      "type": "application/json",
                       "generateMode": "normal"
                     },
                     "auth": {},
@@ -545,7 +528,7 @@
                     },
                     "requestResult": null,
                     "visibility": "INHERITED",
-                    "moduleId": 9026762,
+                    "moduleId": 9026737,
                     "categoryId": 0,
                     "tagIds": [],
                     "apiTestDataList": [],
@@ -578,7 +561,7 @@
                 "commonResponseStatus": {},
                 "responseChildren": [],
                 "visibility": "INHERITED",
-                "moduleId": 9026762,
+                "moduleId": 9026737,
                 "oasExtensions": "",
                 "type": "http",
                 "preProcessors": [],
@@ -590,7 +573,7 @@
             {
               "name": "重置密码",
               "api": {
-                "id": "546286617",
+                "id": "546345855",
                 "method": "post",
                 "path": "/api/auth/password/reset",
                 "parameters": {
@@ -604,7 +587,7 @@
                 "commonParameters": {},
                 "responses": [
                   {
-                    "id": "179970325",
+                    "id": "131558256",
                     "code": "200",
                     "headers": [],
                     "jsonSchema": {
@@ -623,7 +606,7 @@
                           ]
                         },
                         "data": {
-                          "$ref": "#/definitions/335439331"
+                          "$ref": "#/definitions/335478567"
                         }
                       },
                       "required": [
@@ -646,21 +629,21 @@
                 "responseExamples": [],
                 "requestBody": {
                   "type": "application/json",
-                  "jsonSchema": {
-                    "$ref": "#/definitions/335439342"
-                  },
                   "parameters": [],
-                  "mediaType": "application/json",
-                  "oasExtensions": "",
-                  "required": true,
-                  "additionalContentTypes": [],
+                  "jsonSchema": {
+                    "$ref": "#/definitions/335478578"
+                  },
                   "examples": [
                     {
                       "value": "{\n    \"email\": \"lin@backer.com\",\n    \"password\": \"654321\",\n    \"verifyCode\": \"123456\"\n}",
                       "mediaType": "application/json",
                       "description": ""
                     }
-                  ]
+                  ],
+                  "mediaType": "application/json",
+                  "oasExtensions": "",
+                  "required": true,
+                  "additionalContentTypes": []
                 },
                 "description": "",
                 "tags": [
@@ -673,11 +656,11 @@
                 "ordering": 18,
                 "cases": [
                   {
-                    "id": 440237844,
+                    "id": 440284888,
                     "type": "DEBUG_CASE",
                     "path": null,
                     "name": "Success",
-                    "responseId": "179970325",
+                    "responseId": "131558256",
                     "parameters": {
                       "path": [],
                       "query": [],
@@ -686,8 +669,8 @@
                     },
                     "commonParameters": {},
                     "requestBody": {
-                      "data": "{\n    \"email\": \"lin@backer.com\",\n    \"password\": \"654321\",\n    \"verifyCode\": \"123456\"\n}",
                       "parameters": [],
+                      "data": "{\n    \"email\": \"lin@backer.com\",\n    \"password\": \"654321\",\n    \"verifyCode\": \"123456\"\n}",
                       "type": "application/json",
                       "generateMode": "normal"
                     },
@@ -698,23 +681,17 @@
                     },
                     "requestResult": null,
                     "visibility": "INHERITED",
-                    "moduleId": 9026762,
+                    "moduleId": 9026737,
                     "categoryId": 0,
                     "tagIds": [],
                     "apiTestDataList": [],
                     "preProcessors": [],
                     "postProcessors": [],
-                    "inheritPostProcessors": {
-                      "enable": {},
-                      "defaultEnable": {}
-                    },
-                    "inheritPreProcessors": {
-                      "enable": {},
-                      "defaultEnable": {}
-                    }
+                    "inheritPostProcessors": {},
+                    "inheritPreProcessors": {}
                   },
                   {
-                    "id": 440281301,
+                    "id": 440284889,
                     "type": "DEBUG_CASE",
                     "path": "/api/auth/password/reset",
                     "name": "重置密码失败：验证码错误",
@@ -722,8 +699,8 @@
                     "parameters": {
                       "path": [],
                       "query": [],
-                      "header": [],
-                      "cookie": []
+                      "cookie": [],
+                      "header": []
                     },
                     "commonParameters": {
                       "query": [],
@@ -732,9 +709,9 @@
                       "cookie": []
                     },
                     "requestBody": {
-                      "type": "application/json",
-                      "data": "{\n  \"email\": \"lin@backer.com\",\n  \"password\": \"654321\",\n  \"verifyCode\": \"000000\"\n}",
                       "parameters": [],
+                      "data": "{\n  \"email\": \"lin@backer.com\",\n  \"password\": \"654321\",\n  \"verifyCode\": \"000000\"\n}",
+                      "type": "application/json",
                       "generateMode": "normal"
                     },
                     "auth": {},
@@ -744,7 +721,7 @@
                     },
                     "requestResult": null,
                     "visibility": "INHERITED",
-                    "moduleId": 9026762,
+                    "moduleId": 9026737,
                     "categoryId": 0,
                     "tagIds": [],
                     "apiTestDataList": [],
@@ -777,7 +754,7 @@
                 "commonResponseStatus": {},
                 "responseChildren": [],
                 "visibility": "INHERITED",
-                "moduleId": 9026762,
+                "moduleId": 9026737,
                 "oasExtensions": "",
                 "type": "http",
                 "preProcessors": [],
@@ -789,7 +766,7 @@
             {
               "name": "当前登录用户",
               "api": {
-                "id": "546286618",
+                "id": "546345856",
                 "method": "get",
                 "path": "/api/auth/me",
                 "parameters": {
@@ -806,7 +783,7 @@
                     {
                       "id": "o_XRu1K7wNbNzVwC7yq0z",
                       "schemeIds": [
-                        2063785
+                        2064002
                       ]
                     }
                   ],
@@ -814,7 +791,7 @@
                   "use": {
                     "id": "o_XRu1K7wNbNzVwC7yq0z",
                     "configs": {
-                      "2063785": {
+                      "2064002": {
                         "authConfigs": {
                           "x-apifox": {
                             "value": "{{apiKey}}"
@@ -825,14 +802,14 @@
                   },
                   "scopes": {
                     "o_XRu1K7wNbNzVwC7yq0z": {
-                      "2063785": []
+                      "2064002": []
                     }
                   }
                 },
                 "commonParameters": {},
                 "responses": [
                   {
-                    "id": "104945595",
+                    "id": "173975408",
                     "code": "200",
                     "headers": [],
                     "jsonSchema": {
@@ -851,7 +828,7 @@
                           ]
                         },
                         "data": {
-                          "$ref": "#/definitions/335439317"
+                          "$ref": "#/definitions/335478553"
                         }
                       },
                       "required": [
@@ -875,9 +852,9 @@
                 "requestBody": {
                   "type": "none",
                   "parameters": [],
+                  "oasExtensions": "",
                   "required": false,
-                  "additionalContentTypes": [],
-                  "oasExtensions": ""
+                  "additionalContentTypes": []
                 },
                 "description": "",
                 "tags": [
@@ -890,11 +867,11 @@
                 "ordering": 24,
                 "cases": [
                   {
-                    "id": 440237845,
+                    "id": 440284890,
                     "type": "DEBUG_CASE",
                     "path": null,
                     "name": "Success",
-                    "responseId": "104945595",
+                    "responseId": "173975408",
                     "parameters": {
                       "path": [],
                       "query": [],
@@ -914,23 +891,17 @@
                     },
                     "requestResult": null,
                     "visibility": "INHERITED",
-                    "moduleId": 9026762,
+                    "moduleId": 9026737,
                     "categoryId": 0,
                     "tagIds": [],
                     "apiTestDataList": [],
                     "preProcessors": [],
                     "postProcessors": [],
-                    "inheritPostProcessors": {
-                      "enable": {},
-                      "defaultEnable": {}
-                    },
-                    "inheritPreProcessors": {
-                      "enable": {},
-                      "defaultEnable": {}
-                    }
+                    "inheritPostProcessors": {},
+                    "inheritPreProcessors": {}
                   },
                   {
-                    "id": 440281302,
+                    "id": 440284891,
                     "type": "DEBUG_CASE",
                     "path": "/api/auth/me",
                     "name": "当前用户失败：未登录",
@@ -938,8 +909,8 @@
                     "parameters": {
                       "path": [],
                       "query": [],
-                      "header": [],
-                      "cookie": []
+                      "cookie": [],
+                      "header": []
                     },
                     "commonParameters": {
                       "query": [],
@@ -948,9 +919,9 @@
                       "cookie": []
                     },
                     "requestBody": {
-                      "type": "none",
-                      "data": "",
                       "parameters": [],
+                      "data": "",
+                      "type": "none",
                       "generateMode": "normal"
                     },
                     "auth": {},
@@ -960,7 +931,7 @@
                     },
                     "requestResult": null,
                     "visibility": "INHERITED",
-                    "moduleId": 9026762,
+                    "moduleId": 9026737,
                     "categoryId": 0,
                     "tagIds": [],
                     "apiTestDataList": [],
@@ -993,7 +964,7 @@
                 "commonResponseStatus": {},
                 "responseChildren": [],
                 "visibility": "INHERITED",
-                "moduleId": 9026762,
+                "moduleId": 9026737,
                 "oasExtensions": "",
                 "type": "http",
                 "preProcessors": [],
@@ -1005,7 +976,7 @@
             {
               "name": "退出登录",
               "api": {
-                "id": "546286619",
+                "id": "546345857",
                 "method": "post",
                 "path": "/api/auth/logout",
                 "parameters": {
@@ -1022,7 +993,7 @@
                     {
                       "id": "D34p0Wnbehy4DxYTfs9Bl",
                       "schemeIds": [
-                        2063785
+                        2064002
                       ]
                     }
                   ],
@@ -1030,7 +1001,7 @@
                   "use": {
                     "id": "D34p0Wnbehy4DxYTfs9Bl",
                     "configs": {
-                      "2063785": {
+                      "2064002": {
                         "authConfigs": {
                           "x-apifox": {
                             "value": "{{apiKey}}"
@@ -1041,14 +1012,14 @@
                   },
                   "scopes": {
                     "D34p0Wnbehy4DxYTfs9Bl": {
-                      "2063785": []
+                      "2064002": []
                     }
                   }
                 },
                 "commonParameters": {},
                 "responses": [
                   {
-                    "id": "125624948",
+                    "id": "121332524",
                     "code": "200",
                     "headers": [],
                     "jsonSchema": {
@@ -1067,7 +1038,7 @@
                           ]
                         },
                         "data": {
-                          "$ref": "#/definitions/335439331"
+                          "$ref": "#/definitions/335478567"
                         }
                       },
                       "required": [
@@ -1091,9 +1062,9 @@
                 "requestBody": {
                   "type": "none",
                   "parameters": [],
+                  "oasExtensions": "",
                   "required": false,
-                  "additionalContentTypes": [],
-                  "oasExtensions": ""
+                  "additionalContentTypes": []
                 },
                 "description": "",
                 "tags": [
@@ -1106,11 +1077,11 @@
                 "ordering": 30,
                 "cases": [
                   {
-                    "id": 440237846,
+                    "id": 440284892,
                     "type": "DEBUG_CASE",
                     "path": null,
                     "name": "Success",
-                    "responseId": "125624948",
+                    "responseId": "121332524",
                     "parameters": {
                       "path": [],
                       "query": [],
@@ -1130,20 +1101,14 @@
                     },
                     "requestResult": null,
                     "visibility": "INHERITED",
-                    "moduleId": 9026762,
+                    "moduleId": 9026737,
                     "categoryId": 0,
                     "tagIds": [],
                     "apiTestDataList": [],
                     "preProcessors": [],
                     "postProcessors": [],
-                    "inheritPostProcessors": {
-                      "enable": {},
-                      "defaultEnable": {}
-                    },
-                    "inheritPreProcessors": {
-                      "enable": {},
-                      "defaultEnable": {}
-                    }
+                    "inheritPostProcessors": {},
+                    "inheritPreProcessors": {}
                   }
                 ],
                 "mocks": [],
@@ -1156,7 +1121,7 @@
                 "commonResponseStatus": {},
                 "responseChildren": [],
                 "visibility": "INHERITED",
-                "moduleId": 9026762,
+                "moduleId": 9026737,
                 "oasExtensions": "",
                 "type": "http",
                 "preProcessors": [],
@@ -1169,7 +1134,7 @@
         },
         {
           "name": "项目大厅",
-          "id": 101462265,
+          "id": 101471640,
           "auth": {},
           "securityScheme": {},
           "parentId": 0,
@@ -1184,7 +1149,7 @@
           },
           "shareSettings": {},
           "visibility": "INHERITED",
-          "moduleId": 9026762,
+          "moduleId": 9026737,
           "preProcessors": [
             {
               "id": "inheritProcessors",
@@ -1205,7 +1170,7 @@
             {
               "name": "项目大厅列表",
               "api": {
-                "id": "546286620",
+                "id": "546345858",
                 "method": "get",
                 "path": "/api/projects",
                 "parameters": {
@@ -1221,7 +1186,8 @@
                       "type": "string",
                       "schema": {
                         "type": "string"
-                      }
+                      },
+                      "omitGeneratedExample": false
                     },
                     {
                       "id": "jtujwTAgfe",
@@ -1233,7 +1199,8 @@
                       "type": "integer",
                       "schema": {
                         "type": "integer"
-                      }
+                      },
+                      "omitGeneratedExample": false
                     },
                     {
                       "id": "WZrcvWoJLv",
@@ -1245,7 +1212,8 @@
                       "type": "number",
                       "schema": {
                         "type": "number"
-                      }
+                      },
+                      "omitGeneratedExample": false
                     },
                     {
                       "id": "IiW3hVv23r",
@@ -1257,7 +1225,8 @@
                       "type": "number",
                       "schema": {
                         "type": "number"
-                      }
+                      },
+                      "omitGeneratedExample": false
                     },
                     {
                       "id": "hTaHHTCi7Q",
@@ -1269,7 +1238,8 @@
                       "type": "number",
                       "schema": {
                         "type": "number"
-                      }
+                      },
+                      "omitGeneratedExample": false
                     },
                     {
                       "id": "JUj7yxTvFl",
@@ -1281,7 +1251,8 @@
                       "type": "number",
                       "schema": {
                         "type": "number"
-                      }
+                      },
+                      "omitGeneratedExample": false
                     },
                     {
                       "id": "ENanIZM22T",
@@ -1293,7 +1264,8 @@
                       "type": "integer",
                       "schema": {
                         "type": "integer"
-                      }
+                      },
+                      "omitGeneratedExample": false
                     },
                     {
                       "id": "VBx21j8XxW",
@@ -1312,7 +1284,8 @@
                           "amount",
                           "rate"
                         ]
-                      }
+                      },
+                      "omitGeneratedExample": false
                     },
                     {
                       "id": "jkKfqbDdGv",
@@ -1325,7 +1298,8 @@
                       "schema": {
                         "type": "integer",
                         "default": 1
-                      }
+                      },
+                      "omitGeneratedExample": false
                     },
                     {
                       "id": "hSjuXT5RVE",
@@ -1338,7 +1312,8 @@
                       "schema": {
                         "type": "integer",
                         "default": 12
-                      }
+                      },
+                      "omitGeneratedExample": false
                     }
                   ],
                   "cookie": [],
@@ -1349,7 +1324,7 @@
                 "commonParameters": {},
                 "responses": [
                   {
-                    "id": "171088742",
+                    "id": "148771404",
                     "code": "200",
                     "headers": [],
                     "jsonSchema": {
@@ -1368,7 +1343,7 @@
                           ]
                         },
                         "data": {
-                          "$ref": "#/definitions/335439334"
+                          "$ref": "#/definitions/335478570"
                         }
                       },
                       "required": [
@@ -1392,9 +1367,9 @@
                 "requestBody": {
                   "type": "none",
                   "parameters": [],
+                  "oasExtensions": "",
                   "required": false,
-                  "additionalContentTypes": [],
-                  "oasExtensions": ""
+                  "additionalContentTypes": []
                 },
                 "description": "",
                 "tags": [
@@ -1407,11 +1382,11 @@
                 "ordering": 6,
                 "cases": [
                   {
-                    "id": 440237847,
+                    "id": 440284893,
                     "type": "DEBUG_CASE",
                     "path": null,
                     "name": "Success",
-                    "responseId": "171088742",
+                    "responseId": "148771404",
                     "parameters": {
                       "path": [],
                       "query": [
@@ -1542,23 +1517,17 @@
                     },
                     "requestResult": null,
                     "visibility": "INHERITED",
-                    "moduleId": 9026762,
+                    "moduleId": 9026737,
                     "categoryId": 0,
                     "tagIds": [],
                     "apiTestDataList": [],
                     "preProcessors": [],
                     "postProcessors": [],
-                    "inheritPostProcessors": {
-                      "enable": {},
-                      "defaultEnable": {}
-                    },
-                    "inheritPreProcessors": {
-                      "enable": {},
-                      "defaultEnable": {}
-                    }
+                    "inheritPostProcessors": {},
+                    "inheritPreProcessors": {}
                   },
                   {
-                    "id": 440281304,
+                    "id": 440284894,
                     "type": "DEBUG_CASE",
                     "path": "/api/projects",
                     "name": "项目大厅失败：金额参数类型错误",
@@ -1567,16 +1536,19 @@
                       "path": [],
                       "query": [
                         {
-                          "name": "minAmount",
-                          "value": "abc",
-                          "required": false,
-                          "enable": true,
                           "id": "N9bcwMoUGS",
-                          "relatedName": "minAmount"
+                          "relatedId": "WZrcvWoJLv",
+                          "relatedName": "minAmount",
+                          "name": "minAmount",
+                          "type": "number",
+                          "value": "abc",
+                          "enable": true,
+                          "description": "",
+                          "isDelete": false
                         }
                       ],
-                      "header": [],
-                      "cookie": []
+                      "cookie": [],
+                      "header": []
                     },
                     "commonParameters": {
                       "query": [],
@@ -1585,9 +1557,9 @@
                       "cookie": []
                     },
                     "requestBody": {
-                      "type": "none",
-                      "data": "",
                       "parameters": [],
+                      "data": "",
+                      "type": "none",
                       "generateMode": "normal"
                     },
                     "auth": {},
@@ -1597,7 +1569,7 @@
                     },
                     "requestResult": null,
                     "visibility": "INHERITED",
-                    "moduleId": 9026762,
+                    "moduleId": 9026737,
                     "categoryId": 0,
                     "tagIds": [],
                     "apiTestDataList": [],
@@ -1630,7 +1602,7 @@
                 "commonResponseStatus": {},
                 "responseChildren": [],
                 "visibility": "INHERITED",
-                "moduleId": 9026762,
+                "moduleId": 9026737,
                 "oasExtensions": "",
                 "type": "http",
                 "preProcessors": [],
@@ -1642,7 +1614,7 @@
             {
               "name": "项目详情",
               "api": {
-                "id": "546286621",
+                "id": "546345859",
                 "method": "get",
                 "path": "/api/projects/{id}",
                 "parameters": {
@@ -1657,7 +1629,8 @@
                       "type": "integer",
                       "schema": {
                         "type": "integer"
-                      }
+                      },
+                      "omitGeneratedExample": false
                     }
                   ],
                   "query": [],
@@ -1669,7 +1642,7 @@
                 "commonParameters": {},
                 "responses": [
                   {
-                    "id": "197641909",
+                    "id": "131612647",
                     "code": "200",
                     "headers": [],
                     "jsonSchema": {
@@ -1688,7 +1661,7 @@
                           ]
                         },
                         "data": {
-                          "$ref": "#/definitions/335439319"
+                          "$ref": "#/definitions/335478555"
                         }
                       },
                       "required": [
@@ -1712,9 +1685,9 @@
                 "requestBody": {
                   "type": "none",
                   "parameters": [],
+                  "oasExtensions": "",
                   "required": false,
-                  "additionalContentTypes": [],
-                  "oasExtensions": ""
+                  "additionalContentTypes": []
                 },
                 "description": "",
                 "tags": [
@@ -1727,11 +1700,11 @@
                 "ordering": 12,
                 "cases": [
                   {
-                    "id": 440237848,
+                    "id": 440284895,
                     "type": "DEBUG_CASE",
                     "path": null,
                     "name": "Success",
-                    "responseId": "197641909",
+                    "responseId": "131612647",
                     "parameters": {
                       "path": [
                         {
@@ -1760,23 +1733,17 @@
                     },
                     "requestResult": null,
                     "visibility": "INHERITED",
-                    "moduleId": 9026762,
+                    "moduleId": 9026737,
                     "categoryId": 0,
                     "tagIds": [],
                     "apiTestDataList": [],
                     "preProcessors": [],
                     "postProcessors": [],
-                    "inheritPostProcessors": {
-                      "enable": {},
-                      "defaultEnable": {}
-                    },
-                    "inheritPreProcessors": {
-                      "enable": {},
-                      "defaultEnable": {}
-                    }
+                    "inheritPostProcessors": {},
+                    "inheritPreProcessors": {}
                   },
                   {
-                    "id": 440281306,
+                    "id": 440284896,
                     "type": "DEBUG_CASE",
                     "path": "/api/projects/9999",
                     "name": "项目详情失败：项目不存在",
@@ -1784,8 +1751,8 @@
                     "parameters": {
                       "path": [],
                       "query": [],
-                      "header": [],
-                      "cookie": []
+                      "cookie": [],
+                      "header": []
                     },
                     "commonParameters": {
                       "query": [],
@@ -1794,9 +1761,9 @@
                       "cookie": []
                     },
                     "requestBody": {
-                      "type": "none",
-                      "data": "",
                       "parameters": [],
+                      "data": "",
+                      "type": "none",
                       "generateMode": "normal"
                     },
                     "auth": {},
@@ -1806,7 +1773,7 @@
                     },
                     "requestResult": null,
                     "visibility": "INHERITED",
-                    "moduleId": 9026762,
+                    "moduleId": 9026737,
                     "categoryId": 0,
                     "tagIds": [],
                     "apiTestDataList": [],
@@ -1839,7 +1806,7 @@
                 "commonResponseStatus": {},
                 "responseChildren": [],
                 "visibility": "INHERITED",
-                "moduleId": 9026762,
+                "moduleId": 9026737,
                 "oasExtensions": "",
                 "type": "http",
                 "preProcessors": [],
@@ -1852,7 +1819,7 @@
         },
         {
           "name": "项目发布",
-          "id": 101462266,
+          "id": 101471641,
           "auth": {},
           "securityScheme": {},
           "parentId": 0,
@@ -1867,7 +1834,7 @@
           },
           "shareSettings": {},
           "visibility": "INHERITED",
-          "moduleId": 9026762,
+          "moduleId": 9026737,
           "preProcessors": [
             {
               "id": "inheritProcessors",
@@ -1888,7 +1855,7 @@
             {
               "name": "发布项目",
               "api": {
-                "id": "546286622",
+                "id": "546345860",
                 "method": "post",
                 "path": "/api/projects",
                 "parameters": {
@@ -1905,7 +1872,7 @@
                     {
                       "id": "BQF8gq76BxDMEtUz10LzI",
                       "schemeIds": [
-                        2063785
+                        2064002
                       ]
                     }
                   ],
@@ -1913,7 +1880,7 @@
                   "use": {
                     "id": "BQF8gq76BxDMEtUz10LzI",
                     "configs": {
-                      "2063785": {
+                      "2064002": {
                         "authConfigs": {
                           "x-apifox": {
                             "value": "{{apiKey}}"
@@ -1924,14 +1891,14 @@
                   },
                   "scopes": {
                     "BQF8gq76BxDMEtUz10LzI": {
-                      "2063785": []
+                      "2064002": []
                     }
                   }
                 },
                 "commonParameters": {},
                 "responses": [
                   {
-                    "id": "185399718",
+                    "id": "160436841",
                     "code": "201",
                     "headers": [],
                     "jsonSchema": {
@@ -1950,7 +1917,7 @@
                           ]
                         },
                         "data": {
-                          "$ref": "#/definitions/335439332"
+                          "$ref": "#/definitions/335478568"
                         }
                       },
                       "required": [
@@ -1973,10 +1940,10 @@
                 "responseExamples": [],
                 "requestBody": {
                   "type": "application/json",
-                  "jsonSchema": {
-                    "$ref": "#/definitions/335439343"
-                  },
                   "parameters": [],
+                  "jsonSchema": {
+                    "$ref": "#/definitions/335478579"
+                  },
                   "mediaType": "application/json",
                   "oasExtensions": "",
                   "required": true,
@@ -1993,11 +1960,11 @@
                 "ordering": 6,
                 "cases": [
                   {
-                    "id": 440237849,
+                    "id": 440284897,
                     "type": "DEBUG_CASE",
                     "path": null,
                     "name": "Success",
-                    "responseId": "185399718",
+                    "responseId": "160436841",
                     "parameters": {
                       "path": [],
                       "query": [],
@@ -2006,8 +1973,8 @@
                     },
                     "commonParameters": {},
                     "requestBody": {
-                      "data": "",
                       "parameters": [],
+                      "data": "",
                       "type": "application/json",
                       "generateMode": "normal"
                     },
@@ -2018,23 +1985,17 @@
                     },
                     "requestResult": null,
                     "visibility": "INHERITED",
-                    "moduleId": 9026762,
+                    "moduleId": 9026737,
                     "categoryId": 0,
                     "tagIds": [],
                     "apiTestDataList": [],
                     "preProcessors": [],
                     "postProcessors": [],
-                    "inheritPostProcessors": {
-                      "enable": {},
-                      "defaultEnable": {}
-                    },
-                    "inheritPreProcessors": {
-                      "enable": {},
-                      "defaultEnable": {}
-                    }
+                    "inheritPostProcessors": {},
+                    "inheritPreProcessors": {}
                   },
                   {
-                    "id": 440281308,
+                    "id": 440284898,
                     "type": "DEBUG_CASE",
                     "path": "/api/projects",
                     "name": "发布项目失败：未登录",
@@ -2042,8 +2003,8 @@
                     "parameters": {
                       "path": [],
                       "query": [],
-                      "header": [],
-                      "cookie": []
+                      "cookie": [],
+                      "header": []
                     },
                     "commonParameters": {
                       "query": [],
@@ -2052,9 +2013,9 @@
                       "cookie": []
                     },
                     "requestBody": {
-                      "type": "application/json",
-                      "data": "{\n  \"title\": \"接口测试项目\",\n  \"categoryId\": 1,\n  \"description\": \"这是一段用于接口测试的有效项目介绍，长度超过二十个字符。\",\n  \"targetAmount\": 100000,\n  \"limitAmount\": 2000,\n  \"deadline\": \"2027-06-30 23:59:59\",\n  \"materialsUrl\": \"IMG|/uploads/example.jpg\"\n}",
                       "parameters": [],
+                      "data": "{\n  \"title\": \"接口测试项目\",\n  \"categoryId\": 1,\n  \"description\": \"这是一段用于接口测试的有效项目介绍，长度超过二十个字符。\",\n  \"targetAmount\": 100000,\n  \"limitAmount\": 2000,\n  \"deadline\": \"2027-06-30 23:59:59\",\n  \"materialsUrl\": \"IMG|/uploads/example.jpg\"\n}",
+                      "type": "application/json",
                       "generateMode": "normal"
                     },
                     "auth": {},
@@ -2064,7 +2025,7 @@
                     },
                     "requestResult": null,
                     "visibility": "INHERITED",
-                    "moduleId": 9026762,
+                    "moduleId": 9026737,
                     "categoryId": 0,
                     "tagIds": [],
                     "apiTestDataList": [],
@@ -2087,7 +2048,7 @@
                     "inheritPreProcessors": {}
                   },
                   {
-                    "id": 440281313,
+                    "id": 440284899,
                     "type": "DEBUG_CASE",
                     "path": "/api/projects",
                     "name": "发布项目失败：缺少标题",
@@ -2095,8 +2056,8 @@
                     "parameters": {
                       "path": [],
                       "query": [],
-                      "header": [],
-                      "cookie": []
+                      "cookie": [],
+                      "header": []
                     },
                     "commonParameters": {
                       "query": [],
@@ -2105,9 +2066,9 @@
                       "cookie": []
                     },
                     "requestBody": {
-                      "type": "application/json",
-                      "data": "{\n  \"title\": \"\",\n  \"categoryId\": 1,\n  \"description\": \"这是一段用于接口测试的有效项目介绍，长度超过二十个字符。\",\n  \"targetAmount\": 100000,\n  \"limitAmount\": 2000,\n  \"deadline\": \"2027-06-30 23:59:59\",\n  \"materialsUrl\": \"IMG|/uploads/example.jpg\"\n}",
                       "parameters": [],
+                      "data": "{\n  \"title\": \"\",\n  \"categoryId\": 1,\n  \"description\": \"这是一段用于接口测试的有效项目介绍，长度超过二十个字符。\",\n  \"targetAmount\": 100000,\n  \"limitAmount\": 2000,\n  \"deadline\": \"2027-06-30 23:59:59\",\n  \"materialsUrl\": \"IMG|/uploads/example.jpg\"\n}",
+                      "type": "application/json",
                       "generateMode": "normal"
                     },
                     "auth": {},
@@ -2117,7 +2078,7 @@
                     },
                     "requestResult": null,
                     "visibility": "INHERITED",
-                    "moduleId": 9026762,
+                    "moduleId": 9026737,
                     "categoryId": 0,
                     "tagIds": [],
                     "apiTestDataList": [],
@@ -2150,7 +2111,7 @@
                 "commonResponseStatus": {},
                 "responseChildren": [],
                 "visibility": "INHERITED",
-                "moduleId": 9026762,
+                "moduleId": 9026737,
                 "oasExtensions": "",
                 "type": "http",
                 "preProcessors": [],
@@ -2162,7 +2123,7 @@
             {
               "name": "重新提交项目",
               "api": {
-                "id": "546286623",
+                "id": "546345861",
                 "method": "post",
                 "path": "/api/projects/{id}/resubmit",
                 "parameters": {
@@ -2177,7 +2138,8 @@
                       "type": "integer",
                       "schema": {
                         "type": "integer"
-                      }
+                      },
+                      "omitGeneratedExample": false
                     }
                   ],
                   "query": [],
@@ -2192,7 +2154,7 @@
                     {
                       "id": "BsnCt8_PMKts1bvggs3pf",
                       "schemeIds": [
-                        2063785
+                        2064002
                       ]
                     }
                   ],
@@ -2200,7 +2162,7 @@
                   "use": {
                     "id": "BsnCt8_PMKts1bvggs3pf",
                     "configs": {
-                      "2063785": {
+                      "2064002": {
                         "authConfigs": {
                           "x-apifox": {
                             "value": "{{apiKey}}"
@@ -2211,14 +2173,14 @@
                   },
                   "scopes": {
                     "BsnCt8_PMKts1bvggs3pf": {
-                      "2063785": []
+                      "2064002": []
                     }
                   }
                 },
                 "commonParameters": {},
                 "responses": [
                   {
-                    "id": "104590000",
+                    "id": "136189169",
                     "code": "200",
                     "headers": [],
                     "jsonSchema": {
@@ -2237,7 +2199,7 @@
                           ]
                         },
                         "data": {
-                          "$ref": "#/definitions/335439332"
+                          "$ref": "#/definitions/335478568"
                         }
                       },
                       "required": [
@@ -2260,10 +2222,10 @@
                 "responseExamples": [],
                 "requestBody": {
                   "type": "application/json",
-                  "jsonSchema": {
-                    "$ref": "#/definitions/335439344"
-                  },
                   "parameters": [],
+                  "jsonSchema": {
+                    "$ref": "#/definitions/335478580"
+                  },
                   "mediaType": "application/json",
                   "oasExtensions": "",
                   "required": true,
@@ -2280,11 +2242,11 @@
                 "ordering": 12,
                 "cases": [
                   {
-                    "id": 440237850,
+                    "id": 440284900,
                     "type": "DEBUG_CASE",
                     "path": null,
                     "name": "Success",
-                    "responseId": "104590000",
+                    "responseId": "136189169",
                     "parameters": {
                       "path": [
                         {
@@ -2302,8 +2264,8 @@
                     },
                     "commonParameters": {},
                     "requestBody": {
-                      "data": "",
                       "parameters": [],
+                      "data": "",
                       "type": "application/json",
                       "generateMode": "normal"
                     },
@@ -2314,23 +2276,17 @@
                     },
                     "requestResult": null,
                     "visibility": "INHERITED",
-                    "moduleId": 9026762,
+                    "moduleId": 9026737,
                     "categoryId": 0,
                     "tagIds": [],
                     "apiTestDataList": [],
                     "preProcessors": [],
                     "postProcessors": [],
-                    "inheritPostProcessors": {
-                      "enable": {},
-                      "defaultEnable": {}
-                    },
-                    "inheritPreProcessors": {
-                      "enable": {},
-                      "defaultEnable": {}
-                    }
+                    "inheritPostProcessors": {},
+                    "inheritPreProcessors": {}
                   },
                   {
-                    "id": 440281317,
+                    "id": 440284901,
                     "type": "DEBUG_CASE",
                     "path": "/api/projects/11/resubmit",
                     "name": "重新提交失败：未登录",
@@ -2338,8 +2294,8 @@
                     "parameters": {
                       "path": [],
                       "query": [],
-                      "header": [],
-                      "cookie": []
+                      "cookie": [],
+                      "header": []
                     },
                     "commonParameters": {
                       "query": [],
@@ -2348,9 +2304,9 @@
                       "cookie": []
                     },
                     "requestBody": {
-                      "type": "application/json",
-                      "data": "{\n  \"title\": \"接口测试项目\",\n  \"categoryId\": 1,\n  \"description\": \"这是一段用于接口测试的有效项目介绍，长度超过二十个字符。\",\n  \"targetAmount\": 100000,\n  \"limitAmount\": 2000,\n  \"deadline\": \"2027-06-30 23:59:59\",\n  \"materialsUrl\": \"IMG|/uploads/example.jpg\"\n}",
                       "parameters": [],
+                      "data": "{\n  \"title\": \"接口测试项目\",\n  \"categoryId\": 1,\n  \"description\": \"这是一段用于接口测试的有效项目介绍，长度超过二十个字符。\",\n  \"targetAmount\": 100000,\n  \"limitAmount\": 2000,\n  \"deadline\": \"2027-06-30 23:59:59\",\n  \"materialsUrl\": \"IMG|/uploads/example.jpg\"\n}",
+                      "type": "application/json",
                       "generateMode": "normal"
                     },
                     "auth": {},
@@ -2360,7 +2316,7 @@
                     },
                     "requestResult": null,
                     "visibility": "INHERITED",
-                    "moduleId": 9026762,
+                    "moduleId": 9026737,
                     "categoryId": 0,
                     "tagIds": [],
                     "apiTestDataList": [],
@@ -2393,7 +2349,7 @@
                 "commonResponseStatus": {},
                 "responseChildren": [],
                 "visibility": "INHERITED",
-                "moduleId": 9026762,
+                "moduleId": 9026737,
                 "oasExtensions": "",
                 "type": "http",
                 "preProcessors": [],
@@ -2406,7 +2362,7 @@
         },
         {
           "name": "个人中心",
-          "id": 101462267,
+          "id": 101471642,
           "auth": {},
           "securityScheme": {},
           "parentId": 0,
@@ -2421,7 +2377,7 @@
           },
           "shareSettings": {},
           "visibility": "INHERITED",
-          "moduleId": 9026762,
+          "moduleId": 9026737,
           "preProcessors": [
             {
               "id": "inheritProcessors",
@@ -2442,7 +2398,7 @@
             {
               "name": "我发起的项目",
               "api": {
-                "id": "546286624",
+                "id": "546345862",
                 "method": "get",
                 "path": "/api/my/projects",
                 "parameters": {
@@ -2459,7 +2415,7 @@
                     {
                       "id": "KUjqOY4-a4PPytsABYm4Z",
                       "schemeIds": [
-                        2063785
+                        2064002
                       ]
                     }
                   ],
@@ -2467,7 +2423,7 @@
                   "use": {
                     "id": "KUjqOY4-a4PPytsABYm4Z",
                     "configs": {
-                      "2063785": {
+                      "2064002": {
                         "authConfigs": {
                           "x-apifox": {
                             "value": "{{apiKey}}"
@@ -2478,14 +2434,14 @@
                   },
                   "scopes": {
                     "KUjqOY4-a4PPytsABYm4Z": {
-                      "2063785": []
+                      "2064002": []
                     }
                   }
                 },
                 "commonParameters": {},
                 "responses": [
                   {
-                    "id": "174514108",
+                    "id": "170507686",
                     "code": "200",
                     "headers": [],
                     "jsonSchema": {
@@ -2504,7 +2460,7 @@
                           ]
                         },
                         "data": {
-                          "$ref": "#/definitions/335439336"
+                          "$ref": "#/definitions/335478572"
                         }
                       },
                       "required": [
@@ -2528,9 +2484,9 @@
                 "requestBody": {
                   "type": "none",
                   "parameters": [],
+                  "oasExtensions": "",
                   "required": false,
-                  "additionalContentTypes": [],
-                  "oasExtensions": ""
+                  "additionalContentTypes": []
                 },
                 "description": "",
                 "tags": [
@@ -2543,11 +2499,11 @@
                 "ordering": 6,
                 "cases": [
                   {
-                    "id": 440237851,
+                    "id": 440284902,
                     "type": "DEBUG_CASE",
                     "path": null,
                     "name": "Success",
-                    "responseId": "174514108",
+                    "responseId": "170507686",
                     "parameters": {
                       "path": [],
                       "query": [],
@@ -2567,23 +2523,17 @@
                     },
                     "requestResult": null,
                     "visibility": "INHERITED",
-                    "moduleId": 9026762,
+                    "moduleId": 9026737,
                     "categoryId": 0,
                     "tagIds": [],
                     "apiTestDataList": [],
                     "preProcessors": [],
                     "postProcessors": [],
-                    "inheritPostProcessors": {
-                      "enable": {},
-                      "defaultEnable": {}
-                    },
-                    "inheritPreProcessors": {
-                      "enable": {},
-                      "defaultEnable": {}
-                    }
+                    "inheritPostProcessors": {},
+                    "inheritPreProcessors": {}
                   },
                   {
-                    "id": 440281320,
+                    "id": 440284903,
                     "type": "DEBUG_CASE",
                     "path": "/api/my/projects",
                     "name": "我的项目失败：未登录",
@@ -2591,8 +2541,8 @@
                     "parameters": {
                       "path": [],
                       "query": [],
-                      "header": [],
-                      "cookie": []
+                      "cookie": [],
+                      "header": []
                     },
                     "commonParameters": {
                       "query": [],
@@ -2601,9 +2551,9 @@
                       "cookie": []
                     },
                     "requestBody": {
-                      "type": "none",
-                      "data": "",
                       "parameters": [],
+                      "data": "",
+                      "type": "none",
                       "generateMode": "normal"
                     },
                     "auth": {},
@@ -2613,7 +2563,7 @@
                     },
                     "requestResult": null,
                     "visibility": "INHERITED",
-                    "moduleId": 9026762,
+                    "moduleId": 9026737,
                     "categoryId": 0,
                     "tagIds": [],
                     "apiTestDataList": [],
@@ -2646,7 +2596,7 @@
                 "commonResponseStatus": {},
                 "responseChildren": [],
                 "visibility": "INHERITED",
-                "moduleId": 9026762,
+                "moduleId": 9026737,
                 "oasExtensions": "",
                 "type": "http",
                 "preProcessors": [],
@@ -2659,7 +2609,7 @@
         },
         {
           "name": "合同",
-          "id": 101462268,
+          "id": 101471643,
           "auth": {},
           "securityScheme": {},
           "parentId": 0,
@@ -2674,7 +2624,7 @@
           },
           "shareSettings": {},
           "visibility": "INHERITED",
-          "moduleId": 9026762,
+          "moduleId": 9026737,
           "preProcessors": [
             {
               "id": "inheritProcessors",
@@ -2695,7 +2645,7 @@
             {
               "name": "签署认购合同",
               "api": {
-                "id": "546286625",
+                "id": "546345863",
                 "method": "post",
                 "path": "/api/contracts/sign",
                 "parameters": {
@@ -2712,7 +2662,7 @@
                     {
                       "id": "JZI5xIBZSVVicXA3wFjN3",
                       "schemeIds": [
-                        2063785
+                        2064002
                       ]
                     }
                   ],
@@ -2720,7 +2670,7 @@
                   "use": {
                     "id": "JZI5xIBZSVVicXA3wFjN3",
                     "configs": {
-                      "2063785": {
+                      "2064002": {
                         "authConfigs": {
                           "x-apifox": {
                             "value": "{{apiKey}}"
@@ -2731,14 +2681,14 @@
                   },
                   "scopes": {
                     "JZI5xIBZSVVicXA3wFjN3": {
-                      "2063785": []
+                      "2064002": []
                     }
                   }
                 },
                 "commonParameters": {},
                 "responses": [
                   {
-                    "id": "148100433",
+                    "id": "181427624",
                     "code": "201",
                     "headers": [],
                     "jsonSchema": {
@@ -2757,7 +2707,7 @@
                           ]
                         },
                         "data": {
-                          "$ref": "#/definitions/335439322"
+                          "$ref": "#/definitions/335478558"
                         }
                       },
                       "required": [
@@ -2780,21 +2730,21 @@
                 "responseExamples": [],
                 "requestBody": {
                   "type": "application/json",
-                  "jsonSchema": {
-                    "$ref": "#/definitions/335439345"
-                  },
                   "parameters": [],
-                  "mediaType": "application/json",
-                  "oasExtensions": "",
-                  "required": true,
-                  "additionalContentTypes": [],
+                  "jsonSchema": {
+                    "$ref": "#/definitions/335478581"
+                  },
                   "examples": [
                     {
                       "value": "{\n    \"projectId\": 1,\n    \"supportAmount\": 1000\n}",
                       "mediaType": "application/json",
                       "description": ""
                     }
-                  ]
+                  ],
+                  "mediaType": "application/json",
+                  "oasExtensions": "",
+                  "required": true,
+                  "additionalContentTypes": []
                 },
                 "description": "",
                 "tags": [
@@ -2807,11 +2757,11 @@
                 "ordering": 6,
                 "cases": [
                   {
-                    "id": 440237852,
+                    "id": 440284904,
                     "type": "DEBUG_CASE",
                     "path": null,
                     "name": "Success",
-                    "responseId": "148100433",
+                    "responseId": "181427624",
                     "parameters": {
                       "path": [],
                       "query": [],
@@ -2820,8 +2770,8 @@
                     },
                     "commonParameters": {},
                     "requestBody": {
-                      "data": "{\n    \"projectId\": 1,\n    \"supportAmount\": 1000\n}",
                       "parameters": [],
+                      "data": "{\n    \"projectId\": 1,\n    \"supportAmount\": 1000\n}",
                       "type": "application/json",
                       "generateMode": "normal"
                     },
@@ -2832,23 +2782,17 @@
                     },
                     "requestResult": null,
                     "visibility": "INHERITED",
-                    "moduleId": 9026762,
+                    "moduleId": 9026737,
                     "categoryId": 0,
                     "tagIds": [],
                     "apiTestDataList": [],
                     "preProcessors": [],
                     "postProcessors": [],
-                    "inheritPostProcessors": {
-                      "enable": {},
-                      "defaultEnable": {}
-                    },
-                    "inheritPreProcessors": {
-                      "enable": {},
-                      "defaultEnable": {}
-                    }
+                    "inheritPostProcessors": {},
+                    "inheritPreProcessors": {}
                   },
                   {
-                    "id": 440281321,
+                    "id": 440284905,
                     "type": "DEBUG_CASE",
                     "path": "/api/contracts/sign",
                     "name": "签署合同失败：未登录",
@@ -2856,8 +2800,8 @@
                     "parameters": {
                       "path": [],
                       "query": [],
-                      "header": [],
-                      "cookie": []
+                      "cookie": [],
+                      "header": []
                     },
                     "commonParameters": {
                       "query": [],
@@ -2866,9 +2810,9 @@
                       "cookie": []
                     },
                     "requestBody": {
-                      "type": "application/json",
-                      "data": "{\n  \"projectId\": 1,\n  \"supportAmount\": 1000\n}",
                       "parameters": [],
+                      "data": "{\n  \"projectId\": 1,\n  \"supportAmount\": 1000\n}",
+                      "type": "application/json",
                       "generateMode": "normal"
                     },
                     "auth": {},
@@ -2878,7 +2822,7 @@
                     },
                     "requestResult": null,
                     "visibility": "INHERITED",
-                    "moduleId": 9026762,
+                    "moduleId": 9026737,
                     "categoryId": 0,
                     "tagIds": [],
                     "apiTestDataList": [],
@@ -2911,7 +2855,7 @@
                 "commonResponseStatus": {},
                 "responseChildren": [],
                 "visibility": "INHERITED",
-                "moduleId": 9026762,
+                "moduleId": 9026737,
                 "oasExtensions": "",
                 "type": "http",
                 "preProcessors": [],
@@ -2923,7 +2867,7 @@
             {
               "name": "我的认购合同",
               "api": {
-                "id": "546286626",
+                "id": "546345864",
                 "method": "get",
                 "path": "/api/contracts",
                 "parameters": {
@@ -2940,7 +2884,8 @@
                       "schema": {
                         "type": "integer",
                         "default": 1
-                      }
+                      },
+                      "omitGeneratedExample": false
                     },
                     {
                       "id": "QIl73iauny",
@@ -2953,7 +2898,8 @@
                       "schema": {
                         "type": "integer",
                         "default": 10
-                      }
+                      },
+                      "omitGeneratedExample": false
                     }
                   ],
                   "cookie": [],
@@ -2967,7 +2913,7 @@
                     {
                       "id": "tYeJzN-soDNfFNaVdvcMH",
                       "schemeIds": [
-                        2063785
+                        2064002
                       ]
                     }
                   ],
@@ -2975,7 +2921,7 @@
                   "use": {
                     "id": "tYeJzN-soDNfFNaVdvcMH",
                     "configs": {
-                      "2063785": {
+                      "2064002": {
                         "authConfigs": {
                           "x-apifox": {
                             "value": "{{apiKey}}"
@@ -2986,14 +2932,14 @@
                   },
                   "scopes": {
                     "tYeJzN-soDNfFNaVdvcMH": {
-                      "2063785": []
+                      "2064002": []
                     }
                   }
                 },
                 "commonParameters": {},
                 "responses": [
                   {
-                    "id": "129424328",
+                    "id": "109475761",
                     "code": "200",
                     "headers": [],
                     "jsonSchema": {
@@ -3012,7 +2958,7 @@
                           ]
                         },
                         "data": {
-                          "$ref": "#/definitions/335439335"
+                          "$ref": "#/definitions/335478571"
                         }
                       },
                       "required": [
@@ -3036,9 +2982,9 @@
                 "requestBody": {
                   "type": "none",
                   "parameters": [],
+                  "oasExtensions": "",
                   "required": false,
-                  "additionalContentTypes": [],
-                  "oasExtensions": ""
+                  "additionalContentTypes": []
                 },
                 "description": "",
                 "tags": [
@@ -3051,11 +2997,11 @@
                 "ordering": 12,
                 "cases": [
                   {
-                    "id": 440237853,
+                    "id": 440284906,
                     "type": "DEBUG_CASE",
                     "path": null,
                     "name": "Success",
-                    "responseId": "129424328",
+                    "responseId": "109475761",
                     "parameters": {
                       "path": [],
                       "query": [
@@ -3098,23 +3044,17 @@
                     },
                     "requestResult": null,
                     "visibility": "INHERITED",
-                    "moduleId": 9026762,
+                    "moduleId": 9026737,
                     "categoryId": 0,
                     "tagIds": [],
                     "apiTestDataList": [],
                     "preProcessors": [],
                     "postProcessors": [],
-                    "inheritPostProcessors": {
-                      "enable": {},
-                      "defaultEnable": {}
-                    },
-                    "inheritPreProcessors": {
-                      "enable": {},
-                      "defaultEnable": {}
-                    }
+                    "inheritPostProcessors": {},
+                    "inheritPreProcessors": {}
                   },
                   {
-                    "id": 440281323,
+                    "id": 440284907,
                     "type": "DEBUG_CASE",
                     "path": "/api/contracts",
                     "name": "我的合同失败：未登录",
@@ -3122,8 +3062,8 @@
                     "parameters": {
                       "path": [],
                       "query": [],
-                      "header": [],
-                      "cookie": []
+                      "cookie": [],
+                      "header": []
                     },
                     "commonParameters": {
                       "query": [],
@@ -3132,9 +3072,9 @@
                       "cookie": []
                     },
                     "requestBody": {
-                      "type": "none",
-                      "data": "",
                       "parameters": [],
+                      "data": "",
+                      "type": "none",
                       "generateMode": "normal"
                     },
                     "auth": {},
@@ -3144,7 +3084,7 @@
                     },
                     "requestResult": null,
                     "visibility": "INHERITED",
-                    "moduleId": 9026762,
+                    "moduleId": 9026737,
                     "categoryId": 0,
                     "tagIds": [],
                     "apiTestDataList": [],
@@ -3177,7 +3117,7 @@
                 "commonResponseStatus": {},
                 "responseChildren": [],
                 "visibility": "INHERITED",
-                "moduleId": 9026762,
+                "moduleId": 9026737,
                 "oasExtensions": "",
                 "type": "http",
                 "preProcessors": [],
@@ -3189,7 +3129,7 @@
             {
               "name": "合同详情",
               "api": {
-                "id": "546286627",
+                "id": "546345865",
                 "method": "get",
                 "path": "/api/contracts/{id}",
                 "parameters": {
@@ -3204,7 +3144,8 @@
                       "type": "integer",
                       "schema": {
                         "type": "integer"
-                      }
+                      },
+                      "omitGeneratedExample": false
                     }
                   ],
                   "query": [],
@@ -3219,7 +3160,7 @@
                     {
                       "id": "VaM7N4iqSrtAGX95FGhc1",
                       "schemeIds": [
-                        2063785
+                        2064002
                       ]
                     }
                   ],
@@ -3227,7 +3168,7 @@
                   "use": {
                     "id": "VaM7N4iqSrtAGX95FGhc1",
                     "configs": {
-                      "2063785": {
+                      "2064002": {
                         "authConfigs": {
                           "x-apifox": {
                             "value": "{{apiKey}}"
@@ -3238,14 +3179,14 @@
                   },
                   "scopes": {
                     "VaM7N4iqSrtAGX95FGhc1": {
-                      "2063785": []
+                      "2064002": []
                     }
                   }
                 },
                 "commonParameters": {},
                 "responses": [
                   {
-                    "id": "189080772",
+                    "id": "126623160",
                     "code": "200",
                     "headers": [],
                     "jsonSchema": {
@@ -3264,7 +3205,7 @@
                           ]
                         },
                         "data": {
-                          "$ref": "#/definitions/335439322"
+                          "$ref": "#/definitions/335478558"
                         }
                       },
                       "required": [
@@ -3288,9 +3229,9 @@
                 "requestBody": {
                   "type": "none",
                   "parameters": [],
+                  "oasExtensions": "",
                   "required": false,
-                  "additionalContentTypes": [],
-                  "oasExtensions": ""
+                  "additionalContentTypes": []
                 },
                 "description": "",
                 "tags": [
@@ -3303,11 +3244,11 @@
                 "ordering": 18,
                 "cases": [
                   {
-                    "id": 440237854,
+                    "id": 440284908,
                     "type": "DEBUG_CASE",
                     "path": null,
                     "name": "Success",
-                    "responseId": "189080772",
+                    "responseId": "126623160",
                     "parameters": {
                       "path": [
                         {
@@ -3336,23 +3277,17 @@
                     },
                     "requestResult": null,
                     "visibility": "INHERITED",
-                    "moduleId": 9026762,
+                    "moduleId": 9026737,
                     "categoryId": 0,
                     "tagIds": [],
                     "apiTestDataList": [],
                     "preProcessors": [],
                     "postProcessors": [],
-                    "inheritPostProcessors": {
-                      "enable": {},
-                      "defaultEnable": {}
-                    },
-                    "inheritPreProcessors": {
-                      "enable": {},
-                      "defaultEnable": {}
-                    }
+                    "inheritPostProcessors": {},
+                    "inheritPreProcessors": {}
                   },
                   {
-                    "id": 440281324,
+                    "id": 440284909,
                     "type": "DEBUG_CASE",
                     "path": "/api/contracts/2",
                     "name": "合同详情失败：未登录",
@@ -3360,8 +3295,8 @@
                     "parameters": {
                       "path": [],
                       "query": [],
-                      "header": [],
-                      "cookie": []
+                      "cookie": [],
+                      "header": []
                     },
                     "commonParameters": {
                       "query": [],
@@ -3370,9 +3305,9 @@
                       "cookie": []
                     },
                     "requestBody": {
-                      "type": "none",
-                      "data": "",
                       "parameters": [],
+                      "data": "",
+                      "type": "none",
                       "generateMode": "normal"
                     },
                     "auth": {},
@@ -3382,7 +3317,7 @@
                     },
                     "requestResult": null,
                     "visibility": "INHERITED",
-                    "moduleId": 9026762,
+                    "moduleId": 9026737,
                     "categoryId": 0,
                     "tagIds": [],
                     "apiTestDataList": [],
@@ -3415,7 +3350,7 @@
                 "commonResponseStatus": {},
                 "responseChildren": [],
                 "visibility": "INHERITED",
-                "moduleId": 9026762,
+                "moduleId": 9026737,
                 "oasExtensions": "",
                 "type": "http",
                 "preProcessors": [],
@@ -3428,7 +3363,7 @@
         },
         {
           "name": "融资统计",
-          "id": 101462269,
+          "id": 101471644,
           "auth": {},
           "securityScheme": {},
           "parentId": 0,
@@ -3443,7 +3378,7 @@
           },
           "shareSettings": {},
           "visibility": "INHERITED",
-          "moduleId": 9026762,
+          "moduleId": 9026737,
           "preProcessors": [
             {
               "id": "inheritProcessors",
@@ -3464,7 +3399,7 @@
             {
               "name": "融资统计",
               "api": {
-                "id": "546286628",
+                "id": "546345866",
                 "method": "get",
                 "path": "/api/stats/summary",
                 "parameters": {
@@ -3480,7 +3415,8 @@
                       "type": "integer",
                       "schema": {
                         "type": "integer"
-                      }
+                      },
+                      "omitGeneratedExample": false
                     },
                     {
                       "id": "maPXJubwIA",
@@ -3493,7 +3429,8 @@
                       "schema": {
                         "type": "string",
                         "format": "date-time"
-                      }
+                      },
+                      "omitGeneratedExample": false
                     },
                     {
                       "id": "YhqREZKWtL",
@@ -3506,7 +3443,8 @@
                       "schema": {
                         "type": "string",
                         "format": "date-time"
-                      }
+                      },
+                      "omitGeneratedExample": false
                     },
                     {
                       "id": "C5nq3f5qlo",
@@ -3518,7 +3456,8 @@
                       "type": "number",
                       "schema": {
                         "type": "number"
-                      }
+                      },
+                      "omitGeneratedExample": false
                     },
                     {
                       "id": "Es44NDRh61",
@@ -3530,7 +3469,8 @@
                       "type": "number",
                       "schema": {
                         "type": "number"
-                      }
+                      },
+                      "omitGeneratedExample": false
                     },
                     {
                       "id": "mfQi7QUSIp",
@@ -3542,7 +3482,8 @@
                       "type": "number",
                       "schema": {
                         "type": "number"
-                      }
+                      },
+                      "omitGeneratedExample": false
                     },
                     {
                       "id": "RikFZf360o",
@@ -3554,7 +3495,8 @@
                       "type": "number",
                       "schema": {
                         "type": "number"
-                      }
+                      },
+                      "omitGeneratedExample": false
                     }
                   ],
                   "cookie": [],
@@ -3565,7 +3507,7 @@
                 "commonParameters": {},
                 "responses": [
                   {
-                    "id": "142454609",
+                    "id": "117592351",
                     "code": "200",
                     "headers": [],
                     "jsonSchema": {
@@ -3584,7 +3526,7 @@
                           ]
                         },
                         "data": {
-                          "$ref": "#/definitions/335439323"
+                          "$ref": "#/definitions/335478559"
                         }
                       },
                       "required": [
@@ -3608,9 +3550,9 @@
                 "requestBody": {
                   "type": "none",
                   "parameters": [],
+                  "oasExtensions": "",
                   "required": false,
-                  "additionalContentTypes": [],
-                  "oasExtensions": ""
+                  "additionalContentTypes": []
                 },
                 "description": "",
                 "tags": [
@@ -3623,11 +3565,11 @@
                 "ordering": 6,
                 "cases": [
                   {
-                    "id": 440237855,
+                    "id": 440284910,
                     "type": "DEBUG_CASE",
                     "path": null,
                     "name": "Success",
-                    "responseId": "142454609",
+                    "responseId": "117592351",
                     "parameters": {
                       "path": [],
                       "query": [
@@ -3725,23 +3667,17 @@
                     },
                     "requestResult": null,
                     "visibility": "INHERITED",
-                    "moduleId": 9026762,
+                    "moduleId": 9026737,
                     "categoryId": 0,
                     "tagIds": [],
                     "apiTestDataList": [],
                     "preProcessors": [],
                     "postProcessors": [],
-                    "inheritPostProcessors": {
-                      "enable": {},
-                      "defaultEnable": {}
-                    },
-                    "inheritPreProcessors": {
-                      "enable": {},
-                      "defaultEnable": {}
-                    }
+                    "inheritPostProcessors": {},
+                    "inheritPreProcessors": {}
                   },
                   {
-                    "id": 440281327,
+                    "id": 440284911,
                     "type": "DEBUG_CASE",
                     "path": "/api/stats/summary",
                     "name": "融资统计失败：日期格式错误",
@@ -3750,16 +3686,19 @@
                       "path": [],
                       "query": [
                         {
-                          "name": "startTime",
-                          "value": "not-a-date",
-                          "required": false,
-                          "enable": true,
                           "id": "JTWgu9HRhE",
-                          "relatedName": "startTime"
+                          "relatedId": "maPXJubwIA",
+                          "relatedName": "startTime",
+                          "name": "startTime",
+                          "type": "string",
+                          "value": "not-a-date",
+                          "enable": true,
+                          "description": "",
+                          "isDelete": false
                         }
                       ],
-                      "header": [],
-                      "cookie": []
+                      "cookie": [],
+                      "header": []
                     },
                     "commonParameters": {
                       "query": [],
@@ -3768,9 +3707,9 @@
                       "cookie": []
                     },
                     "requestBody": {
-                      "type": "none",
-                      "data": "",
                       "parameters": [],
+                      "data": "",
+                      "type": "none",
                       "generateMode": "normal"
                     },
                     "auth": {},
@@ -3780,7 +3719,7 @@
                     },
                     "requestResult": null,
                     "visibility": "INHERITED",
-                    "moduleId": 9026762,
+                    "moduleId": 9026737,
                     "categoryId": 0,
                     "tagIds": [],
                     "apiTestDataList": [],
@@ -3813,7 +3752,7 @@
                 "commonResponseStatus": {},
                 "responseChildren": [],
                 "visibility": "INHERITED",
-                "moduleId": 9026762,
+                "moduleId": 9026737,
                 "oasExtensions": "",
                 "type": "http",
                 "preProcessors": [],
@@ -3826,7 +3765,7 @@
         },
         {
           "name": "文件上传",
-          "id": 101462270,
+          "id": 101471645,
           "auth": {},
           "securityScheme": {},
           "parentId": 0,
@@ -3841,7 +3780,7 @@
           },
           "shareSettings": {},
           "visibility": "INHERITED",
-          "moduleId": 9026762,
+          "moduleId": 9026737,
           "preProcessors": [
             {
               "id": "inheritProcessors",
@@ -3862,7 +3801,7 @@
             {
               "name": "上传材料",
               "api": {
-                "id": "546286629",
+                "id": "546345867",
                 "method": "post",
                 "path": "/api/uploads",
                 "parameters": {
@@ -3879,7 +3818,7 @@
                     {
                       "id": "7fXcz-nHcGIiBJXshv2hZ",
                       "schemeIds": [
-                        2063785
+                        2064002
                       ]
                     }
                   ],
@@ -3887,7 +3826,7 @@
                   "use": {
                     "id": "7fXcz-nHcGIiBJXshv2hZ",
                     "configs": {
-                      "2063785": {
+                      "2064002": {
                         "authConfigs": {
                           "x-apifox": {
                             "value": "{{apiKey}}"
@@ -3898,14 +3837,14 @@
                   },
                   "scopes": {
                     "7fXcz-nHcGIiBJXshv2hZ": {
-                      "2063785": []
+                      "2064002": []
                     }
                   }
                 },
                 "commonParameters": {},
                 "responses": [
                   {
-                    "id": "148660396",
+                    "id": "149856020",
                     "code": "200",
                     "headers": [],
                     "jsonSchema": {
@@ -3924,7 +3863,7 @@
                           ]
                         },
                         "data": {
-                          "$ref": "#/definitions/335439330"
+                          "$ref": "#/definitions/335478566"
                         }
                       },
                       "required": [
@@ -3959,7 +3898,8 @@
                       "schema": {
                         "type": "string",
                         "format": "binary"
-                      }
+                      },
+                      "omitGeneratedExample": false
                     }
                   ],
                   "oasExtensions": "",
@@ -3977,11 +3917,11 @@
                 "ordering": 6,
                 "cases": [
                   {
-                    "id": 440237856,
+                    "id": 440284912,
                     "type": "DEBUG_CASE",
                     "path": null,
                     "name": "Success",
-                    "responseId": "148660396",
+                    "responseId": "149856020",
                     "parameters": {
                       "path": [],
                       "query": [],
@@ -4013,23 +3953,17 @@
                     },
                     "requestResult": null,
                     "visibility": "INHERITED",
-                    "moduleId": 9026762,
+                    "moduleId": 9026737,
                     "categoryId": 0,
                     "tagIds": [],
                     "apiTestDataList": [],
                     "preProcessors": [],
                     "postProcessors": [],
-                    "inheritPostProcessors": {
-                      "enable": {},
-                      "defaultEnable": {}
-                    },
-                    "inheritPreProcessors": {
-                      "enable": {},
-                      "defaultEnable": {}
-                    }
+                    "inheritPostProcessors": {},
+                    "inheritPreProcessors": {}
                   },
                   {
-                    "id": 440281329,
+                    "id": 440284913,
                     "type": "DEBUG_CASE",
                     "path": "/api/uploads",
                     "name": "上传失败：未登录",
@@ -4037,8 +3971,8 @@
                     "parameters": {
                       "path": [],
                       "query": [],
-                      "header": [],
-                      "cookie": []
+                      "cookie": [],
+                      "header": []
                     },
                     "commonParameters": {
                       "query": [],
@@ -4047,9 +3981,9 @@
                       "cookie": []
                     },
                     "requestBody": {
-                      "type": "multipart/form-data",
-                      "data": "",
                       "parameters": [],
+                      "data": "",
+                      "type": "multipart/form-data",
                       "generateMode": "normal"
                     },
                     "auth": {},
@@ -4059,7 +3993,7 @@
                     },
                     "requestResult": null,
                     "visibility": "INHERITED",
-                    "moduleId": 9026762,
+                    "moduleId": 9026737,
                     "categoryId": 0,
                     "tagIds": [],
                     "apiTestDataList": [],
@@ -4092,7 +4026,7 @@
                 "commonResponseStatus": {},
                 "responseChildren": [],
                 "visibility": "INHERITED",
-                "moduleId": 9026762,
+                "moduleId": 9026737,
                 "oasExtensions": "",
                 "type": "http",
                 "preProcessors": [],
@@ -4105,7 +4039,7 @@
         },
         {
           "name": "管理端-工作台",
-          "id": 101462271,
+          "id": 101471646,
           "auth": {},
           "securityScheme": {},
           "parentId": 0,
@@ -4120,7 +4054,7 @@
           },
           "shareSettings": {},
           "visibility": "INHERITED",
-          "moduleId": 9026762,
+          "moduleId": 9026737,
           "preProcessors": [
             {
               "id": "inheritProcessors",
@@ -4141,7 +4075,7 @@
             {
               "name": "工作台概览",
               "api": {
-                "id": "546286630",
+                "id": "546345868",
                 "method": "get",
                 "path": "/api/admin/workbench/overview",
                 "parameters": {
@@ -4158,7 +4092,7 @@
                     {
                       "id": "AAbk2PpZ3P4ldNBNlSun8",
                       "schemeIds": [
-                        2063785
+                        2064002
                       ]
                     }
                   ],
@@ -4166,7 +4100,7 @@
                   "use": {
                     "id": "AAbk2PpZ3P4ldNBNlSun8",
                     "configs": {
-                      "2063785": {
+                      "2064002": {
                         "authConfigs": {
                           "x-apifox": {
                             "value": "{{apiKey}}"
@@ -4177,14 +4111,14 @@
                   },
                   "scopes": {
                     "AAbk2PpZ3P4ldNBNlSun8": {
-                      "2063785": []
+                      "2064002": []
                     }
                   }
                 },
                 "commonParameters": {},
                 "responses": [
                   {
-                    "id": "128343252",
+                    "id": "143534830",
                     "code": "200",
                     "headers": [],
                     "jsonSchema": {
@@ -4203,7 +4137,7 @@
                           ]
                         },
                         "data": {
-                          "$ref": "#/definitions/335439326"
+                          "$ref": "#/definitions/335478562"
                         }
                       },
                       "required": [
@@ -4227,9 +4161,9 @@
                 "requestBody": {
                   "type": "none",
                   "parameters": [],
+                  "oasExtensions": "",
                   "required": false,
-                  "additionalContentTypes": [],
-                  "oasExtensions": ""
+                  "additionalContentTypes": []
                 },
                 "description": "",
                 "tags": [
@@ -4242,11 +4176,11 @@
                 "ordering": 6,
                 "cases": [
                   {
-                    "id": 440237857,
+                    "id": 440284914,
                     "type": "DEBUG_CASE",
                     "path": null,
                     "name": "Success",
-                    "responseId": "128343252",
+                    "responseId": "143534830",
                     "parameters": {
                       "path": [],
                       "query": [],
@@ -4266,23 +4200,17 @@
                     },
                     "requestResult": null,
                     "visibility": "INHERITED",
-                    "moduleId": 9026762,
+                    "moduleId": 9026737,
                     "categoryId": 0,
                     "tagIds": [],
                     "apiTestDataList": [],
                     "preProcessors": [],
                     "postProcessors": [],
-                    "inheritPostProcessors": {
-                      "enable": {},
-                      "defaultEnable": {}
-                    },
-                    "inheritPreProcessors": {
-                      "enable": {},
-                      "defaultEnable": {}
-                    }
+                    "inheritPostProcessors": {},
+                    "inheritPreProcessors": {}
                   },
                   {
-                    "id": 440281334,
+                    "id": 440284915,
                     "type": "DEBUG_CASE",
                     "path": "/api/admin/workbench/overview",
                     "name": "工作台失败：未登录",
@@ -4290,8 +4218,8 @@
                     "parameters": {
                       "path": [],
                       "query": [],
-                      "header": [],
-                      "cookie": []
+                      "cookie": [],
+                      "header": []
                     },
                     "commonParameters": {
                       "query": [],
@@ -4300,9 +4228,9 @@
                       "cookie": []
                     },
                     "requestBody": {
-                      "type": "none",
-                      "data": "",
                       "parameters": [],
+                      "data": "",
+                      "type": "none",
                       "generateMode": "normal"
                     },
                     "auth": {},
@@ -4312,7 +4240,7 @@
                     },
                     "requestResult": null,
                     "visibility": "INHERITED",
-                    "moduleId": 9026762,
+                    "moduleId": 9026737,
                     "categoryId": 0,
                     "tagIds": [],
                     "apiTestDataList": [],
@@ -4345,7 +4273,7 @@
                 "commonResponseStatus": {},
                 "responseChildren": [],
                 "visibility": "INHERITED",
-                "moduleId": 9026762,
+                "moduleId": 9026737,
                 "oasExtensions": "",
                 "type": "http",
                 "preProcessors": [],
@@ -4358,7 +4286,7 @@
         },
         {
           "name": "管理端-项目审核",
-          "id": 101462272,
+          "id": 101471647,
           "auth": {},
           "securityScheme": {},
           "parentId": 0,
@@ -4373,7 +4301,7 @@
           },
           "shareSettings": {},
           "visibility": "INHERITED",
-          "moduleId": 9026762,
+          "moduleId": 9026737,
           "preProcessors": [
             {
               "id": "inheritProcessors",
@@ -4394,7 +4322,7 @@
             {
               "name": "项目管理/审核列表",
               "api": {
-                "id": "546286631",
+                "id": "546345869",
                 "method": "get",
                 "path": "/api/admin/projects",
                 "parameters": {
@@ -4410,7 +4338,8 @@
                       "type": "integer",
                       "schema": {
                         "type": "integer"
-                      }
+                      },
+                      "omitGeneratedExample": false
                     },
                     {
                       "id": "0YcnTUmZIP",
@@ -4422,7 +4351,8 @@
                       "type": "integer",
                       "schema": {
                         "type": "integer"
-                      }
+                      },
+                      "omitGeneratedExample": false
                     },
                     {
                       "id": "DbftilLGng",
@@ -4434,7 +4364,8 @@
                       "type": "string",
                       "schema": {
                         "type": "string"
-                      }
+                      },
+                      "omitGeneratedExample": false
                     },
                     {
                       "id": "bIOS4yxf5u",
@@ -4450,7 +4381,8 @@
                           "createTime",
                           "deadline"
                         ]
-                      }
+                      },
+                      "omitGeneratedExample": false
                     },
                     {
                       "id": "FJQxZm1bCh",
@@ -4463,7 +4395,8 @@
                       "schema": {
                         "type": "integer",
                         "default": 1
-                      }
+                      },
+                      "omitGeneratedExample": false
                     },
                     {
                       "id": "UR8ak1i19J",
@@ -4476,7 +4409,8 @@
                       "schema": {
                         "type": "integer",
                         "default": 10
-                      }
+                      },
+                      "omitGeneratedExample": false
                     }
                   ],
                   "cookie": [],
@@ -4490,7 +4424,7 @@
                     {
                       "id": "fdOCtW6ran2nJf6trfr03",
                       "schemeIds": [
-                        2063785
+                        2064002
                       ]
                     }
                   ],
@@ -4498,7 +4432,7 @@
                   "use": {
                     "id": "fdOCtW6ran2nJf6trfr03",
                     "configs": {
-                      "2063785": {
+                      "2064002": {
                         "authConfigs": {
                           "x-apifox": {
                             "value": "{{apiKey}}"
@@ -4509,14 +4443,14 @@
                   },
                   "scopes": {
                     "fdOCtW6ran2nJf6trfr03": {
-                      "2063785": []
+                      "2064002": []
                     }
                   }
                 },
                 "commonParameters": {},
                 "responses": [
                   {
-                    "id": "100088956",
+                    "id": "101895369",
                     "code": "200",
                     "headers": [],
                     "jsonSchema": {
@@ -4535,7 +4469,7 @@
                           ]
                         },
                         "data": {
-                          "$ref": "#/definitions/335439337"
+                          "$ref": "#/definitions/335478573"
                         }
                       },
                       "required": [
@@ -4559,9 +4493,9 @@
                 "requestBody": {
                   "type": "none",
                   "parameters": [],
+                  "oasExtensions": "",
                   "required": false,
-                  "additionalContentTypes": [],
-                  "oasExtensions": ""
+                  "additionalContentTypes": []
                 },
                 "description": "",
                 "tags": [
@@ -4574,11 +4508,11 @@
                 "ordering": 6,
                 "cases": [
                   {
-                    "id": 440237858,
+                    "id": 440284916,
                     "type": "DEBUG_CASE",
                     "path": null,
                     "name": "Success",
-                    "responseId": "100088956",
+                    "responseId": "101895369",
                     "parameters": {
                       "path": [],
                       "query": [
@@ -4665,23 +4599,17 @@
                     },
                     "requestResult": null,
                     "visibility": "INHERITED",
-                    "moduleId": 9026762,
+                    "moduleId": 9026737,
                     "categoryId": 0,
                     "tagIds": [],
                     "apiTestDataList": [],
                     "preProcessors": [],
                     "postProcessors": [],
-                    "inheritPostProcessors": {
-                      "enable": {},
-                      "defaultEnable": {}
-                    },
-                    "inheritPreProcessors": {
-                      "enable": {},
-                      "defaultEnable": {}
-                    }
+                    "inheritPostProcessors": {},
+                    "inheritPreProcessors": {}
                   },
                   {
-                    "id": 440281335,
+                    "id": 440284917,
                     "type": "DEBUG_CASE",
                     "path": "/api/admin/projects",
                     "name": "审核列表失败：未登录",
@@ -4689,8 +4617,8 @@
                     "parameters": {
                       "path": [],
                       "query": [],
-                      "header": [],
-                      "cookie": []
+                      "cookie": [],
+                      "header": []
                     },
                     "commonParameters": {
                       "query": [],
@@ -4699,9 +4627,9 @@
                       "cookie": []
                     },
                     "requestBody": {
-                      "type": "none",
-                      "data": "",
                       "parameters": [],
+                      "data": "",
+                      "type": "none",
                       "generateMode": "normal"
                     },
                     "auth": {},
@@ -4711,7 +4639,7 @@
                     },
                     "requestResult": null,
                     "visibility": "INHERITED",
-                    "moduleId": 9026762,
+                    "moduleId": 9026737,
                     "categoryId": 0,
                     "tagIds": [],
                     "apiTestDataList": [],
@@ -4734,7 +4662,7 @@
                     "inheritPreProcessors": {}
                   },
                   {
-                    "id": 440281350,
+                    "id": 440284918,
                     "type": "DEBUG_CASE",
                     "path": "/api/admin/projects",
                     "name": "审核列表失败：状态参数类型错误",
@@ -4743,16 +4671,19 @@
                       "path": [],
                       "query": [
                         {
-                          "name": "status",
-                          "value": "abc",
-                          "required": false,
-                          "enable": true,
                           "id": "NPchXyKjgc",
-                          "relatedName": "status"
+                          "relatedId": "ww9FxObCto",
+                          "relatedName": "status",
+                          "name": "status",
+                          "type": "integer",
+                          "value": "abc",
+                          "enable": true,
+                          "description": "",
+                          "isDelete": false
                         }
                       ],
-                      "header": [],
-                      "cookie": []
+                      "cookie": [],
+                      "header": []
                     },
                     "commonParameters": {
                       "query": [],
@@ -4761,9 +4692,9 @@
                       "cookie": []
                     },
                     "requestBody": {
-                      "type": "none",
-                      "data": "",
                       "parameters": [],
+                      "data": "",
+                      "type": "none",
                       "generateMode": "normal"
                     },
                     "auth": {},
@@ -4773,7 +4704,7 @@
                     },
                     "requestResult": null,
                     "visibility": "INHERITED",
-                    "moduleId": 9026762,
+                    "moduleId": 9026737,
                     "categoryId": 0,
                     "tagIds": [],
                     "apiTestDataList": [],
@@ -4806,7 +4737,7 @@
                 "commonResponseStatus": {},
                 "responseChildren": [],
                 "visibility": "INHERITED",
-                "moduleId": 9026762,
+                "moduleId": 9026737,
                 "oasExtensions": "",
                 "type": "http",
                 "preProcessors": [],
@@ -4818,7 +4749,7 @@
             {
               "name": "管理端项目详情",
               "api": {
-                "id": "546286632",
+                "id": "546345870",
                 "method": "get",
                 "path": "/api/admin/projects/{id}",
                 "parameters": {
@@ -4833,7 +4764,8 @@
                       "type": "integer",
                       "schema": {
                         "type": "integer"
-                      }
+                      },
+                      "omitGeneratedExample": false
                     }
                   ],
                   "query": [],
@@ -4848,7 +4780,7 @@
                     {
                       "id": "PKpgc86FzChreWfnp8D11",
                       "schemeIds": [
-                        2063785
+                        2064002
                       ]
                     }
                   ],
@@ -4856,7 +4788,7 @@
                   "use": {
                     "id": "PKpgc86FzChreWfnp8D11",
                     "configs": {
-                      "2063785": {
+                      "2064002": {
                         "authConfigs": {
                           "x-apifox": {
                             "value": "{{apiKey}}"
@@ -4867,14 +4799,14 @@
                   },
                   "scopes": {
                     "PKpgc86FzChreWfnp8D11": {
-                      "2063785": []
+                      "2064002": []
                     }
                   }
                 },
                 "commonParameters": {},
                 "responses": [
                   {
-                    "id": "126616061",
+                    "id": "193448442",
                     "code": "200",
                     "headers": [],
                     "jsonSchema": {
@@ -4893,7 +4825,7 @@
                           ]
                         },
                         "data": {
-                          "$ref": "#/definitions/335439325"
+                          "$ref": "#/definitions/335478561"
                         }
                       },
                       "required": [
@@ -4917,9 +4849,9 @@
                 "requestBody": {
                   "type": "none",
                   "parameters": [],
+                  "oasExtensions": "",
                   "required": false,
-                  "additionalContentTypes": [],
-                  "oasExtensions": ""
+                  "additionalContentTypes": []
                 },
                 "description": "",
                 "tags": [
@@ -4932,11 +4864,11 @@
                 "ordering": 12,
                 "cases": [
                   {
-                    "id": 440237859,
+                    "id": 440284919,
                     "type": "DEBUG_CASE",
                     "path": null,
                     "name": "Success",
-                    "responseId": "126616061",
+                    "responseId": "193448442",
                     "parameters": {
                       "path": [
                         {
@@ -4965,23 +4897,17 @@
                     },
                     "requestResult": null,
                     "visibility": "INHERITED",
-                    "moduleId": 9026762,
+                    "moduleId": 9026737,
                     "categoryId": 0,
                     "tagIds": [],
                     "apiTestDataList": [],
                     "preProcessors": [],
                     "postProcessors": [],
-                    "inheritPostProcessors": {
-                      "enable": {},
-                      "defaultEnable": {}
-                    },
-                    "inheritPreProcessors": {
-                      "enable": {},
-                      "defaultEnable": {}
-                    }
+                    "inheritPostProcessors": {},
+                    "inheritPreProcessors": {}
                   },
                   {
-                    "id": 440281353,
+                    "id": 440284920,
                     "type": "DEBUG_CASE",
                     "path": "/api/admin/projects/31",
                     "name": "管理端项目详情失败：未登录",
@@ -4989,8 +4915,8 @@
                     "parameters": {
                       "path": [],
                       "query": [],
-                      "header": [],
-                      "cookie": []
+                      "cookie": [],
+                      "header": []
                     },
                     "commonParameters": {
                       "query": [],
@@ -4999,9 +4925,9 @@
                       "cookie": []
                     },
                     "requestBody": {
-                      "type": "none",
-                      "data": "",
                       "parameters": [],
+                      "data": "",
+                      "type": "none",
                       "generateMode": "normal"
                     },
                     "auth": {},
@@ -5011,7 +4937,7 @@
                     },
                     "requestResult": null,
                     "visibility": "INHERITED",
-                    "moduleId": 9026762,
+                    "moduleId": 9026737,
                     "categoryId": 0,
                     "tagIds": [],
                     "apiTestDataList": [],
@@ -5044,7 +4970,7 @@
                 "commonResponseStatus": {},
                 "responseChildren": [],
                 "visibility": "INHERITED",
-                "moduleId": 9026762,
+                "moduleId": 9026737,
                 "oasExtensions": "",
                 "type": "http",
                 "preProcessors": [],
@@ -5056,7 +4982,7 @@
             {
               "name": "审核项目",
               "api": {
-                "id": "546286633",
+                "id": "546345871",
                 "method": "post",
                 "path": "/api/admin/projects/{id}/audit",
                 "parameters": {
@@ -5071,7 +4997,8 @@
                       "type": "integer",
                       "schema": {
                         "type": "integer"
-                      }
+                      },
+                      "omitGeneratedExample": false
                     }
                   ],
                   "query": [],
@@ -5086,7 +5013,7 @@
                     {
                       "id": "-nkSTuOUm6cf7sacKvT3c",
                       "schemeIds": [
-                        2063785
+                        2064002
                       ]
                     }
                   ],
@@ -5094,7 +5021,7 @@
                   "use": {
                     "id": "-nkSTuOUm6cf7sacKvT3c",
                     "configs": {
-                      "2063785": {
+                      "2064002": {
                         "authConfigs": {
                           "x-apifox": {
                             "value": "{{apiKey}}"
@@ -5105,14 +5032,14 @@
                   },
                   "scopes": {
                     "-nkSTuOUm6cf7sacKvT3c": {
-                      "2063785": []
+                      "2064002": []
                     }
                   }
                 },
                 "commonParameters": {},
                 "responses": [
                   {
-                    "id": "157175038",
+                    "id": "143907899",
                     "code": "200",
                     "headers": [],
                     "jsonSchema": {
@@ -5131,7 +5058,7 @@
                           ]
                         },
                         "data": {
-                          "$ref": "#/definitions/335439333"
+                          "$ref": "#/definitions/335478569"
                         }
                       },
                       "required": [
@@ -5154,21 +5081,21 @@
                 "responseExamples": [],
                 "requestBody": {
                   "type": "application/json",
-                  "jsonSchema": {
-                    "$ref": "#/definitions/335439346"
-                  },
                   "parameters": [],
-                  "mediaType": "application/json",
-                  "oasExtensions": "",
-                  "required": true,
-                  "additionalContentTypes": [],
+                  "jsonSchema": {
+                    "$ref": "#/definitions/335478582"
+                  },
                   "examples": [
                     {
                       "value": "{\n    \"action\": \"REJECT\",\n    \"rejectReason\": \"缺少商业计划书\"\n}",
                       "mediaType": "application/json",
                       "description": ""
                     }
-                  ]
+                  ],
+                  "mediaType": "application/json",
+                  "oasExtensions": "",
+                  "required": true,
+                  "additionalContentTypes": []
                 },
                 "description": "",
                 "tags": [
@@ -5181,11 +5108,11 @@
                 "ordering": 18,
                 "cases": [
                   {
-                    "id": 440237860,
+                    "id": 440284921,
                     "type": "DEBUG_CASE",
                     "path": null,
                     "name": "Success",
-                    "responseId": "157175038",
+                    "responseId": "143907899",
                     "parameters": {
                       "path": [
                         {
@@ -5203,8 +5130,8 @@
                     },
                     "commonParameters": {},
                     "requestBody": {
-                      "data": "{\n    \"action\": \"REJECT\",\n    \"rejectReason\": \"缺少商业计划书\"\n}",
                       "parameters": [],
+                      "data": "{\n    \"action\": \"REJECT\",\n    \"rejectReason\": \"缺少商业计划书\"\n}",
                       "type": "application/json",
                       "generateMode": "normal"
                     },
@@ -5215,23 +5142,17 @@
                     },
                     "requestResult": null,
                     "visibility": "INHERITED",
-                    "moduleId": 9026762,
+                    "moduleId": 9026737,
                     "categoryId": 0,
                     "tagIds": [],
                     "apiTestDataList": [],
                     "preProcessors": [],
                     "postProcessors": [],
-                    "inheritPostProcessors": {
-                      "enable": {},
-                      "defaultEnable": {}
-                    },
-                    "inheritPreProcessors": {
-                      "enable": {},
-                      "defaultEnable": {}
-                    }
+                    "inheritPostProcessors": {},
+                    "inheritPreProcessors": {}
                   },
                   {
-                    "id": 440281354,
+                    "id": 440284922,
                     "type": "DEBUG_CASE",
                     "path": "/api/admin/projects/31/audit",
                     "name": "审核失败：未登录",
@@ -5239,8 +5160,8 @@
                     "parameters": {
                       "path": [],
                       "query": [],
-                      "header": [],
-                      "cookie": []
+                      "cookie": [],
+                      "header": []
                     },
                     "commonParameters": {
                       "query": [],
@@ -5249,9 +5170,9 @@
                       "cookie": []
                     },
                     "requestBody": {
-                      "type": "application/json",
-                      "data": "{\n  \"action\": \"REJECT\",\n  \"rejectReason\": \"缺少材料\"\n}",
                       "parameters": [],
+                      "data": "{\n  \"action\": \"REJECT\",\n  \"rejectReason\": \"缺少材料\"\n}",
+                      "type": "application/json",
                       "generateMode": "normal"
                     },
                     "auth": {},
@@ -5261,7 +5182,7 @@
                     },
                     "requestResult": null,
                     "visibility": "INHERITED",
-                    "moduleId": 9026762,
+                    "moduleId": 9026737,
                     "categoryId": 0,
                     "tagIds": [],
                     "apiTestDataList": [],
@@ -5294,7 +5215,7 @@
                 "commonResponseStatus": {},
                 "responseChildren": [],
                 "visibility": "INHERITED",
-                "moduleId": 9026762,
+                "moduleId": 9026737,
                 "oasExtensions": "",
                 "type": "http",
                 "preProcessors": [],
@@ -5307,7 +5228,7 @@
         },
         {
           "name": "管理端-分类",
-          "id": 101462273,
+          "id": 101471648,
           "auth": {},
           "securityScheme": {},
           "parentId": 0,
@@ -5322,7 +5243,7 @@
           },
           "shareSettings": {},
           "visibility": "INHERITED",
-          "moduleId": 9026762,
+          "moduleId": 9026737,
           "preProcessors": [
             {
               "id": "inheritProcessors",
@@ -5343,7 +5264,7 @@
             {
               "name": "分类列表",
               "api": {
-                "id": "546286634",
+                "id": "546345872",
                 "method": "get",
                 "path": "/api/admin/categories",
                 "parameters": {
@@ -5364,7 +5285,8 @@
                           "used",
                           "empty"
                         ]
-                      }
+                      },
+                      "omitGeneratedExample": false
                     },
                     {
                       "id": "caPEnaHFSK",
@@ -5376,7 +5298,8 @@
                       "type": "string",
                       "schema": {
                         "type": "string"
-                      }
+                      },
+                      "omitGeneratedExample": false
                     },
                     {
                       "id": "R11DwhVw5z",
@@ -5392,7 +5315,8 @@
                           "countDesc",
                           "countAsc"
                         ]
-                      }
+                      },
+                      "omitGeneratedExample": false
                     }
                   ],
                   "cookie": [],
@@ -5406,7 +5330,7 @@
                     {
                       "id": "mYD3-Oq97TLyu7tsG9xXA",
                       "schemeIds": [
-                        2063785
+                        2064002
                       ]
                     }
                   ],
@@ -5414,7 +5338,7 @@
                   "use": {
                     "id": "mYD3-Oq97TLyu7tsG9xXA",
                     "configs": {
-                      "2063785": {
+                      "2064002": {
                         "authConfigs": {
                           "x-apifox": {
                             "value": "{{apiKey}}"
@@ -5425,14 +5349,14 @@
                   },
                   "scopes": {
                     "mYD3-Oq97TLyu7tsG9xXA": {
-                      "2063785": []
+                      "2064002": []
                     }
                   }
                 },
                 "commonParameters": {},
                 "responses": [
                   {
-                    "id": "147098126",
+                    "id": "182625011",
                     "code": "200",
                     "headers": [],
                     "jsonSchema": {
@@ -5451,7 +5375,7 @@
                           ]
                         },
                         "data": {
-                          "$ref": "#/definitions/335439338"
+                          "$ref": "#/definitions/335478574"
                         }
                       },
                       "required": [
@@ -5475,9 +5399,9 @@
                 "requestBody": {
                   "type": "none",
                   "parameters": [],
+                  "oasExtensions": "",
                   "required": false,
-                  "additionalContentTypes": [],
-                  "oasExtensions": ""
+                  "additionalContentTypes": []
                 },
                 "description": "",
                 "tags": [
@@ -5490,11 +5414,11 @@
                 "ordering": 6,
                 "cases": [
                   {
-                    "id": 440237861,
+                    "id": 440284923,
                     "type": "DEBUG_CASE",
                     "path": null,
                     "name": "Success",
-                    "responseId": "147098126",
+                    "responseId": "182625011",
                     "parameters": {
                       "path": [],
                       "query": [
@@ -5548,23 +5472,17 @@
                     },
                     "requestResult": null,
                     "visibility": "INHERITED",
-                    "moduleId": 9026762,
+                    "moduleId": 9026737,
                     "categoryId": 0,
                     "tagIds": [],
                     "apiTestDataList": [],
                     "preProcessors": [],
                     "postProcessors": [],
-                    "inheritPostProcessors": {
-                      "enable": {},
-                      "defaultEnable": {}
-                    },
-                    "inheritPreProcessors": {
-                      "enable": {},
-                      "defaultEnable": {}
-                    }
+                    "inheritPostProcessors": {},
+                    "inheritPreProcessors": {}
                   },
                   {
-                    "id": 440281357,
+                    "id": 440284924,
                     "type": "DEBUG_CASE",
                     "path": "/api/admin/categories",
                     "name": "分类列表失败：未登录",
@@ -5572,8 +5490,8 @@
                     "parameters": {
                       "path": [],
                       "query": [],
-                      "header": [],
-                      "cookie": []
+                      "cookie": [],
+                      "header": []
                     },
                     "commonParameters": {
                       "query": [],
@@ -5582,9 +5500,9 @@
                       "cookie": []
                     },
                     "requestBody": {
-                      "type": "none",
-                      "data": "",
                       "parameters": [],
+                      "data": "",
+                      "type": "none",
                       "generateMode": "normal"
                     },
                     "auth": {},
@@ -5594,7 +5512,7 @@
                     },
                     "requestResult": null,
                     "visibility": "INHERITED",
-                    "moduleId": 9026762,
+                    "moduleId": 9026737,
                     "categoryId": 0,
                     "tagIds": [],
                     "apiTestDataList": [],
@@ -5627,7 +5545,7 @@
                 "commonResponseStatus": {},
                 "responseChildren": [],
                 "visibility": "INHERITED",
-                "moduleId": 9026762,
+                "moduleId": 9026737,
                 "oasExtensions": "",
                 "type": "http",
                 "preProcessors": [],
@@ -5639,7 +5557,7 @@
             {
               "name": "新增分类",
               "api": {
-                "id": "546286635",
+                "id": "546345873",
                 "method": "post",
                 "path": "/api/admin/categories",
                 "parameters": {
@@ -5656,7 +5574,7 @@
                     {
                       "id": "WOdgHJAm7tIZOwwoTTdGd",
                       "schemeIds": [
-                        2063785
+                        2064002
                       ]
                     }
                   ],
@@ -5664,7 +5582,7 @@
                   "use": {
                     "id": "WOdgHJAm7tIZOwwoTTdGd",
                     "configs": {
-                      "2063785": {
+                      "2064002": {
                         "authConfigs": {
                           "x-apifox": {
                             "value": "{{apiKey}}"
@@ -5675,14 +5593,14 @@
                   },
                   "scopes": {
                     "WOdgHJAm7tIZOwwoTTdGd": {
-                      "2063785": []
+                      "2064002": []
                     }
                   }
                 },
                 "commonParameters": {},
                 "responses": [
                   {
-                    "id": "110862572",
+                    "id": "158260391",
                     "code": "201",
                     "headers": [],
                     "jsonSchema": {
@@ -5701,7 +5619,7 @@
                           ]
                         },
                         "data": {
-                          "$ref": "#/definitions/335439327"
+                          "$ref": "#/definitions/335478563"
                         }
                       },
                       "required": [
@@ -5724,21 +5642,21 @@
                 "responseExamples": [],
                 "requestBody": {
                   "type": "application/json",
-                  "jsonSchema": {
-                    "$ref": "#/definitions/335439347"
-                  },
                   "parameters": [],
-                  "mediaType": "application/json",
-                  "oasExtensions": "",
-                  "required": true,
-                  "additionalContentTypes": [],
+                  "jsonSchema": {
+                    "$ref": "#/definitions/335478583"
+                  },
                   "examples": [
                     {
                       "value": "{\n    \"categoryName\": \"教育\"\n}",
                       "mediaType": "application/json",
                       "description": ""
                     }
-                  ]
+                  ],
+                  "mediaType": "application/json",
+                  "oasExtensions": "",
+                  "required": true,
+                  "additionalContentTypes": []
                 },
                 "description": "",
                 "tags": [
@@ -5751,11 +5669,11 @@
                 "ordering": 12,
                 "cases": [
                   {
-                    "id": 440237862,
+                    "id": 440284925,
                     "type": "DEBUG_CASE",
                     "path": null,
                     "name": "Success",
-                    "responseId": "110862572",
+                    "responseId": "158260391",
                     "parameters": {
                       "path": [],
                       "query": [],
@@ -5764,8 +5682,8 @@
                     },
                     "commonParameters": {},
                     "requestBody": {
-                      "data": "{\n    \"categoryName\": \"教育\"\n}",
                       "parameters": [],
+                      "data": "{\n    \"categoryName\": \"教育\"\n}",
                       "type": "application/json",
                       "generateMode": "normal"
                     },
@@ -5776,23 +5694,17 @@
                     },
                     "requestResult": null,
                     "visibility": "INHERITED",
-                    "moduleId": 9026762,
+                    "moduleId": 9026737,
                     "categoryId": 0,
                     "tagIds": [],
                     "apiTestDataList": [],
                     "preProcessors": [],
                     "postProcessors": [],
-                    "inheritPostProcessors": {
-                      "enable": {},
-                      "defaultEnable": {}
-                    },
-                    "inheritPreProcessors": {
-                      "enable": {},
-                      "defaultEnable": {}
-                    }
+                    "inheritPostProcessors": {},
+                    "inheritPreProcessors": {}
                   },
                   {
-                    "id": 440281360,
+                    "id": 440284926,
                     "type": "DEBUG_CASE",
                     "path": "/api/admin/categories",
                     "name": "新增分类失败：未登录",
@@ -5800,8 +5712,8 @@
                     "parameters": {
                       "path": [],
                       "query": [],
-                      "header": [],
-                      "cookie": []
+                      "cookie": [],
+                      "header": []
                     },
                     "commonParameters": {
                       "query": [],
@@ -5810,9 +5722,9 @@
                       "cookie": []
                     },
                     "requestBody": {
-                      "type": "application/json",
-                      "data": "{\n  \"categoryName\": \"测试分类\"\n}",
                       "parameters": [],
+                      "data": "{\n  \"categoryName\": \"测试分类\"\n}",
+                      "type": "application/json",
                       "generateMode": "normal"
                     },
                     "auth": {},
@@ -5822,7 +5734,7 @@
                     },
                     "requestResult": null,
                     "visibility": "INHERITED",
-                    "moduleId": 9026762,
+                    "moduleId": 9026737,
                     "categoryId": 0,
                     "tagIds": [],
                     "apiTestDataList": [],
@@ -5855,7 +5767,7 @@
                 "commonResponseStatus": {},
                 "responseChildren": [],
                 "visibility": "INHERITED",
-                "moduleId": 9026762,
+                "moduleId": 9026737,
                 "oasExtensions": "",
                 "type": "http",
                 "preProcessors": [],
@@ -5867,7 +5779,7 @@
             {
               "name": "修改分类",
               "api": {
-                "id": "546286636",
+                "id": "546345874",
                 "method": "put",
                 "path": "/api/admin/categories/{id}",
                 "parameters": {
@@ -5882,7 +5794,8 @@
                       "type": "integer",
                       "schema": {
                         "type": "integer"
-                      }
+                      },
+                      "omitGeneratedExample": false
                     }
                   ],
                   "query": [],
@@ -5897,7 +5810,7 @@
                     {
                       "id": "2hvvYAybU8MkF35spWPMj",
                       "schemeIds": [
-                        2063785
+                        2064002
                       ]
                     }
                   ],
@@ -5905,7 +5818,7 @@
                   "use": {
                     "id": "2hvvYAybU8MkF35spWPMj",
                     "configs": {
-                      "2063785": {
+                      "2064002": {
                         "authConfigs": {
                           "x-apifox": {
                             "value": "{{apiKey}}"
@@ -5916,14 +5829,14 @@
                   },
                   "scopes": {
                     "2hvvYAybU8MkF35spWPMj": {
-                      "2063785": []
+                      "2064002": []
                     }
                   }
                 },
                 "commonParameters": {},
                 "responses": [
                   {
-                    "id": "188707965",
+                    "id": "190562413",
                     "code": "200",
                     "headers": [],
                     "jsonSchema": {
@@ -5942,7 +5855,7 @@
                           ]
                         },
                         "data": {
-                          "$ref": "#/definitions/335439327"
+                          "$ref": "#/definitions/335478563"
                         }
                       },
                       "required": [
@@ -5965,21 +5878,21 @@
                 "responseExamples": [],
                 "requestBody": {
                   "type": "application/json",
-                  "jsonSchema": {
-                    "$ref": "#/definitions/335439347"
-                  },
                   "parameters": [],
-                  "mediaType": "application/json",
-                  "oasExtensions": "",
-                  "required": true,
-                  "additionalContentTypes": [],
+                  "jsonSchema": {
+                    "$ref": "#/definitions/335478583"
+                  },
                   "examples": [
                     {
                       "value": "{\n    \"categoryName\": \"数码\"\n}",
                       "mediaType": "application/json",
                       "description": ""
                     }
-                  ]
+                  ],
+                  "mediaType": "application/json",
+                  "oasExtensions": "",
+                  "required": true,
+                  "additionalContentTypes": []
                 },
                 "description": "",
                 "tags": [
@@ -5992,11 +5905,11 @@
                 "ordering": 18,
                 "cases": [
                   {
-                    "id": 440237863,
+                    "id": 440284927,
                     "type": "DEBUG_CASE",
                     "path": null,
                     "name": "Success",
-                    "responseId": "188707965",
+                    "responseId": "190562413",
                     "parameters": {
                       "path": [
                         {
@@ -6014,8 +5927,8 @@
                     },
                     "commonParameters": {},
                     "requestBody": {
-                      "data": "{\n    \"categoryName\": \"数码\"\n}",
                       "parameters": [],
+                      "data": "{\n    \"categoryName\": \"数码\"\n}",
                       "type": "application/json",
                       "generateMode": "normal"
                     },
@@ -6026,23 +5939,17 @@
                     },
                     "requestResult": null,
                     "visibility": "INHERITED",
-                    "moduleId": 9026762,
+                    "moduleId": 9026737,
                     "categoryId": 0,
                     "tagIds": [],
                     "apiTestDataList": [],
                     "preProcessors": [],
                     "postProcessors": [],
-                    "inheritPostProcessors": {
-                      "enable": {},
-                      "defaultEnable": {}
-                    },
-                    "inheritPreProcessors": {
-                      "enable": {},
-                      "defaultEnable": {}
-                    }
+                    "inheritPostProcessors": {},
+                    "inheritPreProcessors": {}
                   },
                   {
-                    "id": 440281362,
+                    "id": 440284928,
                     "type": "DEBUG_CASE",
                     "path": "/api/admin/categories/1",
                     "name": "修改分类失败：未登录",
@@ -6050,8 +5957,8 @@
                     "parameters": {
                       "path": [],
                       "query": [],
-                      "header": [],
-                      "cookie": []
+                      "cookie": [],
+                      "header": []
                     },
                     "commonParameters": {
                       "query": [],
@@ -6060,9 +5967,9 @@
                       "cookie": []
                     },
                     "requestBody": {
-                      "type": "application/json",
-                      "data": "{\n  \"categoryName\": \"测试分类\"\n}",
                       "parameters": [],
+                      "data": "{\n  \"categoryName\": \"测试分类\"\n}",
+                      "type": "application/json",
                       "generateMode": "normal"
                     },
                     "auth": {},
@@ -6072,7 +5979,7 @@
                     },
                     "requestResult": null,
                     "visibility": "INHERITED",
-                    "moduleId": 9026762,
+                    "moduleId": 9026737,
                     "categoryId": 0,
                     "tagIds": [],
                     "apiTestDataList": [],
@@ -6105,7 +6012,7 @@
                 "commonResponseStatus": {},
                 "responseChildren": [],
                 "visibility": "INHERITED",
-                "moduleId": 9026762,
+                "moduleId": 9026737,
                 "oasExtensions": "",
                 "type": "http",
                 "preProcessors": [],
@@ -6117,7 +6024,7 @@
             {
               "name": "删除分类",
               "api": {
-                "id": "546286637",
+                "id": "546345875",
                 "method": "delete",
                 "path": "/api/admin/categories/{id}",
                 "parameters": {
@@ -6132,7 +6039,8 @@
                       "type": "integer",
                       "schema": {
                         "type": "integer"
-                      }
+                      },
+                      "omitGeneratedExample": false
                     }
                   ],
                   "query": [],
@@ -6147,7 +6055,7 @@
                     {
                       "id": "tTVFR_51zoXoHzss4IhJG",
                       "schemeIds": [
-                        2063785
+                        2064002
                       ]
                     }
                   ],
@@ -6155,7 +6063,7 @@
                   "use": {
                     "id": "tTVFR_51zoXoHzss4IhJG",
                     "configs": {
-                      "2063785": {
+                      "2064002": {
                         "authConfigs": {
                           "x-apifox": {
                             "value": "{{apiKey}}"
@@ -6166,14 +6074,14 @@
                   },
                   "scopes": {
                     "tTVFR_51zoXoHzss4IhJG": {
-                      "2063785": []
+                      "2064002": []
                     }
                   }
                 },
                 "commonParameters": {},
                 "responses": [
                   {
-                    "id": "164576272",
+                    "id": "197629505",
                     "code": "204",
                     "headers": [],
                     "jsonSchema": {
@@ -6192,7 +6100,7 @@
                           ]
                         },
                         "data": {
-                          "$ref": "#/definitions/335439331"
+                          "$ref": "#/definitions/335478567"
                         }
                       },
                       "required": [
@@ -6216,9 +6124,9 @@
                 "requestBody": {
                   "type": "none",
                   "parameters": [],
+                  "oasExtensions": "",
                   "required": false,
-                  "additionalContentTypes": [],
-                  "oasExtensions": ""
+                  "additionalContentTypes": []
                 },
                 "description": "",
                 "tags": [
@@ -6231,11 +6139,11 @@
                 "ordering": 24,
                 "cases": [
                   {
-                    "id": 440237864,
+                    "id": 440284929,
                     "type": "DEBUG_CASE",
                     "path": null,
                     "name": "Success",
-                    "responseId": "164576272",
+                    "responseId": "197629505",
                     "parameters": {
                       "path": [
                         {
@@ -6264,23 +6172,17 @@
                     },
                     "requestResult": null,
                     "visibility": "INHERITED",
-                    "moduleId": 9026762,
+                    "moduleId": 9026737,
                     "categoryId": 0,
                     "tagIds": [],
                     "apiTestDataList": [],
                     "preProcessors": [],
                     "postProcessors": [],
-                    "inheritPostProcessors": {
-                      "enable": {},
-                      "defaultEnable": {}
-                    },
-                    "inheritPreProcessors": {
-                      "enable": {},
-                      "defaultEnable": {}
-                    }
+                    "inheritPostProcessors": {},
+                    "inheritPreProcessors": {}
                   },
                   {
-                    "id": 440281366,
+                    "id": 440284930,
                     "type": "DEBUG_CASE",
                     "path": "/api/admin/categories/1",
                     "name": "删除分类失败：未登录",
@@ -6288,8 +6190,8 @@
                     "parameters": {
                       "path": [],
                       "query": [],
-                      "header": [],
-                      "cookie": []
+                      "cookie": [],
+                      "header": []
                     },
                     "commonParameters": {
                       "query": [],
@@ -6298,9 +6200,9 @@
                       "cookie": []
                     },
                     "requestBody": {
-                      "type": "none",
-                      "data": "",
                       "parameters": [],
+                      "data": "",
+                      "type": "none",
                       "generateMode": "normal"
                     },
                     "auth": {},
@@ -6310,7 +6212,7 @@
                     },
                     "requestResult": null,
                     "visibility": "INHERITED",
-                    "moduleId": 9026762,
+                    "moduleId": 9026737,
                     "categoryId": 0,
                     "tagIds": [],
                     "apiTestDataList": [],
@@ -6343,7 +6245,7 @@
                 "commonResponseStatus": {},
                 "responseChildren": [],
                 "visibility": "INHERITED",
-                "moduleId": 9026762,
+                "moduleId": 9026737,
                 "oasExtensions": "",
                 "type": "http",
                 "preProcessors": [],
@@ -6356,7 +6258,7 @@
         },
         {
           "name": "管理端-统计",
-          "id": 101462274,
+          "id": 101471649,
           "auth": {},
           "securityScheme": {},
           "parentId": 0,
@@ -6371,7 +6273,7 @@
           },
           "shareSettings": {},
           "visibility": "INHERITED",
-          "moduleId": 9026762,
+          "moduleId": 9026737,
           "preProcessors": [
             {
               "id": "inheritProcessors",
@@ -6392,7 +6294,7 @@
             {
               "name": "平台统计",
               "api": {
-                "id": "546286638",
+                "id": "546345876",
                 "method": "get",
                 "path": "/api/admin/stats/summary",
                 "parameters": {
@@ -6413,7 +6315,8 @@
                           12
                         ],
                         "default": 6
-                      }
+                      },
+                      "omitGeneratedExample": false
                     }
                   ],
                   "cookie": [],
@@ -6427,7 +6330,7 @@
                     {
                       "id": "O3xGZDbkQtda-3D777uCK",
                       "schemeIds": [
-                        2063785
+                        2064002
                       ]
                     }
                   ],
@@ -6435,7 +6338,7 @@
                   "use": {
                     "id": "O3xGZDbkQtda-3D777uCK",
                     "configs": {
-                      "2063785": {
+                      "2064002": {
                         "authConfigs": {
                           "x-apifox": {
                             "value": "{{apiKey}}"
@@ -6446,14 +6349,14 @@
                   },
                   "scopes": {
                     "O3xGZDbkQtda-3D777uCK": {
-                      "2063785": []
+                      "2064002": []
                     }
                   }
                 },
                 "commonParameters": {},
                 "responses": [
                   {
-                    "id": "190870722",
+                    "id": "134182826",
                     "code": "200",
                     "headers": [],
                     "jsonSchema": {
@@ -6472,7 +6375,7 @@
                           ]
                         },
                         "data": {
-                          "$ref": "#/definitions/335439328"
+                          "$ref": "#/definitions/335478564"
                         }
                       },
                       "required": [
@@ -6496,9 +6399,9 @@
                 "requestBody": {
                   "type": "none",
                   "parameters": [],
+                  "oasExtensions": "",
                   "required": false,
-                  "additionalContentTypes": [],
-                  "oasExtensions": ""
+                  "additionalContentTypes": []
                 },
                 "description": "",
                 "tags": [
@@ -6511,11 +6414,11 @@
                 "ordering": 6,
                 "cases": [
                   {
-                    "id": 440237865,
+                    "id": 440284931,
                     "type": "DEBUG_CASE",
                     "path": null,
                     "name": "Success",
-                    "responseId": "190870722",
+                    "responseId": "134182826",
                     "parameters": {
                       "path": [],
                       "query": [
@@ -6547,23 +6450,17 @@
                     },
                     "requestResult": null,
                     "visibility": "INHERITED",
-                    "moduleId": 9026762,
+                    "moduleId": 9026737,
                     "categoryId": 0,
                     "tagIds": [],
                     "apiTestDataList": [],
                     "preProcessors": [],
                     "postProcessors": [],
-                    "inheritPostProcessors": {
-                      "enable": {},
-                      "defaultEnable": {}
-                    },
-                    "inheritPreProcessors": {
-                      "enable": {},
-                      "defaultEnable": {}
-                    }
+                    "inheritPostProcessors": {},
+                    "inheritPreProcessors": {}
                   },
                   {
-                    "id": 440281368,
+                    "id": 440284932,
                     "type": "DEBUG_CASE",
                     "path": "/api/admin/stats/summary",
                     "name": "平台统计失败：未登录",
@@ -6571,8 +6468,8 @@
                     "parameters": {
                       "path": [],
                       "query": [],
-                      "header": [],
-                      "cookie": []
+                      "cookie": [],
+                      "header": []
                     },
                     "commonParameters": {
                       "query": [],
@@ -6581,9 +6478,9 @@
                       "cookie": []
                     },
                     "requestBody": {
-                      "type": "none",
-                      "data": "",
                       "parameters": [],
+                      "data": "",
+                      "type": "none",
                       "generateMode": "normal"
                     },
                     "auth": {},
@@ -6593,7 +6490,7 @@
                     },
                     "requestResult": null,
                     "visibility": "INHERITED",
-                    "moduleId": 9026762,
+                    "moduleId": 9026737,
                     "categoryId": 0,
                     "tagIds": [],
                     "apiTestDataList": [],
@@ -6626,7 +6523,7 @@
                 "commonResponseStatus": {},
                 "responseChildren": [],
                 "visibility": "INHERITED",
-                "moduleId": 9026762,
+                "moduleId": 9026737,
                 "oasExtensions": "",
                 "type": "http",
                 "preProcessors": [],
@@ -6639,7 +6536,7 @@
         },
         {
           "name": "管理端-日志",
-          "id": 101462275,
+          "id": 101471650,
           "auth": {},
           "securityScheme": {},
           "parentId": 0,
@@ -6654,7 +6551,7 @@
           },
           "shareSettings": {},
           "visibility": "INHERITED",
-          "moduleId": 9026762,
+          "moduleId": 9026737,
           "preProcessors": [
             {
               "id": "inheritProcessors",
@@ -6675,7 +6572,7 @@
             {
               "name": "操作日志",
               "api": {
-                "id": "546286639",
+                "id": "546345877",
                 "method": "get",
                 "path": "/api/admin/logs",
                 "parameters": {
@@ -6691,7 +6588,8 @@
                       "type": "string",
                       "schema": {
                         "type": "string"
-                      }
+                      },
+                      "omitGeneratedExample": false
                     },
                     {
                       "id": "koj6r9GCNs",
@@ -6703,7 +6601,8 @@
                       "type": "string",
                       "schema": {
                         "type": "string"
-                      }
+                      },
+                      "omitGeneratedExample": false
                     },
                     {
                       "id": "iTBL1HFXe0",
@@ -6719,7 +6618,8 @@
                           "SUCCESS",
                           "FAIL"
                         ]
-                      }
+                      },
+                      "omitGeneratedExample": false
                     },
                     {
                       "id": "tGYSvxAepF",
@@ -6731,7 +6631,8 @@
                       "type": "integer",
                       "schema": {
                         "type": "integer"
-                      }
+                      },
+                      "omitGeneratedExample": false
                     },
                     {
                       "id": "VZhiJMN1pF",
@@ -6743,7 +6644,8 @@
                       "type": "string",
                       "schema": {
                         "type": "string"
-                      }
+                      },
+                      "omitGeneratedExample": false
                     },
                     {
                       "id": "zEh2uVlrGG",
@@ -6756,7 +6658,8 @@
                       "schema": {
                         "type": "integer",
                         "default": 1
-                      }
+                      },
+                      "omitGeneratedExample": false
                     },
                     {
                       "id": "l3mfxYZ6rT",
@@ -6769,7 +6672,8 @@
                       "schema": {
                         "type": "integer",
                         "default": 10
-                      }
+                      },
+                      "omitGeneratedExample": false
                     }
                   ],
                   "cookie": [],
@@ -6783,7 +6687,7 @@
                     {
                       "id": "Cayy_qzAotVsfClIhQgFN",
                       "schemeIds": [
-                        2063785
+                        2064002
                       ]
                     }
                   ],
@@ -6791,7 +6695,7 @@
                   "use": {
                     "id": "Cayy_qzAotVsfClIhQgFN",
                     "configs": {
-                      "2063785": {
+                      "2064002": {
                         "authConfigs": {
                           "x-apifox": {
                             "value": "{{apiKey}}"
@@ -6802,14 +6706,14 @@
                   },
                   "scopes": {
                     "Cayy_qzAotVsfClIhQgFN": {
-                      "2063785": []
+                      "2064002": []
                     }
                   }
                 },
                 "commonParameters": {},
                 "responses": [
                   {
-                    "id": "143001939",
+                    "id": "134668683",
                     "code": "200",
                     "headers": [],
                     "jsonSchema": {
@@ -6828,7 +6732,7 @@
                           ]
                         },
                         "data": {
-                          "$ref": "#/definitions/335439339"
+                          "$ref": "#/definitions/335478575"
                         }
                       },
                       "required": [
@@ -6852,9 +6756,9 @@
                 "requestBody": {
                   "type": "none",
                   "parameters": [],
+                  "oasExtensions": "",
                   "required": false,
-                  "additionalContentTypes": [],
-                  "oasExtensions": ""
+                  "additionalContentTypes": []
                 },
                 "description": "",
                 "tags": [
@@ -6867,11 +6771,11 @@
                 "ordering": 6,
                 "cases": [
                   {
-                    "id": 440237866,
+                    "id": 440284933,
                     "type": "DEBUG_CASE",
                     "path": null,
                     "name": "Success",
-                    "responseId": "143001939",
+                    "responseId": "134668683",
                     "parameters": {
                       "path": [],
                       "query": [
@@ -6969,23 +6873,17 @@
                     },
                     "requestResult": null,
                     "visibility": "INHERITED",
-                    "moduleId": 9026762,
+                    "moduleId": 9026737,
                     "categoryId": 0,
                     "tagIds": [],
                     "apiTestDataList": [],
                     "preProcessors": [],
                     "postProcessors": [],
-                    "inheritPostProcessors": {
-                      "enable": {},
-                      "defaultEnable": {}
-                    },
-                    "inheritPreProcessors": {
-                      "enable": {},
-                      "defaultEnable": {}
-                    }
+                    "inheritPostProcessors": {},
+                    "inheritPreProcessors": {}
                   },
                   {
-                    "id": 440281370,
+                    "id": 440284934,
                     "type": "DEBUG_CASE",
                     "path": "/api/admin/logs",
                     "name": "操作日志失败：未登录",
@@ -6993,8 +6891,8 @@
                     "parameters": {
                       "path": [],
                       "query": [],
-                      "header": [],
-                      "cookie": []
+                      "cookie": [],
+                      "header": []
                     },
                     "commonParameters": {
                       "query": [],
@@ -7003,9 +6901,9 @@
                       "cookie": []
                     },
                     "requestBody": {
-                      "type": "none",
-                      "data": "",
                       "parameters": [],
+                      "data": "",
+                      "type": "none",
                       "generateMode": "normal"
                     },
                     "auth": {},
@@ -7015,7 +6913,7 @@
                     },
                     "requestResult": null,
                     "visibility": "INHERITED",
-                    "moduleId": 9026762,
+                    "moduleId": 9026737,
                     "categoryId": 0,
                     "tagIds": [],
                     "apiTestDataList": [],
@@ -7038,7 +6936,7 @@
                     "inheritPreProcessors": {}
                   },
                   {
-                    "id": 440281441,
+                    "id": 440284935,
                     "type": "DEBUG_CASE",
                     "path": "/api/admin/logs",
                     "name": "操作日志失败：时间范围类型错误",
@@ -7047,16 +6945,19 @@
                       "path": [],
                       "query": [
                         {
-                          "name": "range",
-                          "value": "abc",
-                          "required": false,
-                          "enable": true,
                           "id": "jxH00v3KWO",
-                          "relatedName": "range"
+                          "relatedId": "tGYSvxAepF",
+                          "relatedName": "range",
+                          "name": "range",
+                          "type": "integer",
+                          "value": "abc",
+                          "enable": true,
+                          "description": "",
+                          "isDelete": false
                         }
                       ],
-                      "header": [],
-                      "cookie": []
+                      "cookie": [],
+                      "header": []
                     },
                     "commonParameters": {
                       "query": [],
@@ -7065,9 +6966,9 @@
                       "cookie": []
                     },
                     "requestBody": {
-                      "type": "none",
-                      "data": "",
                       "parameters": [],
+                      "data": "",
+                      "type": "none",
                       "generateMode": "normal"
                     },
                     "auth": {},
@@ -7077,7 +6978,7 @@
                     },
                     "requestResult": null,
                     "visibility": "INHERITED",
-                    "moduleId": 9026762,
+                    "moduleId": 9026737,
                     "categoryId": 0,
                     "tagIds": [],
                     "apiTestDataList": [],
@@ -7110,7 +7011,7 @@
                 "commonResponseStatus": {},
                 "responseChildren": [],
                 "visibility": "INHERITED",
-                "moduleId": 9026762,
+                "moduleId": 9026737,
                 "oasExtensions": "",
                 "type": "http",
                 "preProcessors": [],
@@ -7131,13 +7032,13 @@
   "mcpClientCollection": [],
   "responseCollection": [
     {
-      "_databaseId": 10580776,
-      "updatedAt": "2026-12-09T02:51:41.000Z",
-      "id": 10580777,
+      "_databaseId": 10580774,
+      "updatedAt": "2026-12-09T02:51:33.000Z",
+      "id": 10580740,
       "name": "根目录",
       "type": "root",
       "children": [],
-      "moduleId": 9026762,
+      "moduleId": 9026737,
       "parentId": 0,
       "ordering": [],
       "items": []
@@ -7145,15 +7046,15 @@
   ],
   "schemaCollection": [
     {
-      "id": 22172007,
+      "id": 22171958,
       "name": "根目录",
       "visibility": "SHARED",
-      "moduleId": 9026762,
+      "moduleId": 9026737,
       "items": [
         {
           "name": "User",
           "displayName": "",
-          "id": "#/definitions/335439317",
+          "id": "#/definitions/335478553",
           "description": "",
           "schema": {
             "jsonSchema": {
@@ -7201,12 +7102,12 @@
             }
           },
           "visibility": "INHERITED",
-          "moduleId": 9026762
+          "moduleId": 9026737
         },
         {
           "name": "ProjectCard",
           "displayName": "",
-          "id": "#/definitions/335439318",
+          "id": "#/definitions/335478554",
           "description": "",
           "schema": {
             "jsonSchema": {
@@ -7316,12 +7217,12 @@
             }
           },
           "visibility": "INHERITED",
-          "moduleId": 9026762
+          "moduleId": 9026737
         },
         {
           "name": "ProjectDetail",
           "displayName": "",
-          "id": "#/definitions/335439319",
+          "id": "#/definitions/335478555",
           "description": "",
           "schema": {
             "jsonSchema": {
@@ -7520,12 +7421,12 @@
             }
           },
           "visibility": "INHERITED",
-          "moduleId": 9026762
+          "moduleId": 9026737
         },
         {
           "name": "MyProject",
           "displayName": "",
-          "id": "#/definitions/335439320",
+          "id": "#/definitions/335478556",
           "description": "",
           "schema": {
             "jsonSchema": {
@@ -7656,12 +7557,12 @@
             }
           },
           "visibility": "INHERITED",
-          "moduleId": 9026762
+          "moduleId": 9026737
         },
         {
           "name": "Contract",
           "displayName": "",
-          "id": "#/definitions/335439321",
+          "id": "#/definitions/335478557",
           "description": "",
           "schema": {
             "jsonSchema": {
@@ -7722,12 +7623,12 @@
             }
           },
           "visibility": "INHERITED",
-          "moduleId": 9026762
+          "moduleId": 9026737
         },
         {
           "name": "ContractDetail",
           "displayName": "",
-          "id": "#/definitions/335439322",
+          "id": "#/definitions/335478558",
           "description": "",
           "schema": {
             "jsonSchema": {
@@ -7830,12 +7731,12 @@
             }
           },
           "visibility": "INHERITED",
-          "moduleId": 9026762
+          "moduleId": 9026737
         },
         {
           "name": "StatsSummary",
           "displayName": "",
-          "id": "#/definitions/335439323",
+          "id": "#/definitions/335478559",
           "description": "",
           "schema": {
             "jsonSchema": {
@@ -7969,13 +7870,13 @@
                 "ranking": {
                   "type": "array",
                   "items": {
-                    "$ref": "#/definitions/335439318"
+                    "$ref": "#/definitions/335478554"
                   }
                 },
                 "scatter": {
                   "type": "array",
                   "items": {
-                    "$ref": "#/definitions/335439318"
+                    "$ref": "#/definitions/335478554"
                   }
                 }
               },
@@ -7989,12 +7890,12 @@
             }
           },
           "visibility": "INHERITED",
-          "moduleId": 9026762
+          "moduleId": 9026737
         },
         {
           "name": "AdminProject",
           "displayName": "",
-          "id": "#/definitions/335439324",
+          "id": "#/definitions/335478560",
           "description": "",
           "schema": {
             "jsonSchema": {
@@ -8111,12 +8012,12 @@
             }
           },
           "visibility": "INHERITED",
-          "moduleId": 9026762
+          "moduleId": 9026737
         },
         {
           "name": "AdminProjectDetail",
           "displayName": "",
-          "id": "#/definitions/335439325",
+          "id": "#/definitions/335478561",
           "description": "",
           "schema": {
             "jsonSchema": {
@@ -8207,8 +8108,10 @@
                   ]
                 },
                 "rejectReason": {
-                  "type": "string",
-                  "nullable": true
+                  "type": [
+                    "string",
+                    "null"
+                  ]
                 },
                 "deadline": {
                   "type": "string",
@@ -8398,12 +8301,12 @@
             }
           },
           "visibility": "INHERITED",
-          "moduleId": 9026762
+          "moduleId": 9026737
         },
         {
           "name": "Workbench",
           "displayName": "",
-          "id": "#/definitions/335439326",
+          "id": "#/definitions/335478562",
           "description": "",
           "schema": {
             "jsonSchema": {
@@ -8570,7 +8473,9 @@
                       "opertationTime",
                       "module",
                       "operationTypr",
-                      "operationResult"
+                      "operationResult",
+                      "bearId",
+                      "bearTitle"
                     ]
                   }
                 },
@@ -8710,12 +8615,12 @@
             }
           },
           "visibility": "INHERITED",
-          "moduleId": 9026762
+          "moduleId": 9026737
         },
         {
           "name": "Category",
           "displayName": "",
-          "id": "#/definitions/335439327",
+          "id": "#/definitions/335478563",
           "description": "",
           "schema": {
             "jsonSchema": {
@@ -8776,12 +8681,12 @@
             }
           },
           "visibility": "INHERITED",
-          "moduleId": 9026762
+          "moduleId": 9026737
         },
         {
           "name": "AdminStats",
           "displayName": "",
-          "id": "#/definitions/335439328",
+          "id": "#/definitions/335478564",
           "description": "",
           "schema": {
             "jsonSchema": {
@@ -9017,12 +8922,12 @@
             }
           },
           "visibility": "INHERITED",
-          "moduleId": 9026762
+          "moduleId": 9026737
         },
         {
           "name": "Log",
           "displayName": "",
-          "id": "#/definitions/335439329",
+          "id": "#/definitions/335478565",
           "description": "",
           "schema": {
             "jsonSchema": {
@@ -9090,17 +8995,19 @@
                 "operationTypr",
                 "operationResult",
                 "outcome",
-                "detail"
+                "detail",
+                "bearId",
+                "bearTitle"
               ]
             }
           },
           "visibility": "INHERITED",
-          "moduleId": 9026762
+          "moduleId": 9026737
         },
         {
           "name": "Upload",
           "displayName": "",
-          "id": "#/definitions/335439330",
+          "id": "#/definitions/335478566",
           "description": "",
           "schema": {
             "jsonSchema": {
@@ -9133,12 +9040,12 @@
             }
           },
           "visibility": "INHERITED",
-          "moduleId": 9026762
+          "moduleId": 9026737
         },
         {
           "name": "Success",
           "displayName": "",
-          "id": "#/definitions/335439331",
+          "id": "#/definitions/335478567",
           "description": "",
           "schema": {
             "jsonSchema": {
@@ -9148,12 +9055,12 @@
             }
           },
           "visibility": "INHERITED",
-          "moduleId": 9026762
+          "moduleId": 9026737
         },
         {
           "name": "ProjectStatus",
           "displayName": "",
-          "id": "#/definitions/335439332",
+          "id": "#/definitions/335478568",
           "description": "",
           "schema": {
             "jsonSchema": {
@@ -9179,12 +9086,12 @@
             }
           },
           "visibility": "INHERITED",
-          "moduleId": 9026762
+          "moduleId": 9026737
         },
         {
           "name": "AuditResult",
           "displayName": "",
-          "id": "#/definitions/335439333",
+          "id": "#/definitions/335478569",
           "description": "",
           "schema": {
             "jsonSchema": {
@@ -9221,12 +9128,12 @@
             }
           },
           "visibility": "INHERITED",
-          "moduleId": 9026762
+          "moduleId": 9026737
         },
         {
           "name": "ProjectPage",
           "displayName": "",
-          "id": "#/definitions/335439334",
+          "id": "#/definitions/335478570",
           "description": "",
           "schema": {
             "jsonSchema": {
@@ -9242,7 +9149,7 @@
                 "list": {
                   "type": "array",
                   "items": {
-                    "$ref": "#/definitions/335439318"
+                    "$ref": "#/definitions/335478554"
                   }
                 }
               },
@@ -9257,12 +9164,12 @@
             }
           },
           "visibility": "INHERITED",
-          "moduleId": 9026762
+          "moduleId": 9026737
         },
         {
           "name": "ContractPage",
           "displayName": "",
-          "id": "#/definitions/335439335",
+          "id": "#/definitions/335478571",
           "description": "",
           "schema": {
             "jsonSchema": {
@@ -9298,7 +9205,7 @@
                 "list": {
                   "type": "array",
                   "items": {
-                    "$ref": "#/definitions/335439321"
+                    "$ref": "#/definitions/335478557"
                   }
                 }
               },
@@ -9310,12 +9217,12 @@
             }
           },
           "visibility": "INHERITED",
-          "moduleId": 9026762
+          "moduleId": 9026737
         },
         {
           "name": "MyProjectPage",
           "displayName": "",
-          "id": "#/definitions/335439336",
+          "id": "#/definitions/335478572",
           "description": "",
           "schema": {
             "jsonSchema": {
@@ -9331,7 +9238,7 @@
                 "list": {
                   "type": "array",
                   "items": {
-                    "$ref": "#/definitions/335439320"
+                    "$ref": "#/definitions/335478556"
                   }
                 }
               },
@@ -9346,12 +9253,12 @@
             }
           },
           "visibility": "INHERITED",
-          "moduleId": 9026762
+          "moduleId": 9026737
         },
         {
           "name": "AdminProjectPage",
           "displayName": "",
-          "id": "#/definitions/335439337",
+          "id": "#/definitions/335478573",
           "description": "",
           "schema": {
             "jsonSchema": {
@@ -9367,7 +9274,7 @@
                 "list": {
                   "type": "array",
                   "items": {
-                    "$ref": "#/definitions/335439324"
+                    "$ref": "#/definitions/335478560"
                   }
                 }
               },
@@ -9382,12 +9289,12 @@
             }
           },
           "visibility": "INHERITED",
-          "moduleId": 9026762
+          "moduleId": 9026737
         },
         {
           "name": "CategoryPage",
           "displayName": "",
-          "id": "#/definitions/335439338",
+          "id": "#/definitions/335478574",
           "description": "",
           "schema": {
             "jsonSchema": {
@@ -9403,7 +9310,7 @@
                 "list": {
                   "type": "array",
                   "items": {
-                    "$ref": "#/definitions/335439327"
+                    "$ref": "#/definitions/335478563"
                   }
                 }
               },
@@ -9418,12 +9325,12 @@
             }
           },
           "visibility": "INHERITED",
-          "moduleId": 9026762
+          "moduleId": 9026737
         },
         {
           "name": "LogPage",
           "displayName": "",
-          "id": "#/definitions/335439339",
+          "id": "#/definitions/335478575",
           "description": "",
           "schema": {
             "jsonSchema": {
@@ -9439,7 +9346,7 @@
                 "list": {
                   "type": "array",
                   "items": {
-                    "$ref": "#/definitions/335439329"
+                    "$ref": "#/definitions/335478565"
                   }
                 }
               },
@@ -9454,12 +9361,12 @@
             }
           },
           "visibility": "INHERITED",
-          "moduleId": 9026762
+          "moduleId": 9026737
         },
         {
           "name": "LoginRequest",
           "displayName": "",
-          "id": "#/definitions/335439340",
+          "id": "#/definitions/335478576",
           "description": "",
           "schema": {
             "jsonSchema": {
@@ -9485,12 +9392,12 @@
             }
           },
           "visibility": "INHERITED",
-          "moduleId": 9026762
+          "moduleId": 9026737
         },
         {
           "name": "RegisterRequest",
           "displayName": "",
-          "id": "#/definitions/335439341",
+          "id": "#/definitions/335478577",
           "description": "",
           "schema": {
             "jsonSchema": {
@@ -9531,12 +9438,12 @@
             }
           },
           "visibility": "INHERITED",
-          "moduleId": 9026762
+          "moduleId": 9026737
         },
         {
           "name": "ResetPasswordRequest",
           "displayName": "",
-          "id": "#/definitions/335439342",
+          "id": "#/definitions/335478578",
           "description": "",
           "schema": {
             "jsonSchema": {
@@ -9570,12 +9477,12 @@
             }
           },
           "visibility": "INHERITED",
-          "moduleId": 9026762
+          "moduleId": 9026737
         },
         {
           "name": "PublishProjectRequest",
           "displayName": "",
-          "id": "#/definitions/335439343",
+          "id": "#/definitions/335478579",
           "description": "",
           "schema": {
             "jsonSchema": {
@@ -9644,12 +9551,12 @@
             }
           },
           "visibility": "INHERITED",
-          "moduleId": 9026762
+          "moduleId": 9026737
         },
         {
           "name": "ResubmitProjectRequest",
           "displayName": "",
-          "id": "#/definitions/335439344",
+          "id": "#/definitions/335478580",
           "description": "",
           "schema": {
             "jsonSchema": {
@@ -9710,12 +9617,12 @@
             }
           },
           "visibility": "INHERITED",
-          "moduleId": 9026762
+          "moduleId": 9026737
         },
         {
           "name": "SignContractRequest",
           "displayName": "",
-          "id": "#/definitions/335439345",
+          "id": "#/definitions/335478581",
           "description": "",
           "schema": {
             "jsonSchema": {
@@ -9745,12 +9652,12 @@
             }
           },
           "visibility": "INHERITED",
-          "moduleId": 9026762
+          "moduleId": 9026737
         },
         {
           "name": "AuditRequest",
           "displayName": "",
-          "id": "#/definitions/335439346",
+          "id": "#/definitions/335478582",
           "description": "",
           "schema": {
             "jsonSchema": {
@@ -9780,12 +9687,12 @@
             }
           },
           "visibility": "INHERITED",
-          "moduleId": 9026762
+          "moduleId": 9026737
         },
         {
           "name": "CategoryRequest",
           "displayName": "",
-          "id": "#/definitions/335439347",
+          "id": "#/definitions/335478583",
           "description": "",
           "schema": {
             "jsonSchema": {
@@ -9807,21 +9714,21 @@
             }
           },
           "visibility": "INHERITED",
-          "moduleId": 9026762
+          "moduleId": 9026737
         }
       ]
     }
   ],
   "securitySchemeCollection": [
     {
-      "id": 7298475,
-      "moduleId": 9026762,
+      "id": 7297849,
+      "moduleId": 9026737,
       "name": "根目录",
       "items": [
         {
-          "id": 2063785,
+          "id": 2064002,
           "name": "sessionCookie",
-          "moduleId": 9026762,
+          "moduleId": 9026737,
           "authType": "apikey",
           "oasAuthType": "apiKey",
           "authConfigs": {
@@ -10870,7 +10777,7 @@
       "items": [
         {
           "id": 47030,
-          "name": "双创众筹系统只读回归",
+          "name": "双创众筹系统全量接口回归",
           "description": "只读场景回归；单接口用例见 docs/apifox/cases/。",
           "priority": 1,
           "ordering": 0,
@@ -10896,12 +10803,11 @@
           "options": {},
           "tags": [
             "众筹",
-            "只读回归",
+            "全量回归",
             "接口测试"
           ]
         }
-      ],
-      "description": "只读场景回归；单接口用例见 docs/apifox/cases/。"
+      ]
     }
   ],
   "environments": [],
@@ -11087,8 +10993,8 @@
   "projectAssociations": [],
   "moduleSettings": [
     {
-      "id": "9026762",
-      "name": "双创众筹管理系统 API",
+      "id": "9026737",
+      "name": "默认模块",
       "description": "双创众筹管理系统 C 端与管理端接口契约，可直接导入 Apifox。",
       "moduleVariables": [],
       "openApiInfo": {
