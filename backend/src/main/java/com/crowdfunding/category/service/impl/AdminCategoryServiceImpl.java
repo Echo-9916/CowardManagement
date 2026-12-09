@@ -45,7 +45,7 @@ public class AdminCategoryServiceImpl implements AdminCategoryService {
         }
         Long id = adminCategoryMapper.nextCategoryId();
         adminCategoryMapper.insertCategory(id, name);
-        adminCategoryMapper.insertOperationLog("新增分类", "成功 · 新增分类");
+        adminCategoryMapper.insertOperationLog(id, "新增分类", "成功 · 新增分类");
         return toVO(adminCategoryMapper.selectById(id));
     }
 
@@ -65,7 +65,7 @@ public class AdminCategoryServiceImpl implements AdminCategoryService {
             throw new BusinessException(400, "分类名称已存在");
         }
         adminCategoryMapper.updateCategory(id, name);
-        adminCategoryMapper.insertOperationLog("修改分类", "成功 · 修改分类");
+        adminCategoryMapper.insertOperationLog(id, "修改分类", "成功 · 修改分类");
         return toVO(adminCategoryMapper.selectById(id));
     }
 
@@ -81,7 +81,7 @@ public class AdminCategoryServiceImpl implements AdminCategoryService {
             throw new BusinessException(400, "该分类下还有 " + count + " 个关联项目，无法删除");
         }
         adminCategoryMapper.deleteCategory(id);
-        adminCategoryMapper.insertOperationLog("删除分类", "成功 · 删除分类");
+        adminCategoryMapper.insertOperationLog(id, "删除分类", "成功 · 删除分类");
     }
 
     private String normalizeName(CategoryRequest request) {

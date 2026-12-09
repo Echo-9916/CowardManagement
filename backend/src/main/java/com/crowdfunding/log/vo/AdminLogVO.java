@@ -18,6 +18,10 @@ public class AdminLogVO {
 
     private String module;
 
+    private Long bearId;
+
+    private String bearTitle;
+
     private String operationTypr;
 
     private String operationResult;

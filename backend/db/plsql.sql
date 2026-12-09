@@ -114,9 +114,9 @@ create or replace package body pkg_contract as
        where project_id = p_project_id;
 
       insert into OPERATION_LOG
-         (log_id, module, operation_typr, operation_result, opteration_time)
+         (log_id, module, bear_id, operation_typr, operation_result, opteration_time)
       values
-         (seq_operation_log.nextval, '项目管理', '状态变更', '成功 · 新增认购合同', systimestamp);
+         (seq_operation_log.nextval, '项目管理', p_project_id, '状态变更', '成功 · 新增认购合同', systimestamp);
    exception
       when no_data_found then
          raise_application_error(-20004, '项目不存在');
@@ -184,9 +184,9 @@ create or replace package body pkg_project as
        where project_id = p_project_id;
 
       insert into OPERATION_LOG
-         (log_id, module, operation_typr, operation_result, opteration_time)
+         (log_id, module, bear_id, operation_typr, operation_result, opteration_time)
       values
-         (seq_operation_log.nextval, '项目审核', '状态变更', '成功 · 重新提交', systimestamp);
+         (seq_operation_log.nextval, '项目审核', p_project_id, '状态变更', '成功 · 重新提交', systimestamp);
    exception
       when no_data_found then
          raise_application_error(-20013, '项目不存在');
@@ -233,9 +233,9 @@ create or replace package body pkg_admin_project as
           where project_id = p_project_id;
 
          insert into OPERATION_LOG
-            (log_id, module, operation_typr, operation_result, opteration_time)
+            (log_id, module, bear_id, operation_typr, operation_result, opteration_time)
          values
-            (seq_operation_log.nextval, '项目审核', '审核通过', '成功 · 转入众筹中', systimestamp);
+            (seq_operation_log.nextval, '项目审核', p_project_id, '审核通过', '成功 · 转入众筹中', systimestamp);
       elsif p_action = 'REJECT' then
          v_reason := trim(p_reason);
          if v_reason is null then
@@ -249,9 +249,9 @@ create or replace package body pkg_admin_project as
           where project_id = p_project_id;
 
          insert into OPERATION_LOG
-            (log_id, module, operation_typr, operation_result, opteration_time)
+            (log_id, module, bear_id, operation_typr, operation_result, opteration_time)
          values
-            (seq_operation_log.nextval, '项目审核', '审核驳回',
+            (seq_operation_log.nextval, '项目审核', p_project_id, '审核驳回',
              '失败 · ' || substr(v_reason, 1, 12), systimestamp);
       else
          raise_application_error(-20103, '审核动作不合法');

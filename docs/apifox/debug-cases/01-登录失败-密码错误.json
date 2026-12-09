@@ -1,0 +1,41 @@
+{
+  "type": "DEBUG_CASE",
+  "name": "登录失败：密码错误",
+  "apiDetailId": 546286615,
+  "method": "post",
+  "path": "/api/auth/login",
+  "parameters": {
+    "path": [],
+    "query": [],
+    "header": [],
+    "cookie": []
+  },
+  "commonParameters": {
+    "query": [],
+    "body": [],
+    "header": [],
+    "cookie": []
+  },
+  "requestBody": {
+    "type": "application/json",
+    "data": "{\n  \"email\": \"lin@backer.com\",\n  \"password\": \"wrong123\"\n}",
+    "parameters": [],
+    "generateMode": "normal"
+  },
+  "preProcessors": [],
+  "postProcessors": [
+    {
+      "id": "postProcessors.0.assertion",
+      "type": "assertion",
+      "data": {
+        "name": "HTTP 401",
+        "subject": "httpCode",
+        "comparison": "equal",
+        "value": "401",
+        "path": ""
+      },
+      "defaultEnable": true,
+      "enable": true
+    }
+  ]
+}

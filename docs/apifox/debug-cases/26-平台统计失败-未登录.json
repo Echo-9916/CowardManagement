@@ -1,0 +1,41 @@
+{
+  "type": "DEBUG_CASE",
+  "name": "平台统计失败：未登录",
+  "apiDetailId": 546286638,
+  "method": "get",
+  "path": "/api/admin/stats/summary",
+  "parameters": {
+    "path": [],
+    "query": [],
+    "header": [],
+    "cookie": []
+  },
+  "commonParameters": {
+    "query": [],
+    "body": [],
+    "header": [],
+    "cookie": []
+  },
+  "requestBody": {
+    "type": "none",
+    "data": "",
+    "parameters": [],
+    "generateMode": "normal"
+  },
+  "preProcessors": [],
+  "postProcessors": [
+    {
+      "id": "postProcessors.0.assertion",
+      "type": "assertion",
+      "data": {
+        "name": "HTTP 401",
+        "subject": "httpCode",
+        "comparison": "equal",
+        "value": "401",
+        "path": ""
+      },
+      "defaultEnable": true,
+      "enable": true
+    }
+  ]
+}

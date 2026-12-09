@@ -4,27 +4,36 @@
 <mapper namespace="com.crowdfunding.log.mapper.AdminLogMapper">
 
     <sql id="filters">
-        FROM OPERATION_LOG
+        FROM OPERATION_LOG l
+        LEFT JOIN CROWD_PROJECT p
+               ON l.MODULE IN ('项目审核', '项目管理') AND p.PROJECT_ID = l.BEAR_ID
+        LEFT JOIN PROJECT_CATEGORY c
+               ON l.MODULE = '分类管理' AND c.CATEGORY_ID = l.BEAR_ID
+        LEFT JOIN USER_INFO u
+               ON l.MODULE = '用户管理' AND u.USER_ID = l.BEAR_ID
         <where>
             <if test="q.module != null and q.module != ''">
-                AND MODULE = #{q.module}
+                AND l.MODULE = #{q.module}
             </if>
             <if test="q.operationTypr != null and q.operationTypr != ''">
-                AND OPERATION_TYPR = #{q.operationTypr}
+                AND l.OPERATION_TYPR = #{q.operationTypr}
             </if>
             <if test="q.outcome == 'SUCCESS'">
-                AND OPERATION_RESULT LIKE '成功%'
+                AND l.OPERATION_RESULT LIKE '成功%'
             </if>
             <if test="q.outcome == 'FAIL'">
-                AND OPERATION_RESULT LIKE '失败%'
+                AND l.OPERATION_RESULT LIKE '失败%'
             </if>
             <if test="q.range != null">
-                AND OPTERATION_TIME &gt;= SYSDATE - #{q.range}
+                AND l.OPTERATION_TIME &gt;= SYSDATE - #{q.range}
             </if>
             <if test="q.keyword != null and q.keyword != ''">
-                AND (OPERATION_TYPR LIKE '%' || #{q.keyword} || '%'
-                     OR OPERATION_RESULT LIKE '%' || #{q.keyword} || '%'
-                     OR TO_CHAR(OPTERATION_TIME, 'YYYY-MM-DD HH24:MI:SS') LIKE '%' || #{q.keyword} || '%')
+                AND (l.OPERATION_TYPR LIKE '%' || #{q.keyword} || '%'
+                     OR l.OPERATION_RESULT LIKE '%' || #{q.keyword} || '%'
+                     OR p.TITLE LIKE '%' || #{q.keyword} || '%'
+                     OR c.CATEGORY_NAME LIKE '%' || #{q.keyword} || '%'
+                     OR u.USERNAME LIKE '%' || #{q.keyword} || '%'
+                     OR TO_CHAR(l.OPTERATION_TIME, 'YYYY-MM-DD HH24:MI:SS') LIKE '%' || #{q.keyword} || '%')
             </if>
         </where>
     </sql>
@@ -35,13 +44,15 @@
     </select>
 
     <select id="selectLogs" resultType="com.crowdfunding.log.dto.AdminLogRow">
-        SELECT LOG_ID AS log_id,
-               OPTERATION_TIME AS opertation_time,
-               MODULE AS module,
-               OPERATION_TYPR AS operation_typr,
-               OPERATION_RESULT AS operation_result
+        SELECT l.LOG_ID AS log_id,
+               l.OPTERATION_TIME AS opertation_time,
+               l.MODULE AS module,
+               l.BEAR_ID AS bear_id,
+               COALESCE(p.TITLE, c.CATEGORY_NAME, u.USERNAME) AS bear_title,
+               l.OPERATION_TYPR AS operation_typr,
+               l.OPERATION_RESULT AS operation_result
         <include refid="filters"/>
-        ORDER BY OPTERATION_TIME DESC
+        ORDER BY l.OPTERATION_TIME DESC
         OFFSET #{offset} ROWS FETCH NEXT #{pageSize} ROWS ONLY
     </select>
 </mapper>

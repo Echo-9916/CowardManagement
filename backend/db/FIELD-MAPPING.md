@@ -14,7 +14,7 @@
 | `CROWD_PROJECT` | `PROJECT_ID` | `USER_ID` `CATEGORY_ID` `TITLE` `DESCRIPTION` `TARGET_AMOUNT` `CURRENT_AMOUNT` `LIMIT_AMOUNT` `MATERIALS_URL` `STATUS` `REJECT_REASON` `DEADLINE` `PROJECT_CREATE_TIME` `PROJECT_UPDATE_TIME` | 项目主体 |
 | `FUNDING_CONTRACT` | `CONTRACT_ID` | `PROJECT_ID` `USER_ID` `CONTRACT_NO` `SUPPORT_AMOUNT` `AMOUNT_UPPER` `SIGN_TIME` | 认购合同（一次认购一行） |
 | `CHAT_MESSAGE` | `CHAT_ID` | `SENDER_ID` `RECEIVER_ID` `CONTENT` `IS_READ` `SEND_TIME` | 站内消息 |
-| `OPERATION_LOG` | `LOG_ID` | `MODULE` `OPERATION_TYPR` `OPERATION_RESULT` `OPTERATION_TIME` | 后台操作留痕（审核、分类增删改、状态变更） |
+| `OPERATION_LOG` | `LOG_ID` | `MODULE` `BEAR_ID` `OPERATION_TYPR` `OPERATION_RESULT` `OPTERATION_TIME` | 后台操作留痕（审核、分类增删改、状态变更） |
 
 字段含义补充：
 
@@ -250,12 +250,13 @@
 |---|---|
 | 操作时间 | `OPERATION_LOG.OPTERATION_TIME`，默认倒序 |
 | 所属模块 | `OPERATION_LOG.MODULE`（项目审核 / 项目管理 / 分类管理） |
+| 被操作者 | `OPERATION_LOG.BEAR_ID`；按模块关联 `CROWD_PROJECT.PROJECT_ID` / `PROJECT_CATEGORY.CATEGORY_ID` / `USER_INFO.USER_ID`，页面显示标题与编号 |
 | 操作类型 | `OPERATION_LOG.OPERATION_TYPR`（审核通过、审核驳回、状态变更、新增分类、修改分类、删除分类） |
 | 操作结果标签 | 取 `OPERATION_RESULT` 的前缀：`成功 · …` → 绿色「成功」，`失败 · …` → 红色「失败」 |
 | 操作结果说明 | `OPERATION_RESULT` 去掉前缀后的摘要 |
 | 模块 / 类型 / 结果筛选 | 分别过滤 `MODULE`、`OPERATION_TYPR`、`OPERATION_RESULT` 前缀 |
 | 时间范围筛选 | `OPTERATION_TIME >= SYSDATE - N`（近 7 / 30 / 90 天） |
-| 关键词搜索 | `MODULE`、`OPERATION_TYPR`、`OPERATION_RESULT` 模糊匹配 |
+| 关键词搜索 | `MODULE`、`OPERATION_TYPR`、`OPERATION_RESULT`、被操作者标题模糊匹配 |
 | 分页 | `ORDER BY OPTERATION_TIME DESC` 分页查询，每页 10 条 |
 
 > `OPERATION_RESULT` 为 `VARCHAR2(20 CHAR)`，结果文案统一写成「成功 · 摘要」或「失败 · 摘要」，总长度不超过 20 个字符。必须使用 `CHAR` 语义——Oracle 默认按字节计长，中文每字约 3 字节，`VARCHAR2(20)` 装不下这些文案。
@@ -329,7 +330,7 @@ DOC|WAV|项目介绍音频.wav|32 KB|./assets/media/intro-demo.wav
 | 融资统计（按分类 / 时间 / 金额聚合） | `CROWD_PROJECT` 全表 + `PROJECT_CATEGORY` + `FUNDING_CONTRACT` | 够，纯聚合查询 |
 | 发起项目（填写表单） | INSERT `CROWD_PROJECT`（`STATUS = 0`） | 够 |
 | 项目审核 / 驳回 | UPDATE `STATUS`、`REJECT_REASON`、`PROJECT_UPDATE_TIME` | 够 |
-| 后台操作留痕（审核 / 分类增删改） | INSERT `OPERATION_LOG`（`MODULE`、`OPERATION_TYPR`、`OPERATION_RESULT`、`OPTERATION_TIME`） | 够，按操作人查询时关联 `USER_INFO` 即可 |
+| 后台操作留痕（审核 / 分类增删改） | INSERT `OPERATION_LOG`（`MODULE`、`BEAR_ID`、`OPERATION_TYPR`、`OPERATION_RESULT`、`OPTERATION_TIME`） | 够，按被操作对象查询时按模块关联项目/分类/用户 |
 | 分类管理（增删改 + 创建/更新时间） | `PROJECT_CATEGORY` 的 `CREATE_TIME` / `UPDATE_TIME` | 够 |
 | 支付与签约 | INSERT `FUNDING_CONTRACT`，同时回写 `CURRENT_AMOUNT` | 够 |
 | 消息中心 | INSERT / UPDATE `CHAT_MESSAGE`（`IS_READ`） | 够 |
@@ -383,6 +384,7 @@ WHERE p.PROJECT_ID = 1;
 | 列 | 取值约定 |
 |---|---|
 | `MODULE` | 操作发生的模块：`项目审核` / `项目管理` / `分类管理` / `用户管理` |
+| `BEAR_ID` | 被操作对象 ID：项目审核/项目管理为项目 ID，分类管理为分类 ID，用户管理为用户 ID；日志页按模块关联对应标题 |
 | `OPERATION_TYPR` | 操作类型：`审核通过` `审核驳回` `新增分类` `修改分类` `删除分类` `状态变更` |
 | `OPERATION_RESULT` | 结果与影响，如「项目 1041 转入众筹中」「分类 3 已删除」；驳回时写入原因摘要 |
 | `OPTERATION_TIME` | 操作时间戳，写 `SYSDATE` |

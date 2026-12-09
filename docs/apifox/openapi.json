@@ -2437,6 +2437,14 @@
                   "type": "string",
                   "example": "项目审核"
                 },
+                "bearId": {
+                  "type": "integer",
+                  "example": 20
+                },
+                "bearTitle": {
+                  "type": "string",
+                  "example": "城市共享厨房"
+                },
                 "operationTypr": {
                   "type": "string",
                   "example": "审核通过"
@@ -2733,6 +2741,14 @@
           "module": {
             "type": "string",
             "example": "项目审核"
+          },
+          "bearId": {
+            "type": "integer",
+            "example": 20
+          },
+          "bearTitle": {
+            "type": "string",
+            "example": "城市共享厨房"
           },
           "operationTypr": {
             "type": "string",

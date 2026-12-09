@@ -1,0 +1,41 @@
+{
+  "type": "DEBUG_CASE",
+  "name": "发布项目失败：未登录",
+  "apiDetailId": 546286622,
+  "method": "post",
+  "path": "/api/projects",
+  "parameters": {
+    "path": [],
+    "query": [],
+    "header": [],
+    "cookie": []
+  },
+  "commonParameters": {
+    "query": [],
+    "body": [],
+    "header": [],
+    "cookie": []
+  },
+  "requestBody": {
+    "type": "application/json",
+    "data": "{\n  \"title\": \"接口测试项目\",\n  \"categoryId\": 1,\n  \"description\": \"这是一段用于接口测试的有效项目介绍，长度超过二十个字符。\",\n  \"targetAmount\": 100000,\n  \"limitAmount\": 2000,\n  \"deadline\": \"2027-06-30 23:59:59\",\n  \"materialsUrl\": \"IMG|/uploads/example.jpg\"\n}",
+    "parameters": [],
+    "generateMode": "normal"
+  },
+  "preProcessors": [],
+  "postProcessors": [
+    {
+      "id": "postProcessors.0.assertion",
+      "type": "assertion",
+      "data": {
+        "name": "HTTP 401",
+        "subject": "httpCode",
+        "comparison": "equal",
+        "value": "401",
+        "path": ""
+      },
+      "defaultEnable": true,
+      "enable": true
+    }
+  ]
+}

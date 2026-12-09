@@ -38,13 +38,21 @@
     </select>
 
     <select id="selectRecentLogs" resultType="com.crowdfunding.workbench.vo.WorkbenchVO$RecentLogVO">
-        SELECT LOG_ID AS log_id,
-               OPTERATION_TIME AS opertation_time,
-               MODULE AS module,
-               OPERATION_TYPR AS operation_typr,
-               OPERATION_RESULT AS operation_result
-        FROM OPERATION_LOG
-        ORDER BY OPTERATION_TIME DESC
+        SELECT l.LOG_ID AS log_id,
+               l.OPTERATION_TIME AS opertation_time,
+               l.MODULE AS module,
+               l.BEAR_ID AS bear_id,
+               COALESCE(p.TITLE, c.CATEGORY_NAME, u.USERNAME) AS bear_title,
+               l.OPERATION_TYPR AS operation_typr,
+               l.OPERATION_RESULT AS operation_result
+        FROM OPERATION_LOG l
+        LEFT JOIN CROWD_PROJECT p
+               ON l.MODULE IN ('项目审核', '项目管理') AND p.PROJECT_ID = l.BEAR_ID
+        LEFT JOIN PROJECT_CATEGORY c
+               ON l.MODULE = '分类管理' AND c.CATEGORY_ID = l.BEAR_ID
+        LEFT JOIN USER_INFO u
+               ON l.MODULE = '用户管理' AND u.USER_ID = l.BEAR_ID
+        ORDER BY l.OPTERATION_TIME DESC
         FETCH FIRST #{limit} ROWS ONLY
     </select>
 

@@ -36,7 +36,9 @@ public interface AdminCategoryMapper {
     @Update("DELETE FROM PROJECT_CATEGORY WHERE CATEGORY_ID = #{id}")
     int deleteCategory(@Param("id") Long id);
 
-    @Insert("INSERT INTO OPERATION_LOG (LOG_ID, MODULE, OPERATION_TYPR, OPERATION_RESULT, OPTERATION_TIME) "
-            + "VALUES (SEQ_OPERATION_LOG.NEXTVAL, '分类管理', #{type}, #{result}, SYSTIMESTAMP)")
-    int insertOperationLog(@Param("type") String type, @Param("result") String result);
+    @Insert("INSERT INTO OPERATION_LOG (LOG_ID, MODULE, BEAR_ID, OPERATION_TYPR, OPERATION_RESULT, OPTERATION_TIME) "
+            + "VALUES (SEQ_OPERATION_LOG.NEXTVAL, '分类管理', #{bearId}, #{type}, #{result}, SYSTIMESTAMP)")
+    int insertOperationLog(@Param("bearId") Long bearId,
+                           @Param("type") String type,
+                           @Param("result") String result);
 }

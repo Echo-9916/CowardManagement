@@ -1,6 +1,6 @@
 /*==============================================================*/
 /* DBMS name:      ORACLE Version 11g                           */
-/* Created on:     2026/12/8 21:58:40                           */
+/* Created on:     2026/12/9 11:58:20                           */
 /*==============================================================*/
 
 
@@ -170,6 +170,7 @@ create table OPERATION_LOG
 (
    LOG_ID               NUMBER               not null,
    MODULE               VARCHAR2(30),
+   BEAR_ID              NUMBER,
    OPERATION_TYPR       VARCHAR2(50),
    OPERATION_RESULT     VARCHAR2(20 CHAR),
    OPTERATION_TIME      TIMESTAMP,
@@ -226,3 +227,4 @@ alter table FUNDING_CONTRACT
 alter table FUNDING_CONTRACT
    add constraint FK_FUNDING__SIGN_USER_INF foreign key (USER_ID)
       references USER_INFO (USER_ID);
+

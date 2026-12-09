@@ -13,6 +13,10 @@ public class AdminLogRow {
 
     private String module;
 
+    private Long bearId;
+
+    private String bearTitle;
+
     private String operationTypr;
 
     private String operationResult;

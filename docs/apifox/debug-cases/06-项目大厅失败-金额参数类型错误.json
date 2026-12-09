@@ -1,0 +1,50 @@
+{
+  "type": "DEBUG_CASE",
+  "name": "项目大厅失败：金额参数类型错误",
+  "apiDetailId": 546286620,
+  "method": "get",
+  "path": "/api/projects",
+  "parameters": {
+    "path": [],
+    "query": [
+      {
+        "name": "minAmount",
+        "value": "abc",
+        "type": "string",
+        "required": false,
+        "enable": true,
+        "description": ""
+      }
+    ],
+    "header": [],
+    "cookie": []
+  },
+  "commonParameters": {
+    "query": [],
+    "body": [],
+    "header": [],
+    "cookie": []
+  },
+  "requestBody": {
+    "type": "none",
+    "data": "",
+    "parameters": [],
+    "generateMode": "normal"
+  },
+  "preProcessors": [],
+  "postProcessors": [
+    {
+      "id": "postProcessors.0.assertion",
+      "type": "assertion",
+      "data": {
+        "name": "HTTP 400",
+        "subject": "httpCode",
+        "comparison": "equal",
+        "value": "400",
+        "path": ""
+      },
+      "defaultEnable": true,
+      "enable": true
+    }
+  ]
+}

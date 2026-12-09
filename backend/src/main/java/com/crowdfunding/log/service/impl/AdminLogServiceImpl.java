@@ -45,6 +45,8 @@ public class AdminLogServiceImpl implements AdminLogService {
                 .logId(row.getLogId())
                 .opertationTime(row.getOpertationTime())
                 .module(row.getModule())
+                .bearId(row.getBearId())
+                .bearTitle(row.getBearTitle())
                 .operationTypr(row.getOperationTypr())
                 .operationResult(result)
                 .outcome(outcome)

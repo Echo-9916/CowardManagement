@@ -302,7 +302,7 @@ onUnmounted(() => {
                   <i class="ph" :class="log.operationResult.startsWith('成功') ? 'ph-check' : 'ph-x'"></i>
                 </span>
                 <div class="a-activity__main">
-                  <p class="a-activity__text"><b>{{ log.operationTypr }}</b> · {{ log.operationResult }}</p>
+                  <p class="a-activity__text"><b>{{ log.bearTitle || '—' }}</b> · {{ log.operationTypr }} · {{ log.operationResult }}</p>
                   <p class="a-activity__time">{{ formatDateTime(log.opertationTime) }}</p>
                 </div>
               </div>

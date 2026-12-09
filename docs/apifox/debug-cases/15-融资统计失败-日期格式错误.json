@@ -1,0 +1,50 @@
+{
+  "type": "DEBUG_CASE",
+  "name": "融资统计失败：日期格式错误",
+  "apiDetailId": 546286628,
+  "method": "get",
+  "path": "/api/stats/summary",
+  "parameters": {
+    "path": [],
+    "query": [
+      {
+        "name": "startTime",
+        "value": "not-a-date",
+        "type": "string",
+        "required": false,
+        "enable": true,
+        "description": ""
+      }
+    ],
+    "header": [],
+    "cookie": []
+  },
+  "commonParameters": {
+    "query": [],
+    "body": [],
+    "header": [],
+    "cookie": []
+  },
+  "requestBody": {
+    "type": "none",
+    "data": "",
+    "parameters": [],
+    "generateMode": "normal"
+  },
+  "preProcessors": [],
+  "postProcessors": [
+    {
+      "id": "postProcessors.0.assertion",
+      "type": "assertion",
+      "data": {
+        "name": "HTTP 400",
+        "subject": "httpCode",
+        "comparison": "equal",
+        "value": "400",
+        "path": ""
+      },
+      "defaultEnable": true,
+      "enable": true
+    }
+  ]
+}

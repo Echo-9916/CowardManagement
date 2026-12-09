@@ -41,6 +41,8 @@
         "logId": 2000,
         "opertationTime": "2026-12-08 10:42:00",
         "module": "项目审核",
+        "bearId": 31,
+        "bearTitle": "开源农业气象站",
         "operationTypr": "审核通过",
         "operationResult": "成功 · 转入众筹中"
       }
@@ -367,6 +369,8 @@
         "logId": 2000,
         "opertationTime": "2026-12-08 10:42:00",
         "module": "项目审核",
+        "bearId": 31,
+        "bearTitle": "开源农业气象站",
         "operationTypr": "审核通过",
         "operationResult": "成功 · 转入众筹中",
         "outcome": "SUCCESS",

@@ -117,14 +117,14 @@ onMounted(load)
           </div>
         </div>
 
-        <AdminTableSkeleton v-if="loading" :rows="8" :columns="4" />
+        <AdminTableSkeleton v-if="loading" :rows="8" :columns="5" />
 
         <table v-else class="a-table a-table--fixed a-table--left-last">
-          <colgroup><col style="width: 200px" /><col style="width: 160px" /><col style="width: 180px" /><col /></colgroup>
-          <thead><tr><th>操作时间</th><th>所属模块</th><th>操作类型</th><th>操作结果</th></tr></thead>
+          <colgroup><col style="width: 180px" /><col style="width: 140px" /><col style="width: 180px" /><col style="width: 180px" /><col /></colgroup>
+          <thead><tr><th>操作时间</th><th>所属模块</th><th>被操作者</th><th>操作类型</th><th>操作结果</th></tr></thead>
           <tbody>
             <tr v-if="!logs.length">
-              <td colspan="4">
+              <td colspan="5">
                 <div class="a-empty">
                   <i class="ph ph-clock-counter-clockwise"></i>
                   <p class="a-empty__title">没有符合条件的操作记录</p>
@@ -135,6 +135,10 @@ onMounted(load)
             <tr v-for="log in logs" :key="log.logId">
               <td class="is-muted is-nowrap">{{ formatDateTime(log.opertationTime) }}</td>
               <td class="is-nowrap">{{ log.module }}</td>
+              <td class="is-nowrap">
+                <span>{{ log.bearTitle || '—' }}</span>
+                <span v-if="log.bearId" class="is-muted" style="margin-left: 8px">#{{ log.bearId }}</span>
+              </td>
               <td class="is-nowrap">{{ log.operationTypr }}</td>
               <td>
                 <span class="a-badge" :class="log.outcome === 'SUCCESS' ? 'a-badge--success' : 'a-badge--danger'">

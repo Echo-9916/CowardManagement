@@ -56,6 +56,7 @@
 | `CROWD_PROJECT.STATUS` | `0` 审核中 / `1` 众筹中 / `2` 筹款成功 / `3` 筹款失败 / `4` 已驳回 |
 | `CHAT_MESSAGE.IS_READ` | `0` 未读 / `1` 已读 |
 | `OPERATION_LOG.MODULE` | `项目审核` / `项目管理` / `分类管理` |
+| `OPERATION_LOG.BEAR_ID` | 被操作对象 ID：项目 / 分类 / 用户 ID |
 | `OPERATION_LOG.OPERATION_TYPR` | `审核通过` / `审核驳回` / `状态变更` / `新增分类` / `修改分类` / `删除分类` |
 | `OPERATION_LOG.OPERATION_RESULT` | `成功 · 摘要` 或 `失败 · 摘要`（`VARCHAR2(20 CHAR)`，页面按前缀渲染状态标签） |
 | 材料文件白名单 | `PDF, DOCX, PPT, PPTX, JPG, PNG, JPEG, MP3, MP4` |
@@ -153,7 +154,7 @@
 | 项目审核：审核要点 | 派生：介绍字数、`MATERIALS_URL` 资源数、金额设置 |
 | 分类管理：关联项目数 / 创建 / 更新 | `COUNT(CROWD_PROJECT)`、`PROJECT_CATEGORY.CREATE_TIME`、`UPDATE_TIME` |
 | 平台统计：四指标 / 分布 / 趋势 | 全部为 `CROWD_PROJECT` + `FUNDING_CONTRACT` 聚合 |
-| 操作日志：四列 | `OPTERATION_TIME` / `MODULE` / `OPERATION_TYPR` / `OPERATION_RESULT` |
+| 操作日志：五列 | `OPTERATION_TIME` / `MODULE` / `BEAR_ID`（关联标题）/ `OPERATION_TYPR` / `OPERATION_RESULT` |
 
 ---
 

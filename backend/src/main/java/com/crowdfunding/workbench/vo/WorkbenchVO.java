@@ -55,6 +55,8 @@ public class WorkbenchVO {
         @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
         private LocalDateTime opertationTime;
         private String module;
+        private Long bearId;
+        private String bearTitle;
         private String operationTypr;
         private String operationResult;
     }

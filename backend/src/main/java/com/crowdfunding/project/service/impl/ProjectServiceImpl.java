@@ -72,7 +72,7 @@ public class ProjectServiceImpl implements ProjectService {
 
         Long projectId = projectMapper.nextProjectId();
         projectMapper.insertProject(projectId, userId, request);
-        projectMapper.insertOperationLog("项目审核", "状态变更", "成功 · 提交待审核");
+        projectMapper.insertOperationLog("项目审核", projectId, "状态变更", "成功 · 提交待审核");
         return ProjectStatusVO.builder().projectId(projectId).status(0).build();
     }
 
