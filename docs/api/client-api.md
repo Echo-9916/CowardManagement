@@ -93,7 +93,7 @@
 
 - **接口地址**：`GET /api/projects`
 - **权限要求**：公开（游客可访问）
-- **后端落地方式**：MyBatis-Plus 自定义分页 SQL。默认只返回 `STATUS IN (1,2,3)`；`COUNT` 走同一套条件。
+- **后端落地方式**：MyBatis XML 自定义分页 SQL。默认只返回 `STATUS IN (1,2,3)`；`COUNT` 走同一套条件。
 - **查询参数**：
 
 | 参数 | 说明 |
@@ -438,7 +438,7 @@
 
 - **接口地址**：`GET /api/stats/summary`
 - **权限要求**：公开（普通用户与管理员共用）
-- **后端落地方式**：厚 SQL / 统计视图。按分类、时间段、额度区间、成功率在库里聚合，后端只做封装，不在内存分组。
+- **后端落地方式**：`StatsMapper` 按分类、时间段、额度区间、成功率查询项目行，再由 `StatsService` 聚合 `overview` / `byCategory` / `byPeriod` / `ranking` / `scatter`。
 - **查询参数**：`categoryId`、`startTime`、`endTime`、`minAmount`、`maxAmount`、`minSuccessRate`、`maxSuccessRate`
 - **响应体（节选）**：
 

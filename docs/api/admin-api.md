@@ -9,7 +9,7 @@
 
 - **接口地址**：`GET /api/admin/workbench/overview`
 - **权限要求**：管理员
-- **后端落地方式**：厚 SQL 聚合（一条 SQL 出全部指标 + 队列 + 关注项），审核记录读 `OPERATION_LOG`。
+- **后端落地方式**：多条聚合 SQL（KPI、近 7 日通过率、待审队列、最近日志、日认购趋势），由 `WorkbenchService` 组装成 KPI、队列、关注项和 `trend`。
 - **响应体（节选）**：
 
 ```json
@@ -53,9 +53,7 @@
         "labels": ["12-03", "12-04", "12-05", "12-06", "12-07", "12-08", "12-09"],
         "current": [59619, 52412, 56729, 50350, 36983, 41238, 43886],
         "previous": [52199, 33496, 32255, 46613, 57977, 44700, 46729]
-      },
-      "30": { "labels": [], "current": [], "previous": [] },
-      "90": { "labels": [], "current": [], "previous": [] }
+      }
     }
   }
 }
@@ -69,7 +67,7 @@
 
 - **接口地址**：`GET /api/admin/projects`
 - **权限要求**：管理员
-- **后端落地方式**：MyBatis-Plus 自定义分页。全状态查询；审核页复用同一接口，传 `status=0` 即待审核队列。
+- **后端落地方式**：MyBatis XML 自定义分页。全状态查询；审核页复用同一接口，传 `status=0` 即待审核队列。
 - **查询参数**：
 
 | 参数 | 说明 |
@@ -292,7 +290,7 @@
 
 - **接口地址**：`GET /api/admin/stats/summary`
 - **权限要求**：管理员
-- **后端落地方式**：厚 SQL / 统计视图，按 `range=6|12`（近 N 个月）在库里聚合，后端只封装。
+- **后端落地方式**：`AdminStatsMapper` 按 `range=6|12` 查询项目行，再由 `AdminStatsService` 聚合概览、状态、分类、月份和金额/完成率区间。
 - **查询参数**：`range`（`6` / `12`，按 `PROJECT_CREATE_TIME` 过滤）
 - **响应体（节选）**：
 
@@ -344,7 +342,7 @@
 
 - **接口地址**：`GET /api/admin/logs`
 - **权限要求**：管理员
-- **后端落地方式**：MyBatis-Plus 分页。默认 `ORDER BY OPTERATION_TIME DESC`；结果标签由 `OPERATION_RESULT` 前缀（成功 / 失败）推导，不额外建列。
+- **后端落地方式**：MyBatis XML 分页。默认 `ORDER BY OPTERATION_TIME DESC`；结果标签由 `OPERATION_RESULT` 前缀（成功 / 失败）推导，不额外建列。
 - **查询参数**：
 
 | 参数 | 说明 |
