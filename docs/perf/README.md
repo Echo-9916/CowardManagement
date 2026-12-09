@@ -19,7 +19,7 @@ Apifox 负责接口功能、场景和回归；性能测试单独执行，避免�
 执行：
 
 ```bash
-node perf/readonly-load.mjs
+node docs/perf/readonly-load.mjs
 ```
 
 可用环境变量：
@@ -28,7 +28,7 @@ node perf/readonly-load.mjs
 BASE_URL=http://localhost:8080 \
 CONCURRENCY=20 \
 ITERATIONS=10 \
-node perf/readonly-load.mjs
+node docs/perf/readonly-load.mjs
 ```
 
 脚本会：
@@ -36,7 +36,7 @@ node perf/readonly-load.mjs
 1. 分别登录普通用户和管理员。
 2. 对 6 个只读接口各发 `CONCURRENCY × ITERATIONS` 个请求。
 3. 输出平均、P50、P95、P99、RPS、错误率和状态码分布。
-4. 将结果写入 `perf/results/`。
+4. 将结果写入 `docs/perf/results/`。
 
 本地一次基线结果见 [baseline-readonly.json](results/baseline-readonly.json)：
 
@@ -72,10 +72,10 @@ jmeter -n -t perf/jmeter/crowdfunding-readonly.jmx \
   -e -o perf/results/jmeter-html
 ```
 
-打开 JMeter GUI 后补充 Aggregate Report / Summary Report 和 JSON 断言即可。计划结构如下：
+JMeter 5.5 已配置，使用 Java 21 运行；最近一次执行 1,030 个请求、0 错误、约 206.7 req/s。计划结构如下：
 
 - 线程组「用户读接口」：20 threads，ramp-up 5s，loop 10。
-- HTTP Cookie Manager。
+- 登录响应通过正则提取 `JSESSIONID`，后续请求显式带 `Cookie` 头（避免 Cookie Manager 在不同线程组下的作用域问题）。
 - HTTP Request Defaults：`localhost` / `8080`。
 - HTTP Header Manager：`Content-Type: application/json`。
 - 请求顺序：
@@ -89,6 +89,21 @@ jmeter -n -t perf/jmeter/crowdfunding-readonly.jmx \
 - 断言：HTTP 200、`$.code == 200`、`$.data` 存在。
 
 脚本和 JMeter 使用同一批 URL、账号和阈值，结果可横向对照。
+JMeter 本次结果（20 用户线程 × 10 轮 + 10 管理线程 × 10 轮）：
+
+| 接口 | 样本数 | 平均 | P95 | P99 | 错误 |
+|---|---:|---:|---:|---:|---:|
+| 登录 林知远 | 20 | 54.1 ms | 74 ms | 74 ms | 0 |
+| 登录 周敏 | 10 | 55.7 ms | 74 ms | 74 ms | 0 |
+| 项目大厅 | 200 | 4.8 ms | 7 ms | 9 ms | 0 |
+| 项目详情 | 200 | 2.0 ms | 3 ms | 5 ms | 0 |
+| 融资统计 | 200 | 4.4 ms | 6 ms | 7 ms | 0 |
+| 我的合同 | 200 | 4.1 ms | 6 ms | 8 ms | 0 |
+| 管理工作台 | 100 | 10.2 ms | 13 ms | 39 ms | 0 |
+| 操作日志 | 100 | 4.6 ms | 7 ms | 8 ms | 0 |
+
+HTML 报告：`docs/perf/results/jmeter-html/index.html`。
+
 
 ## 五、写入接口压测
 
