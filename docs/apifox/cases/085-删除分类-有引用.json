@@ -1,7 +1,7 @@
 {
   "name": "删除分类：有引用",
-  "categoryId": 15131410,
-  "apiDetailId": 546609149,
+  "categoryId": 15146351,
+  "apiDetailId": 546620886,
   "method": "delete",
   "path": "/api/admin/categories/{id}",
   "parameters": {

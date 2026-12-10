@@ -1,7 +1,7 @@
 {
   "name": "登录失败：邮箱格式错误",
-  "categoryId": 15131410,
-  "apiDetailId": 546609127,
+  "categoryId": 15146351,
+  "apiDetailId": 546620864,
   "method": "post",
   "path": "/api/auth/login",
   "parameters": {

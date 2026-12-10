@@ -1,7 +1,7 @@
 {
   "name": "新增分类：名称重复",
-  "categoryId": 15131410,
-  "apiDetailId": 546609147,
+  "categoryId": 15146351,
+  "apiDetailId": 546620884,
   "method": "post",
   "path": "/api/admin/categories",
   "parameters": {

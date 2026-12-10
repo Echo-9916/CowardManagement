@@ -1,35 +1,35 @@
 import { mkdirSync, rmSync, writeFileSync } from 'node:fs'
 
-const POSITIVE = 15131409
-const NEGATIVE = 15131410
-const BOUNDARY = 15131411
-const SECURITY = 15131412
+const POSITIVE = 15146350
+const NEGATIVE = 15146351
+const BOUNDARY = 15146352
+const SECURITY = 15146353
 const ENDPOINTS = {
-  login: 546609127,
-  register: 546609128,
-  reset: 546609129,
-  me: 546609130,
-  logout: 546609131,
-  projects: 546609132,
-  projectDetail: 546609133,
-  publish: 546609134,
-  resubmit: 546609135,
-  myProjects: 546609136,
-  sign: 546609137,
-  contracts: 546609138,
-  contractDetail: 546609139,
-  stats: 546609140,
-  upload: 546609141,
-  workbench: 546609142,
-  adminProjects: 546609143,
-  adminDetail: 546609144,
-  audit: 546609145,
-  categories: 546609146,
-  createCategory: 546609147,
-  updateCategory: 546609148,
-  deleteCategory: 546609149,
-  adminStats: 546609150,
-  logs: 546609151,
+  login: 546620864,
+  register: 546620865,
+  reset: 546620866,
+  me: 546620867,
+  logout: 546620868,
+  projects: 546620869,
+  projectDetail: 546620870,
+  publish: 546620871,
+  resubmit: 546620872,
+  myProjects: 546620873,
+  sign: 546620874,
+  contracts: 546620875,
+  contractDetail: 546620876,
+  stats: 546620877,
+  upload: 546620878,
+  workbench: 546620879,
+  adminProjects: 546620880,
+  adminDetail: 546620881,
+  audit: 546620882,
+  categories: 546620883,
+  createCategory: 546620884,
+  updateCategory: 546620885,
+  deleteCategory: 546620886,
+  adminStats: 546620887,
+  logs: 546620888,
 }
 
 const loginScript = (email) => `pm.sendRequest({

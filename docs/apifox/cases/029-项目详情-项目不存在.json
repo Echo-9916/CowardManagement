@@ -1,7 +1,7 @@
 {
   "name": "项目详情：项目不存在",
-  "categoryId": 15131410,
-  "apiDetailId": 546609133,
+  "categoryId": 15146351,
+  "apiDetailId": 546620870,
   "method": "get",
   "path": "/api/projects/{id}",
   "parameters": {

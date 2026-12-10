@@ -1,7 +1,7 @@
 {
   "name": "操作日志：时间范围类型错误",
-  "categoryId": 15131410,
-  "apiDetailId": 546609151,
+  "categoryId": 15146351,
+  "apiDetailId": 546620888,
   "method": "get",
   "path": "/api/admin/logs",
   "parameters": {

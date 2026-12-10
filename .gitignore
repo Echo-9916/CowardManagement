@@ -31,6 +31,8 @@ backend/uploads/
 # 性能测试运行产物
 docs/perf/results/*.jtl
 docs/perf/results/jmeter-html/
+docs/perf/results/jmeter-coverage-html/
 docs/perf/results/readonly-*.json
+docs/perf/results/sessions/
 docs/perf/results/stress/*.jtl
 docs/perf/results/stress/html-*/

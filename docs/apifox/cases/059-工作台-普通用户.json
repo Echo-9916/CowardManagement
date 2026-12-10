@@ -1,7 +1,7 @@
 {
   "name": "工作台：普通用户",
-  "categoryId": 15131412,
-  "apiDetailId": 546609142,
+  "categoryId": 15146353,
+  "apiDetailId": 546620879,
   "method": "get",
   "path": "/api/admin/workbench/overview",
   "parameters": {

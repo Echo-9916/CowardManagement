@@ -1,7 +1,7 @@
 {
   "name": "发布项目：目标金额为 0",
-  "categoryId": 15131411,
-  "apiDetailId": 546609134,
+  "categoryId": 15146352,
+  "apiDetailId": 546620871,
   "method": "post",
   "path": "/api/projects",
   "parameters": {

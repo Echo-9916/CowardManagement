@@ -1,7 +1,7 @@
 {
   "name": "重新提交：非已驳回项目",
-  "categoryId": 15131410,
-  "apiDetailId": 546609135,
+  "categoryId": 15146351,
+  "apiDetailId": 546620872,
   "method": "post",
   "path": "/api/projects/{id}/resubmit",
   "parameters": {

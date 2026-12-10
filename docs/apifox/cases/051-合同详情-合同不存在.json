@@ -1,7 +1,7 @@
 {
   "name": "合同详情：合同不存在",
-  "categoryId": 15131410,
-  "apiDetailId": 546609139,
+  "categoryId": 15146351,
+  "apiDetailId": 546620876,
   "method": "get",
   "path": "/api/contracts/{id}",
   "parameters": {

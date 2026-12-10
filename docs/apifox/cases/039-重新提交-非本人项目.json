@@ -1,7 +1,7 @@
 {
   "name": "重新提交：非本人项目",
-  "categoryId": 15131412,
-  "apiDetailId": 546609135,
+  "categoryId": 15146353,
+  "apiDetailId": 546620872,
   "method": "post",
   "path": "/api/projects/{id}/resubmit",
   "parameters": {

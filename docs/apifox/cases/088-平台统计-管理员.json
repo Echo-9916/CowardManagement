@@ -1,7 +1,7 @@
 {
   "name": "平台统计：管理员",
-  "categoryId": 15131409,
-  "apiDetailId": 546609150,
+  "categoryId": 15146350,
+  "apiDetailId": 546620887,
   "method": "get",
   "path": "/api/admin/stats/summary",
   "parameters": {

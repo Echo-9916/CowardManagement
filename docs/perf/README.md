@@ -1,57 +1,54 @@
 # 性能测试说明
 
-Apifox 负责接口功能、场景和回归；性能测试单独执行，避免把功能断言和压测混在一起。当前仓库提供一个无第三方依赖的只读压测脚本，并用它得到本地基线。
+Apifox 负责接口功能、场景和回归；JMeter 负责只读接口性能。当前性能资产只保留隔离登录、带断言的只读计划及其压测结果。
+
+完整实施顺序、断言口径和启动命令见 [impl.md](impl.md)，统一执行入口是 [run-jmeter.ps1](run-jmeter.ps1)。
 
 ## 一、测试目标
 
 | 场景 | 目标 |
 |---|---|
-| 项目大厅 / 项目详情 | 验证公开读接口在并发下的响应和错误率 |
-| 融资统计 | 验证统计聚合的开销 |
-| 我的合同 | 验证登录态下个人合同查询 |
-| 管理工作台 / 操作日志 | 验证管理端只读接口 |
-| 登录 | BCrypt 校验是 CPU 密集点，单独压测 |
-| 合同签署 | 验证 Oracle 行锁和 `CURRENT_AMOUNT` 累加，需独立测试数据 |
-| 管理员审核 | 有状态变更，不适合反复压同一项目，建议只做小并发验证 |
+| 项目大厅 / 项目详情 | 公开读接口在并发下的响应和错误率 |
+| 融资统计 | 分类、金额、聚合查询的开销 |
+| 我的合同 / 合同详情 | 登录态下的合同查询 |
+| 管理工作台 / 审核列表 / 平台统计 / 操作日志 | 管理端只读查询与多条件筛选 |
+| 登录 | BCrypt 是 CPU 密集点，在 `setUp ThreadGroup` 中预热，不混入读延迟 |
+| 合同签署 / 管理员审核 | 有状态变更，不进入只读压测；需独立测试数据 |
 
 ## 二、只读基线
 
-执行：
+计划结构（详见 impl.md）：
 
-```bash
-node docs/perf/readonly-load.mjs
+- 两个 `setUp ThreadGroup` 先登录普通用户和管理员，把 `JSESSIONID` 写入会话池；主线程组只读会话，测量阶段不含 BCrypt。
+- 用户端 13 个请求、管理端 11 个请求，覆盖大厅筛选、统计、合同、工作台、审核列表、分类、日志。
+- 每个线程组带 HTTP 200、业务 `code == 200`、`data != null` 三条断言。
+- 20 用户 + 10 管理员 × 10 轮的结果：
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File docs/perf/run-jmeter.ps1 -Phase coverage
 ```
 
-可用环境变量：
+| 接口 | 样本数 | 平均 | P95 | P99 | 错误 |
+|---|---:|---:|---:|---:|---:|
+| 登录 林知远 | 20 | 54.5 ms | 58 ms | 72 ms | 0 |
+| 登录 周敏 | 10 | 55.1 ms | 72 ms | 72 ms | 0 |
+| 大厅默认 | 200 | 4.7 ms | 10 ms | 15 ms | 0 |
+| 大厅关键词 | 200 | 3.0 ms | 5 ms | 8 ms | 0 |
+| 大厅分类 | 200 | 3.3 ms | 6 ms | 14 ms | 0 |
+| 项目详情 | 200 | 1.8 ms | 3 ms | 6 ms | 0 |
+| 融资统计 | 200 | 4.6 ms | 8 ms | 15 ms | 0 |
+| 统计按分类 | 200 | 2.0 ms | 3 ms | 5 ms | 0 |
+| 我的合同 | 200 | 4.0 ms | 7 ms | 11 ms | 0 |
+| 合同详情 | 200 | 1.6 ms | 3 ms | 5 ms | 0 |
+| 工作台概览 | 100 | 11.5 ms | 17 ms | 27 ms | 0 |
+| 审核列表待审 | 100 | 3.1 ms | 5 ms | 8 ms | 0 |
+| 平台统计 | 100 | 4.6 ms | 8 ms | 11 ms | 0 |
+| 操作日志筛选 | 100 | 3.1 ms | 5 ms | 7 ms | 0 |
+| **合计** | **3,730** | **4.0 ms** | **9 ms** | **21 ms** | **0** |
 
-```bash
-BASE_URL=http://localhost:8080 \
-CONCURRENCY=20 \
-ITERATIONS=10 \
-node docs/perf/readonly-load.mjs
-```
+环境：本机 Spring Boot + Docker Oracle，单实例；这是开发基线，不是生产容量结论。HTML 报告：`docs/perf/results/jmeter-coverage-html/index.html`。
 
-脚本会：
-
-1. 分别登录普通用户和管理员。
-2. 对 6 个只读接口各发 `CONCURRENCY × ITERATIONS` 个请求。
-3. 输出平均、P50、P95、P99、RPS、错误率和状态码分布。
-4. 将结果写入 `docs/perf/results/`。
-
-本地一次基线结果见 [baseline-readonly.json](results/baseline-readonly.json)：
-
-| 接口 | 请求数 | 平均 | P95 | P99 | RPS | 错误 |
-|---|---:|---:|---:|---:|---:|---:|
-| 项目大厅 | 200 | 15.4 ms | 27.7 ms | 33.7 ms | 1154.0 | 0 |
-| 项目详情 | 200 | 9.3 ms | 19.9 ms | 22.4 ms | 1984.5 | 0 |
-| 融资统计 | 200 | 13.4 ms | 17.8 ms | 19.2 ms | 1388.5 | 0 |
-| 我的合同 | 200 | 9.7 ms | 12.3 ms | 14.1 ms | 1976.9 | 0 |
-| 管理工作台 | 200 | 23.2 ms | 36.6 ms | 39.9 ms | 816.0 | 0 |
-| 操作日志 | 200 | 10.8 ms | 15.9 ms | 18.5 ms | 1719.8 | 0 |
-
-环境：本机 Spring Boot + Oracle Docker，单实例，20 并发 × 10 轮；这是开发基线，不是生产容量结论。
-
-## 三、建议验收阈值
+## 三、验收阈值
 
 | 指标 | 只读接口 | 写入接口 |
 |---|---|---|
@@ -60,91 +57,51 @@ node docs/perf/readonly-load.mjs
 | 2xx 比例 | ≥ 99% | ≥ 99% |
 | 数据库 | 无持续锁等待、连接池不耗尽 | 观察行锁等待 |
 
-脚本默认在错误率 > 1% 或 P95 > 500 ms 时返回非 0。
+## 四、阶梯加压结果
 
-## 四、JMeter 对应配置
+固定时长模式：每档 300 秒、ramp 60 秒、用户端线程递增、管理端固定 10 线程、`loops=-1`。登录在测量前完成，结果不含 BCrypt。
 
-已提供可直接打开的 [crowdfunding-readonly.jmx](jmeter/crowdfunding-readonly.jmx)：
-
-```bash
-jmeter -n -t perf/jmeter/crowdfunding-readonly.jmx \
-  -l perf/results/jmeter-readonly.jtl \
-  -e -o perf/results/jmeter-html
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File docs/perf/run-jmeter.ps1 -Phase staircase
 ```
 
-JMeter 5.5 已配置，使用 Java 21 运行；最近一次执行 1,030 个请求、0 错误、约 206.7 req/s。计划结构如下：
-
-- 线程组「用户读接口」：20 threads，ramp-up 5s，loop 10。
-- 登录响应通过正则提取 `JSESSIONID`，后续请求显式带 `Cookie` 头（避免 Cookie Manager 在不同线程组下的作用域问题）。
-- HTTP Request Defaults：`localhost` / `8080`。
-- HTTP Header Manager：`Content-Type: application/json`。
-- 请求顺序：
-  1. `POST /api/auth/login`（`lin@backer.com` / `123456`）
-  2. `GET /api/projects`
-  3. `GET /api/projects/1`
-  4. `GET /api/stats/summary`
-  5. `GET /api/contracts`
-- 线程组「管理读接口」：10 threads，先登录 `zhoumin@admin.com`，再请求 `/api/admin/workbench/overview`、`/api/admin/logs`。
-- 监听器：Aggregate Report、Summary Report；正式报告用 HTML dashboard。
-- 断言：HTTP 200、`$.code == 200`、`$.data` 存在。
-
-脚本和 JMeter 使用同一批 URL、账号和阈值，结果可横向对照。
-JMeter 本次结果（20 用户线程 × 10 轮 + 10 管理线程 × 10 轮）：
-
-| 接口 | 样本数 | 平均 | P95 | P99 | 错误 |
-|---|---:|---:|---:|---:|---:|
-| 登录 林知远 | 20 | 54.1 ms | 74 ms | 74 ms | 0 |
-| 登录 周敏 | 10 | 55.7 ms | 74 ms | 74 ms | 0 |
-| 项目大厅 | 200 | 4.8 ms | 7 ms | 9 ms | 0 |
-| 项目详情 | 200 | 2.0 ms | 3 ms | 5 ms | 0 |
-| 融资统计 | 200 | 4.4 ms | 6 ms | 7 ms | 0 |
-| 我的合同 | 200 | 4.1 ms | 6 ms | 8 ms | 0 |
-| 管理工作台 | 100 | 10.2 ms | 13 ms | 39 ms | 0 |
-| 操作日志 | 100 | 4.6 ms | 7 ms | 8 ms | 0 |
-
-HTML 报告：`docs/perf/results/jmeter-html/index.html`。
-
-
-## 四之一、压力递增测试
-
-20 并发 × 10 轮只是基线，不足以观察抗压能力。JMeter 计划已参数化，可逐级提高并发：
-
-```bash
-jmeter -n -t docs/perf/jmeter/crowdfunding-readonly.jmx   -Jthreads=1000   -JadminThreads=10   -Jloops=3   -Jramp=15   -l docs/perf/results/stress/stress-1000.jtl   -e -o docs/perf/results/stress/html-1000
-```
-
-本次实测曲线（管理端固定 10 线程，用户端线程递增）：
-
-| 用户线程 | 轮数 | 请求数 | RPS | P95 | P99 | 错误 |
+| 用户线程 | 请求数 | RPS | 平均 | P95 | P99 | 错误 |
 |---:|---:|---:|---:|---:|---:|---:|
-| 50 | 10 | 2,260 | 227.8 | 9 ms | 52 ms | 0 |
-| 100 | 10 | 4,310 | 430.0 | 7 ms | 52 ms | 0 |
-| 200 | 10 | 8,410 | 838.2 | 8 ms | 56 ms | 0 |
-| 500 | 5 | 10,610 | 706.5 | 9 ms | 57 ms | 0 |
-| 1,000 | 3 | 13,070 | 871.2 | 56 ms | 61 ms | 0 |
-| 2,000 | 2 | 18,050 | 601.8 | 58 ms | 62 ms | 0 |
-| 5,000 | 1 | 25,030 | 833.1 | 357 ms | 553 ms | 0 |
-| 10,000 | 1 | 50,030 | 833.9 | 161 ms | 363 ms | 0 |
+| 50 | 912,243 | 2,944.1 | 18.0 ms | 29 ms | 273 ms | 0 |
+| 100 | 988,203 | 3,188.1 | 30.3 ms | 55 ms | 245 ms | 0 |
+| 200 | 1,019,880 | 3,289.4 | 55.8 ms | 123 ms | 166 ms | 0 |
+| 500 | 1,037,327 | 3,344.2 | 133.0 ms | 296 ms | 363 ms | 0 |
+| 1,000 | 1,030,098 | 3,318.9 | 265.2 ms | 368 ms | 405 ms | 2 |
+
+关键接口 P95（200 → 1,000 线程）：
+
+| 接口 | 200 线程 | 1,000 线程 |
+|---|---:|---:|
+| 大厅默认 | 145 ms | 529 ms |
+| 项目详情 | 84 ms | 487 ms |
+| 融资统计 | 88 ms | 487 ms |
+| 我的合同 | 118 ms | 504 ms |
+| 工作台概览 | 218 ms | 493 ms |
+| 审核列表待审 | 127 ms | 431 ms |
+| 平台统计 | 73 ms | 404 ms |
+| 操作日志筛选 | 134 ms | 434 ms |
 
 说明：
 
-- 1,000 / 2,000 线程时 P95 从个位数上升到约 56–58 ms，但错误率仍为 0。
-- 5,000 线程时 P95 升到 357 ms、P99 553 ms，仍无错误；说明只读链路已经明显进入高压区，但尚未压出失败请求。
-- 10,000 线程时 P95 161 ms、P99 363 ms，仍为 0 错误；由于 ramp-up 拉长到 60 秒，延迟分布比 5,000 线程的 30 秒 ramp 更平缓，不能直接横向比较。
-- 轮数不同，RPS 不能直接横向比较；这里主要观察同一批接口在并发上升时的延迟和错误。
-- 5,000 / 10,000 线程时吞吐约 833 req/s，基本进入平台期；JMeter 单机线程调度、BCrypt 登录和后端连接池都可能成为瓶颈，不能单独作为后端容量上限。
-- 5,000 线程的登录 P95 为 432 ms，BCrypt 是主要延迟来源；普通读接口 P95 约 262–413 ms。
-- 当前 10,000 线程仍未压出错误；如需继续找饱和点，建议改用多台 JMeter 压测机或做 30 分钟 soak，而不是继续在当前单机上加线程。
-- 登录接口包含 BCrypt，单次约 54–74 ms，是比普通读接口更明显的 CPU 热点。
+- 50–1,000 线程吞吐稳定在约 2,944–3,344 RPS，没有出现吞吐下降；1,000 线程内未压出后端吞吐拐点。
+- 延迟随并发近似线性上升：P95 从 29 ms 升到 368 ms，整体仍在 500 ms 阈值内。
+- 1,000 线程出现 2 个失败样本，均为 `java.net.BindException`（压测机本地端口/套接字耗尽），不是服务端 5xx；错误率约 0.0002%，远低于 1%。
+- 1,000 线程时大厅默认筛选 P95 529 ms，首次超过 500 ms；其余读接口仍在 500 ms 以内。
+- 继续找拐点应先增加压测机或把 JMeter 与后端分开部署；同机运行时，客户端的 BindException 会先于后端饱和出现。
 
-结果文件：[stress-summary.json](results/stress-summary.json)。
+结果文件：`docs/perf/results/stress/stage-*.jtl` 与同目录 `html-*/`。
 
 ## 五、写入接口压测
 
 合同签署会修改 `CURRENT_AMOUNT` 并写日志，不能直接对演示库无限压测。建议：
 
 1. 新建专用测试项目（高目标金额、足够单人限额）。
-2. 用多个测试账号登录，每个线程持独立 Cookie。
+2. 用多个测试账号登录，每个线程持独立会话。
 3. 只对同一个测试项目签署少量合同，观察 Oracle 行锁等待和 P95。
 4. 压测后执行 `crebas.sql → plsql.sql → demo_projects.sql → verify.sql` 恢复演示数据。
 
@@ -153,6 +110,6 @@ jmeter -n -t docs/perf/jmeter/crowdfunding-readonly.jmx   -Jthreads=1000   -Jadm
 ## 六、结果解读
 
 - RPS 高不代表生产容量：本地 Oracle、单 JVM、回环网络会显著放大数字。
-- 关注 P95/P99 和错误率，不只看平均值。
-- 登录压测要单独看 CPU；BCrypt 会增加延迟。
+- 关注 P95/P99 和错误率，不只看平均值；登录与读接口分开评估。
+- 断言把 401/403/404/500 和业务 `code != 200` 都计入失败，“0 错误”才代表业务成功。
 - 写入压测要同时看 Oracle `v$session`、锁等待和连接池指标。

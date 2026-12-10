@@ -1,7 +1,7 @@
 {
   "name": "审核列表：待审核",
-  "categoryId": 15131409,
-  "apiDetailId": 546609143,
+  "categoryId": 15146350,
+  "apiDetailId": 546620880,
   "method": "get",
   "path": "/api/admin/projects",
   "parameters": {

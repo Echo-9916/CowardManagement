@@ -1,7 +1,7 @@
 {
   "name": "上传材料：缺少文件",
-  "categoryId": 15131411,
-  "apiDetailId": 546609141,
+  "categoryId": 15146352,
+  "apiDetailId": 546620878,
   "method": "post",
   "path": "/api/uploads",
   "parameters": {

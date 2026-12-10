@@ -133,7 +133,19 @@ Open [docs/api/requests.http](docs/api/requests.http) with the VS Code REST Clie
 
 [docs/api/README.md](docs/api/README.md) is the contract authority: uniform `{ code, message, data }` envelope, camelCase JSON mapped from `UPPER_SNAKE` columns, two-decimal amounts in yuan, `yyyy-MM-dd HH:mm:ss` times, `pageNum`/`pageSize` with `{ list, total }`, and a fixed 5-part format per endpoint in `client-api.md` / `admin-api.md`. This directory documents contracts only — do not change prototype pages or SQL while editing it.
 
-PL/SQL call sites, parameters, error codes, and transaction semantics are documented in [docs/PLSQL.md](docs/PLSQL.md). Apifox OpenAPI, single-interface cases, scenarios, suite, and test-data files live in [docs/apifox/](docs/apifox/).
+PL/SQL call sites, parameters, error codes, and transaction semantics are documented in [docs/PLSQL.md](docs/PLSQL.md).
+
+### Apifox automation (`docs/apifox/`)
+
+[docs/apifox/README.md](docs/apifox/README.md) is the authority for the live project: project `9134246`, AI branch `ai/20261209-from-main-full-build`, environment `50999973` (`http://localhost:8080`), suite `47173` (92 single-interface cases + 2 scenarios = 103 steps). Run it with:
+
+```bash
+apifox test-suite run 47173 --project 9134246 \
+  --branch ai/20261209-from-main-full-build --environment 50999973 \
+  --reporters cli,json
+```
+
+The environment must keep both `baseUrls.default` and the empty-string key (`{"default": "...", "": "..."}`); otherwise endpoints without a service resolve to `http:///api/...`. Assets live on the AI branch because CLI writes to main are blocked until the external-AI edit permission is enabled; `cases/` and `suites/full-suite.json` mirror the live definitions.
 
 ### Design systems
 

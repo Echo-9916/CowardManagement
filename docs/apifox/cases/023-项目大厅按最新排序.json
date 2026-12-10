@@ -1,7 +1,7 @@
 {
   "name": "项目大厅按最新排序",
-  "categoryId": 15131409,
-  "apiDetailId": 546609132,
+  "categoryId": 15146350,
+  "apiDetailId": 546620869,
   "method": "get",
   "path": "/api/projects",
   "parameters": {

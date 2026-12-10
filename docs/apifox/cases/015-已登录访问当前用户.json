@@ -1,7 +1,7 @@
 {
   "name": "已登录访问当前用户",
-  "categoryId": 15131409,
-  "apiDetailId": 546609130,
+  "categoryId": 15146350,
+  "apiDetailId": 546620867,
   "method": "get",
   "path": "/api/auth/me",
   "parameters": {

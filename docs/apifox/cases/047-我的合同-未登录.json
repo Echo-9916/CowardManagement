@@ -1,7 +1,7 @@
 {
   "name": "我的合同：未登录",
-  "categoryId": 15131412,
-  "apiDetailId": 546609138,
+  "categoryId": 15146353,
+  "apiDetailId": 546620875,
   "method": "get",
   "path": "/api/contracts",
   "parameters": {

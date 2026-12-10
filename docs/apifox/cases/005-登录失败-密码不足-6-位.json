@@ -1,7 +1,7 @@
 {
   "name": "登录失败：密码不足 6 位",
-  "categoryId": 15131411,
-  "apiDetailId": 546609127,
+  "categoryId": 15146352,
+  "apiDetailId": 546620864,
   "method": "post",
   "path": "/api/auth/login",
   "parameters": {

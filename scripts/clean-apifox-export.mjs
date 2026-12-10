@@ -13,37 +13,37 @@ const dedupeByName = (items = []) => {
   })
 }
 
-// Keep one copy of each module/root/folder, whichever module ID the export currently uses.
-data.moduleSettings = dedupeByName(data.moduleSettings || [])
-data.apiCollection = dedupeByName((data.apiCollection || []).map((root) => ({
-  ...root,
-  name: root.name || `module-${root.moduleId}`,
-})))
-for (const root of data.apiCollection) {
-  root.items = dedupeByName(root.items)
+// Native exports always contain one root per module; the default module's root is
+// usually empty and shares the name "根目录", which makes imports look duplicated.
+// Merge everything into the non-empty root instead.
+const mergeRoots = (roots = [], name) => {
+  const nonEmpty = roots.filter((root) => (root.items || []).length)
+  if (!nonEmpty.length) return dedupeByName(roots)
+  const merged = { ...nonEmpty[0], name: name || nonEmpty[0].name }
+  merged.items = dedupeByName(nonEmpty.flatMap((root) => root.items || []))
+  return [merged]
 }
 
-// Deduplicate scenarios that were imported twice.
-for (const root of data.apiTestCaseCollection || []) {
-  root.items = dedupeByName(root.items)
+const dedupeTree = (items = []) =>
+  dedupeByName(items).map((item) => (item.children ? { ...item, children: dedupeTree(item.children) } : item))
+
+data.apiCollection = mergeRoots(data.apiCollection, '双创众筹管理系统 API')
+data.moduleSettings = dedupeByName(data.moduleSettings || []).filter((m) =>
+  data.apiCollection.some((root) => Number(root.moduleId) === Number(m.id)),
+)
+for (const root of data.apiCollection) root.items = dedupeByName(root.items)
+
+data.apiTestCaseCollection = (data.apiTestCaseCollection || []).map((root) => ({
+  ...root,
+  items: dedupeByName(root.items),
+  children: dedupeTree(root.children),
+}))
+for (const root of data.apiTestCaseCollection) root.items = dedupeByName(root.items)
+
+for (const key of ['responseCollection', 'securitySchemeCollection', 'schemaCollection']) {
+  data[key] = mergeRoots(data[key])
+  for (const root of data[key]) root.items = dedupeByName(root.items)
 }
-
-// Deduplicate response/security/schema roots and their items.
-data.responseCollection = dedupeByName((data.responseCollection || []).map((root) => ({
-  ...root,
-  name: root.name || `module-${root.moduleId}`,
-})))
-data.securitySchemeCollection = dedupeByName((data.securitySchemeCollection || []).map((root) => ({
-  ...root,
-  name: root.name || `module-${root.moduleId}`,
-})))
-for (const root of data.securitySchemeCollection) root.items = dedupeByName(root.items)
-
-data.schemaCollection = dedupeByName((data.schemaCollection || []).map((root) => ({
-  ...root,
-  name: root.name || `module-${root.moduleId}`,
-})))
-for (const root of data.schemaCollection) root.items = dedupeByName(root.items)
 
 // Keep the suite groups; dedupe their references without dropping the single-case group.
 for (const root of data.testSuiteCollection || []) {
@@ -56,7 +56,6 @@ for (const root of data.testSuiteCollection || []) {
         group.testScenarios = (group.testScenarios || []).filter((item, index, all) => all.findIndex((x) => x.id === item.id) === index)
       }
     }
-    suite.description = '92 个单接口用例 + 2 条只读场景。'
   }
 }
 writeFileSync(file, `${JSON.stringify(data, null, 2)}\n`)
@@ -65,6 +64,6 @@ console.log('cleaned', {
   roots: data.apiCollection.length,
   folders: data.apiCollection.flatMap((r) => r.items.map((f) => f.name)),
   schemas: data.schemaCollection.flatMap((r) => r.items.length),
-  scenarios: data.apiTestCaseCollection.flatMap((r) => r.items.map((i) => i.name)),
+  scenarios: data.apiTestCaseCollection.flatMap((r) => (r.children || []).flatMap((c) => (c.items || []).map((i) => i.name))),
   suites: data.testSuiteCollection.flatMap((s) => s.items.map((i) => i.name)),
 })
