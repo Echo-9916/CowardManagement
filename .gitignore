@@ -36,3 +36,6 @@ docs/perf/results/readonly-*.json
 docs/perf/results/sessions/
 docs/perf/results/stress/*.jtl
 docs/perf/results/stress/html-*/
+docs/perf/results/write/
+docs/perf/results/soak/
+docs/perf/results/split/

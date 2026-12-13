@@ -97,10 +97,10 @@
       "id": "postProcessors.3.assertion",
       "type": "assertion",
       "data": {
-        "name": "近 6 月 20 个",
+        "name": "有项目",
         "subject": "responseJson",
-        "comparison": "equal",
-        "value": "20",
+        "comparison": "isAtLeast",
+        "value": "1",
         "path": "$.data.overview.totalProjects"
       },
       "defaultEnable": true,

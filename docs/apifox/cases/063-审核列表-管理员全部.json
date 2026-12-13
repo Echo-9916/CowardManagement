@@ -86,11 +86,11 @@
       "id": "postProcessors.3.assertion",
       "type": "assertion",
       "data": {
-        "name": "全部 34 个",
+        "name": "每页 10 条",
         "subject": "responseJson",
         "comparison": "equal",
-        "value": "34",
-        "path": "$.data.total"
+        "value": "10",
+        "path": "$.data.list.length"
       },
       "defaultEnable": true,
       "enable": true

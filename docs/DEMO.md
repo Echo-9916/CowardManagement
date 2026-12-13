@@ -37,14 +37,15 @@ npm run dev
 
 ### 3. 可选：恢复演示数据
 
-演示过程中新增的项目、合同、分类和日志会写入数据库。需要恢复初始数据时，按顺序重新执行：
+演示过程中新增的项目、合同、分类和日志会写入数据库。需要恢复初始数据时，把 `backend/db` 下的 `crebas.sql`、`plsql.sql`、`demo_projects.sql`、`verify.sql`、`reset_demo.sql` 复制到容器，执行一次 `reset_demo.sql` 即可；它会依次重建表、PL/SQL、演示数据并运行校验：
 
 ```bash
-docker exec -i oracle-dev bash -lc 'export NLS_LANG=AMERICAN_AMERICA.AL32UTF8; sqlplus -s user_coward/coward123@//localhost:1521/FREEPDB1' < backend/db/crebas.sql
-docker exec -i oracle-dev bash -lc 'export NLS_LANG=AMERICAN_AMERICA.AL32UTF8; sqlplus -s user_coward/coward123@//localhost:1521/FREEPDB1' < backend/db/plsql.sql
-docker exec -i oracle-dev bash -lc 'export NLS_LANG=AMERICAN_AMERICA.AL32UTF8; sqlplus -s user_coward/coward123@//localhost:1521/FREEPDB1' < backend/db/demo_projects.sql
-docker exec -i oracle-dev bash -lc 'export NLS_LANG=AMERICAN_AMERICA.AL32UTF8; sqlplus -s user_coward/coward123@//localhost:1521/FREEPDB1' < backend/db/verify.sql
+docker exec oracle-dev bash -lc 'rm -rf /tmp/crowdfunding-db'
+docker cp backend/db oracle-dev:/tmp/crowdfunding-db
+docker exec -i oracle-dev bash -lc 'export NLS_LANG=AMERICAN_AMERICA.AL32UTF8; cd /tmp/crowdfunding-db; sqlplus -s user_coward/coward123@//localhost:1521/FREEPDB1 @reset_demo.sql'
 ```
+
+也可以仍按 `crebas.sql → plsql.sql → demo_projects.sql → verify.sql` 逐条执行。
 
 注意：`crebas.sql` 会删除并重建全部表，仅在演示前使用。
 

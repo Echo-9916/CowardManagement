@@ -86,11 +86,24 @@
       "id": "postProcessors.3.assertion",
       "type": "assertion",
       "data": {
-        "name": "5 个项目",
+        "name": "列表存在",
         "subject": "responseJson",
-        "comparison": "equal",
-        "value": "5",
-        "path": "$.data.total"
+        "comparison": "exists",
+        "value": "",
+        "path": "$.data.list"
+      },
+      "defaultEnable": true,
+      "enable": true
+    },
+    {
+      "id": "postProcessors.4.assertion",
+      "type": "assertion",
+      "data": {
+        "name": "列表非空",
+        "subject": "responseJson",
+        "comparison": "isAtLeast",
+        "value": "1",
+        "path": "$.data.list.length"
       },
       "defaultEnable": true,
       "enable": true

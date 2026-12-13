@@ -96,6 +96,13 @@
       },
       "defaultEnable": true,
       "enable": true
+    },
+    {
+      "id": "postProcessors.4.customScript",
+      "type": "customScript",
+      "data": "pm.test(\"成功率筛选每行成功率在区间内\", function () {\n  var body = pm.response.json();\n  pm.expect(body.data.list.every(function (x) { return x.successRate >= 80 && x.successRate <= 100; })).to.be.true;\n});",
+      "defaultEnable": true,
+      "enable": true
     }
   ],
   "inheritPreProcessors": {},

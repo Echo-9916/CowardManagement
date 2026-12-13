@@ -59,7 +59,7 @@ Baseline acceptance size is **1440×900**. Fonts, Phosphor icons, and ECharts lo
 
 ### Database (Oracle, SQL*Plus)
 
-`backend/db/crebas.sql` starts with `DROP TABLE/SEQUENCE` — it wipes the schema before recreating it. Run `plsql.sql` next for the timestamp triggers and PL/SQL packages, then `demo_projects.sql` (fixed primary keys, so rerunning requires `crebas.sql` first), then `verify.sql`.
+`backend/db/crebas.sql` starts with `DROP TABLE/SEQUENCE` — it wipes the schema before recreating it. Run `plsql.sql` next for the timestamp triggers and PL/SQL packages, then `demo_projects.sql` (fixed primary keys, so rerunning requires `crebas.sql` first), then `verify.sql`. `reset_demo.sql` wraps all four for a one-command restore (it must run from the directory containing the other scripts).
 
 ```bash
 sqlplus user_coward/coward123@<dsn> @backend/db/crebas.sql
@@ -137,15 +137,24 @@ PL/SQL call sites, parameters, error codes, and transaction semantics are docume
 
 ### Apifox automation (`docs/apifox/`)
 
-[docs/apifox/README.md](docs/apifox/README.md) is the authority for the live project: project `9134246`, AI branch `ai/20261209-from-main-full-build`, environment `50999973` (`http://localhost:8080`), suite `47173` (92 single-interface cases + 2 scenarios = 103 steps). Run it with:
+[docs/apifox/README.md](docs/apifox/README.md) is the authority for the live project: project `9134246`, environment `50999973` (`http://localhost:8080`). Read-only suite `47173` (92 cases + 2 scenarios = 103 steps) lives on main:
 
 ```bash
 apifox test-suite run 47173 --project 9134246 \
-  --branch ai/20261209-from-main-full-build --environment 50999973 \
-  --reporters cli,json
+  --environment 50999973 --reporters cli,json
 ```
 
-The environment must keep both `baseUrls.default` and the empty-string key (`{"default": "...", "": "..."}`); otherwise endpoints without a service resolve to `http:///api/...`. Assets live on the AI branch because CLI writes to main are blocked until the external-AI edit permission is enabled; `cases/` and `suites/full-suite.json` mirror the live definitions.
+The 92 read cases' assertion updates live on AI branch `ai/20261213-from-main-case-assertions`; merge that branch before expecting suite `47173` on main to use the predicate/invariant assertions.
+
+Write-flow suite `47681` (23 cases) lives on AI branch `ai/20261213-from-main-write-cases`; reset the demo DB before running it (`backend/db/reset_demo.sql`):
+
+```bash
+apifox test-suite run 47681 --project 9134246 \
+  --branch ai/20261213-from-main-write-cases \
+  --environment 50999973 --reporters cli,json
+```
+
+The environment must keep both `baseUrls.default` and the empty-string key (`{"default": "...", "": "..."}`); otherwise endpoints without a service resolve to `http:///api/...`. `docs/apifox/coverage.md` records the per-endpoint audit; `cases/`, `write-cases/`, `suites/full-suite.json`, and `suites/write-suite.json` mirror the live definitions.
 
 ### Design systems
 

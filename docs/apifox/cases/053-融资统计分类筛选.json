@@ -78,12 +78,19 @@
       "id": "postProcessors.3.assertion",
       "type": "assertion",
       "data": {
-        "name": "科技 6 个",
+        "name": "有项目",
         "subject": "responseJson",
-        "comparison": "equal",
-        "value": "6",
+        "comparison": "isAtLeast",
+        "value": "1",
         "path": "$.data.overview.totalProjects"
       },
+      "defaultEnable": true,
+      "enable": true
+    },
+    {
+      "id": "postProcessors.4.customScript",
+      "type": "customScript",
+      "data": "pm.test('分类项目数合计等于概览', function () {\n  var body = pm.response.json();\n  var sum = body.data.byCategory.reduce(function (n, x) { return n + x.projectCount; }, 0);\n  pm.expect(sum).to.eql(body.data.overview.totalProjects);\n});",
       "defaultEnable": true,
       "enable": true
     }

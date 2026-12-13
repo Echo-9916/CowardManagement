@@ -105,6 +105,13 @@
       },
       "defaultEnable": true,
       "enable": true
+    },
+    {
+      "id": "postProcessors.4.customScript",
+      "type": "customScript",
+      "data": "pm.test(\"失败筛选每行 outcome 为 FAIL\", function () {\n  var body = pm.response.json();\n  pm.expect(body.data.list.every(function (x) { return x.outcome === \"FAIL\"; })).to.be.true;\n});",
+      "defaultEnable": true,
+      "enable": true
     }
   ],
   "inheritPreProcessors": {},

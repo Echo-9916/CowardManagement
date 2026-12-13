@@ -78,12 +78,19 @@
       "id": "postProcessors.3.assertion",
       "type": "assertion",
       "data": {
-        "name": "科技分类 6 个",
+        "name": "有结果",
         "subject": "responseJson",
-        "comparison": "equal",
-        "value": "6",
+        "comparison": "isAtLeast",
+        "value": "1",
         "path": "$.data.total"
       },
+      "defaultEnable": true,
+      "enable": true
+    },
+    {
+      "id": "postProcessors.4.customScript",
+      "type": "customScript",
+      "data": "pm.test(\"分类筛选每行 categoryId 为 1\", function () {\n  var body = pm.response.json();\n  pm.expect(body.data.list.every(function (x) { return x.categoryId === 1; })).to.be.true;\n});",
       "defaultEnable": true,
       "enable": true
     }

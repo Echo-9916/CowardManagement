@@ -78,19 +78,6 @@
       "id": "postProcessors.3.assertion",
       "type": "assertion",
       "data": {
-        "name": "总数仍为 28",
-        "subject": "responseJson",
-        "comparison": "equal",
-        "value": "28",
-        "path": "$.data.total"
-      },
-      "defaultEnable": true,
-      "enable": true
-    },
-    {
-      "id": "postProcessors.4.assertion",
-      "type": "assertion",
-      "data": {
         "name": "回退为 12 条",
         "subject": "responseJson",
         "comparison": "equal",

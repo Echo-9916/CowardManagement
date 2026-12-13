@@ -96,6 +96,13 @@
       },
       "defaultEnable": true,
       "enable": true
+    },
+    {
+      "id": "postProcessors.4.customScript",
+      "type": "customScript",
+      "data": "pm.test(\"金额筛选每行目标金额在区间内\", function () {\n  var body = pm.response.json();\n  pm.expect(body.data.list.every(function (x) { return x.targetAmount >= 100000 && x.targetAmount <= 200000; })).to.be.true;\n});",
+      "defaultEnable": true,
+      "enable": true
     }
   ],
   "inheritPreProcessors": {},

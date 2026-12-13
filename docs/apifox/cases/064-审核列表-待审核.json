@@ -97,12 +97,19 @@
       "id": "postProcessors.3.assertion",
       "type": "assertion",
       "data": {
-        "name": "待审 3 个",
+        "name": "有结果",
         "subject": "responseJson",
-        "comparison": "equal",
-        "value": "3",
+        "comparison": "isAtLeast",
+        "value": "1",
         "path": "$.data.total"
       },
+      "defaultEnable": true,
+      "enable": true
+    },
+    {
+      "id": "postProcessors.4.customScript",
+      "type": "customScript",
+      "data": "pm.test(\"待审筛选每行 status 为 0\", function () {\n  var body = pm.response.json();\n  pm.expect(body.data.list.every(function (x) { return x.status === 0; })).to.be.true;\n});",
       "defaultEnable": true,
       "enable": true
     }

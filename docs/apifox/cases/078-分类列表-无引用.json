@@ -97,12 +97,19 @@
       "id": "postProcessors.3.assertion",
       "type": "assertion",
       "data": {
-        "name": "无引用分类 0 个",
+        "name": "列表存在",
         "subject": "responseJson",
-        "comparison": "equal",
-        "value": "0",
-        "path": "$.data.total"
+        "comparison": "exists",
+        "value": "",
+        "path": "$.data.list"
       },
+      "defaultEnable": true,
+      "enable": true
+    },
+    {
+      "id": "postProcessors.4.customScript",
+      "type": "customScript",
+      "data": "pm.test(\"无引用筛选每行 projectCount 为 0\", function () {\n  var body = pm.response.json();\n  pm.expect(body.data.list.every(function (x) { return x.projectCount === 0; })).to.be.true;\n});",
       "defaultEnable": true,
       "enable": true
     }

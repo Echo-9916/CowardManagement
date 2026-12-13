@@ -1,0 +1,127 @@
+{
+  "name": "工作台：趋势键完整",
+  "categoryId": 15146350,
+  "apiDetailId": 546620879,
+  "method": "get",
+  "path": "/api/admin/workbench/overview",
+  "parameters": {
+    "path": [],
+    "query": [],
+    "header": [
+      {
+        "id": "Cookie#0",
+        "relatedName": "Cookie",
+        "name": "Cookie",
+        "value": "JSESSIONID={{session}}",
+        "type": "string",
+        "required": false,
+        "enable": true,
+        "description": ""
+      }
+    ],
+    "cookie": []
+  },
+  "commonParameters": {
+    "query": [],
+    "body": [],
+    "cookie": [],
+    "header": []
+  },
+  "requestBody": {
+    "type": "none",
+    "data": "",
+    "parameters": [],
+    "generateMode": "Normal"
+  },
+  "preProcessors": [
+    {
+      "id": "preProcessors.0.customScript",
+      "type": "customScript",
+      "data": "pm.sendRequest({\n  url: 'http://localhost:8080/api/auth/login',\n  method: 'POST',\n  header: { 'Content-Type': 'application/json' },\n  body: { mode: 'raw', raw: JSON.stringify({ email: 'zhoumin@admin.com', password: '123456' }) }\n}, function (err, res) {\n  if (err) { console.error(err); return; }\n  var headers = res.headers || {};\n  var raw = headers['set-cookie'] || headers['Set-Cookie'] || '';\n  if (Array.isArray(raw)) raw = raw.join(';');\n  var match = String(raw).match(/JSESSIONID=([^;]+)/);\n  if (match) pm.variables.set('session', match[1]);\n});",
+      "defaultEnable": true,
+      "enable": true
+    }
+  ],
+  "postProcessors": [
+    {
+      "id": "postProcessors.0.assertion",
+      "type": "assertion",
+      "data": {
+        "name": "HTTP 200",
+        "subject": "httpCode",
+        "comparison": "equal",
+        "value": "200",
+        "path": ""
+      },
+      "defaultEnable": true,
+      "enable": true
+    },
+    {
+      "id": "postProcessors.1.assertion",
+      "type": "assertion",
+      "data": {
+        "name": "业务 code 200",
+        "subject": "responseJson",
+        "comparison": "equal",
+        "value": "200",
+        "path": "$.code"
+      },
+      "defaultEnable": true,
+      "enable": true
+    },
+    {
+      "id": "postProcessors.2.assertion",
+      "type": "assertion",
+      "data": {
+        "name": "data 存在",
+        "subject": "responseJson",
+        "comparison": "exists",
+        "value": "",
+        "path": "$.data"
+      },
+      "defaultEnable": true,
+      "enable": true
+    },
+    {
+      "id": "postProcessors.3.assertion",
+      "type": "assertion",
+      "data": {
+        "name": "7 日趋势",
+        "subject": "responseJson",
+        "comparison": "exists",
+        "value": "",
+        "path": "$.data.trend.7"
+      },
+      "defaultEnable": true,
+      "enable": true
+    },
+    {
+      "id": "postProcessors.4.assertion",
+      "type": "assertion",
+      "data": {
+        "name": "30 日趋势",
+        "subject": "responseJson",
+        "comparison": "exists",
+        "value": "",
+        "path": "$.data.trend.30"
+      },
+      "defaultEnable": true,
+      "enable": true
+    },
+    {
+      "id": "postProcessors.5.assertion",
+      "type": "assertion",
+      "data": {
+        "name": "90 日趋势",
+        "subject": "responseJson",
+        "comparison": "exists",
+        "value": "",
+        "path": "$.data.trend.90"
+      },
+      "defaultEnable": true,
+      "enable": true
+    }
+  ],
+  "inheritPreProcessors": {},
+  "inheritPostProcessors": {}
+}

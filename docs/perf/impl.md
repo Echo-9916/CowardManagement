@@ -38,9 +38,9 @@ $JavaHome   = 'C:\Program Files\Eclipse Adoptium\jdk-21.0.12.101-hotspot'
 
 ### 2.1 隔离方式
 
-- 新增两个 `setUp ThreadGroup`，分别用 `lin@backer.com`、`zhoumin@admin.com` 登录，把 `JSESSIONID` 写入 `sessions-user.csv` / `sessions-admin.csv`。
-- 主线程组通过 `CSV Data Set Config` 读取会话，不再执行登录；**测量阶段不含 BCrypt**。
-- 用户会话和管理员会话分文件，线程组之间不共享变量；每个线程按行取自己的会话。
+- **用户接口和管理端接口分成两份计划**：`crowdfunding-readonly.jmx` 只含用户端读接口，`crowdfunding-admin.jmx` 只含管理员读接口。两份计划各自生成 HTML，图表不再混入对方的指标。
+- 用户计划用 `lin@backer.com`、管理员计划用 `zhoumin@admin.com`，分别在 `setUp ThreadGroup` 登录并写会话池；主线程组通过 CSV 读取会话，测量阶段不含 BCrypt。
+- 管理员计划固定 1 线程（系统中只有一位管理员）；用户计划按 200/500/1,000 线程放大。
 - 只读接口，不创建项目、合同、分类，可反复运行。
 - 每次运行前清空 `sessionDir`，避免旧会话累积。
 
@@ -65,11 +65,11 @@ $JavaHome   = 'C:\Program Files\Eclipse Adoptium\jdk-21.0.12.101-hotspot'
 | `-Phase`    | 用户/管理线程                         | 轮数或时长                      | 输出                                   |
 | ------------- | ------------------------------------- | ------------------------------- | -------------------------------------- |
 | `smoke`     | 2 / 1                                 | 1 轮                            | `results/jmeter-smoke.jtl`           |
-| `baseline`  | 20 / 10                               | 5 轮                            | `results/jmeter-baseline.jtl`        |
-| `coverage`  | 20 / 10                               | 10 轮                           | `results/jmeter-coverage.jtl` + HTML |
-| `stage`     | `-Threads` / 10                     | `-Duration`，默认 300 秒      | `results/stress/stage-N.jtl` + HTML  |
+| `baseline`  | 20 / 1                                | 5 轮                            | `results/jmeter-baseline.jtl`        |
+| `coverage`  | 20 / 1                                | 10 轮                           | `results/jmeter-coverage.jtl` + HTML |
+| `stage`     | `-Threads` / 1                     | `-Duration`，默认 300 秒      | `results/stress/stage-N.jtl` + HTML  |
 | `staircase` | `-Stages`，默认 50/100/200/500/1000 | 每档 `-Duration`，默认 300 秒 | 每档独立 JTL + HTML                    |
-| `soak`      | 200 / 10                              | `-Duration`，默认 1800 秒     | `results/stress/soak-200.jtl` + HTML |
+| `soak`      | 500 / —                               | `-Duration`，默认 1800 秒     | `results/soak/split-user-500.jtl` + HTML |
 
 ```powershell
 # 1) 冒烟：2 用户 + 1 管理员，1 轮，确认断言与登录预热都通
@@ -123,7 +123,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File docs/perf/run-jmeter.ps1 -Ph
 
 - `-Duration 300`：每档跑 300 秒；
 - `-Ramp 60`：60 秒线性加压，避免瞬时冲击；
-- `-Threads` / `-AdminThreads`：用户端阶梯变量，管理端默认 10；
+- `-Threads` / `-AdminThreads`：用户端阶梯变量，管理端默认 1（系统只有一位管理员）；
 - `-WarmupRamp 10`：登录预热线程组的加压时间，避免大线程数瞬时打满 BCrypt。
 
 ### 4.2 阶梯命令
@@ -143,30 +143,74 @@ powershell -NoProfile -ExecutionPolicy Bypass -File docs/perf/run-jmeter.ps1 `
 
 每档 5 分钟；五个档位约 25 分钟。若 1,000 线程仍无错误且 RPS 未平台，继续加 2,000、5,000，但先确认 JMeter 自身 CPU 未饱和。
 
+管理端接口单独跑 1 线程，不与用户图表合并：
+
+```powershell
+"C:/Users/admin/Application/apache-jmeter-5.5/apache-jmeter-5.5/bin/jmeter" -n `
+  -t docs/perf/jmeter/crowdfunding-admin.jmx `
+  -JadminThreads=1 -Jramp=1 -Jduration=60 -Jloops=-1 `
+  -JsessionDir="$env:TEMP\jm-admin" `
+  -l docs/perf/results/split/admin-read.jtl `
+  -e -o docs/perf/results/split/html-admin-read
+```
+
 ### 4.3 长稳压测
 
 阶梯找到疑似拐点后，在拐点前一档跑 30 分钟，区分“短时抖动”和“持续劣化”：
 
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File docs/perf/run-jmeter.ps1 `
-  -Phase soak -Threads 200 -Duration 1800
+  -Phase soak -Threads 500 -Duration 1800
 ```
+
+本机结果：4,910,520 个请求、2,722 RPS、P95 253 ms、P99 296 ms，3 次压测机本地 `BindException`；5 分钟窗口曲线后段平稳，未持续劣化。
 
 ### 4.4 拐点判定
 
 满足任意一条即记为拐点，并保留该档报告：
 
-1. **延迟拐点**：P95 首次超过 300 ms（写接口可用 1 s）。
+1. **延迟拐点**：只读 P95 首次超过 500 ms，写入超过 1,000 ms。
 2. **吞吐平台期**：相邻两档 RPS 增幅都低于 10%，同时并发仍在增加。
 3. **错误拐点**：`Err > 1%`，或断言失败开始出现。
 4. **工具瓶颈**：JMeter 进程 CPU 持续 > 80%、GC 频繁，或 JTL 出现大量非服务端错误；此时结论只能说明“压测机到极限”，不能说明后端容量。
+
+### 4.5 用户侧写入边界
+
+只读计划不能代表写入容量。写接口单独用 [crowdfunding-write.jmx](jmeter/crowdfunding-write.jmx)：
+
+- 签约：夹具项目 `9001`，每线程每轮 100 元；线程数 20 → 800，每线程 10 单。
+- 发布：线程数 20 → 100，每线程 1 单；标题前缀 `PERF-PUB-`，测试后清理。
+- 管理员线程固定 1，与写入同时运行，观察单管理员延迟。
+
+```powershell
+# 1) 建夹具
+docker exec -i oracle-dev bash -lc "export NLS_LANG=AMERICAN_AMERICA.AL32UTF8; sqlplus -S user_coward/coward123@//localhost:1521/FREEPDB1 @/dev/stdin" < docs/perf/sql/perf-fixture.sql
+
+# 2) 签约：800 线程 × 10 单
+"C:/Users/admin/Application/apache-jmeter-5.5/apache-jmeter-5.5/bin/jmeter" -n `
+  -t docs/perf/jmeter/crowdfunding-write.jmx `
+  -JsignThreads=800 -JsignLoops=10 -JpublishThreads=1 -JpublishLoops=0 `
+  -JsetupThreads=800 -JadminLoops=20 -JsignRamp=10 `
+  -JsessionDir="$env:TEMP\jm-write" `
+  -l docs/perf/results/write/split-sign-800.jtl
+
+# 3) 一致性校验
+docker exec -i oracle-dev bash -lc "export NLS_LANG=AMERICAN_AMERICA.AL32UTF8; sqlplus -S user_coward/coward123@//localhost:1521/FREEPDB1 @/dev/stdin" < docs/perf/sql/perf-verify.sql
+
+# 4) 清理
+docker exec -i oracle-dev bash -lc "export NLS_LANG=AMERICAN_AMERICA.AL32UTF8; sqlplus -S user_coward/coward123@//localhost:1521/FREEPDB1 @/dev/stdin" < docs/perf/sql/perf-cleanup.sql
+```
+
+`perf-cleanup.sql` 会输出三个 residual 列，必须全部为 0；它只清性能夹具。跑过 Apifox 写流程套件后，用 `backend/db/reset_demo.sql` 做完整恢复。
+
+实测边界：签约 400 线程内 P95 10–17 ms，800 线程 P95 787 ms、吞吐只增加 34%，边界在 400–800；发布 100 并发内 P95 16 ms，未饱和；管理端另用 1 线程计划单独测试，P95 8 ms。
 
 ## 五、指标口径与结果解读
 
 - `Err` 包含网络错误、HTTP 非 200、业务 `code != 200`、`data` 为空；不再只看 HTTP 连接是否成功。
 - 登录样本只出现在 `setUp ThreadGroup`，分析读接口延迟时应按 label 过滤掉 `登录 lin@backer.com` / `登录 zhoumin@admin.com`。
 - 阶梯各档必须保持相同的 `duration` 和 `ramp`，否则 RPS 不可横向比较。
-- 管理端固定 10 线程；如果管理端 P95 先于用户端上升，说明瓶颈在管理查询或统计 SQL，而不是并发连接数。
+- 管理端固定 1 线程（系统中只有一位管理员）；如果管理端 P95 随用户流量上升，说明单运营人员已被用户负载拖慢。
 - 本机为单 JVM + Docker Oracle + 回环网络，绝对 RPS 不能外推为生产容量；只看同一环境下的相对变化。
 - 每轮 24 个请求的采集口径与早期 7 请求脚本不同，两批结果不能逐行对比。
 
@@ -178,6 +222,6 @@ powershell -NoProfile -ExecutionPolicy Bypass -File docs/perf/run-jmeter.ps1 `
 | `results/jmeter-baseline.jtl`                              | 阶段一可信基线 |
 | `results/jmeter-coverage.jtl` / `jmeter-coverage-html/`  | 阶段二覆盖回归 |
 | `results/stress/stage-<threads>.jtl` / `html-<threads>/` | 阶段三各档阶梯 |
-| `results/stress/soak-200.jtl` / `html-soak/`             | 长稳压测       |
+| `results/soak/split-user-500.jtl` / `html-split-user-500/` | 长稳压测 |
 
 会话池文件写入 `results/sessions/`，每次运行前删除；不要提交到仓库。

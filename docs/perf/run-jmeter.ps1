@@ -106,17 +106,17 @@ switch ($Phase) {
             -DurationSeconds 0 -JtlPath (Join-Path $results 'jmeter-smoke.jtl')
     }
     'baseline' {
-        Invoke-Plan -UserThreads 20 -AdminUserThreads 10 -LoopCount 5 -RampSeconds 5 `
+        Invoke-Plan -UserThreads 20 -AdminUserThreads 1 -LoopCount 5 -RampSeconds 5 `
             -DurationSeconds 0 -JtlPath (Join-Path $results 'jmeter-baseline.jtl')
     }
     'coverage' {
-        Invoke-Plan -UserThreads 20 -AdminUserThreads 10 -LoopCount 10 -RampSeconds 10 `
+        Invoke-Plan -UserThreads 20 -AdminUserThreads 1 -LoopCount 10 -RampSeconds 10 `
             -DurationSeconds 0 -JtlPath (Join-Path $results 'jmeter-coverage.jtl') `
             -HtmlPath (Join-Path $results 'jmeter-coverage-html')
     }
     'stage' {
         $threadCount = if ($Threads -gt 0) { $Threads } else { 100 }
-        $adminCount = if ($AdminThreads -gt 0) { $AdminThreads } else { 10 }
+        $adminCount = if ($AdminThreads -gt 0) { $AdminThreads } else { 1 }
         $rampValue = if ($Ramp -gt 0) { $Ramp } else { 60 }
         Invoke-Plan -UserThreads $threadCount -AdminUserThreads $adminCount `
             -LoopCount 0 -RampSeconds $rampValue -DurationSeconds $durationValue `
@@ -124,14 +124,15 @@ switch ($Phase) {
             -HtmlPath (Join-Path $stress "html-$threadCount")
     }
     'soak' {
-        $threadCount = if ($Threads -gt 0) { $Threads } else { 200 }
+        $threadCount = if ($Threads -gt 0) { $Threads } else { 500 }
         $soakDuration = if ($Duration -gt 0) { $Duration } else { 1800 }
-        $adminCount = if ($AdminThreads -gt 0) { $AdminThreads } else { 10 }
         $rampValue = if ($Ramp -gt 0) { $Ramp } else { 60 }
-        Invoke-Plan -UserThreads $threadCount -AdminUserThreads $adminCount `
+        $soakDir = Join-Path $results 'soak'
+        New-Item -ItemType Directory -Force -Path $soakDir | Out-Null
+        Invoke-Plan -UserThreads $threadCount -AdminUserThreads 0 `
             -LoopCount 0 -RampSeconds $rampValue -DurationSeconds $soakDuration `
-            -JtlPath (Join-Path $stress "soak-$threadCount.jtl") `
-            -HtmlPath (Join-Path $stress 'html-soak')
+            -JtlPath (Join-Path $soakDir "split-user-$threadCount.jtl") `
+            -HtmlPath (Join-Path $soakDir "html-split-user-$threadCount")
     }
     'staircase' {
         $stageList = @($Stages |
@@ -142,7 +143,7 @@ switch ($Phase) {
         if ($stageList.Count -eq 0) { throw '-Stages contains no thread counts' }
         $rampValue = if ($Ramp -gt 0) { $Ramp } else { 60 }
         foreach ($threadCount in $stageList) {
-            $adminCount = if ($AdminThreads -gt 0) { $AdminThreads } else { 10 }
+            $adminCount = if ($AdminThreads -gt 0) { $AdminThreads } else { 1 }
             Invoke-Plan -UserThreads $threadCount -AdminUserThreads $adminCount `
                 -LoopCount 0 -RampSeconds $rampValue -DurationSeconds $durationValue `
                 -JtlPath (Join-Path $stress "stage-$threadCount.jtl") `

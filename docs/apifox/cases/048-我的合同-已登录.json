@@ -86,12 +86,19 @@
       "id": "postProcessors.3.assertion",
       "type": "assertion",
       "data": {
-        "name": "21 份合同",
+        "name": "每页 10 条",
         "subject": "responseJson",
         "comparison": "equal",
-        "value": "21",
-        "path": "$.data.total"
+        "value": "10",
+        "path": "$.data.list.length"
       },
+      "defaultEnable": true,
+      "enable": true
+    },
+    {
+      "id": "postProcessors.4.customScript",
+      "type": "customScript",
+      "data": "pm.test(\"合同列表每行 ID 与金额有效\", function () {\n  var body = pm.response.json();\n  pm.expect(body.data.list.every(function (x) { return x.contractId > 0 && x.supportAmount > 0; })).to.be.true;\n});",
       "defaultEnable": true,
       "enable": true
     }

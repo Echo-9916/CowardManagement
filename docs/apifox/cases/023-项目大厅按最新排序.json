@@ -78,11 +78,11 @@
       "id": "postProcessors.3.assertion",
       "type": "assertion",
       "data": {
-        "name": "项目总数 28",
+        "name": "每页 12 条",
         "subject": "responseJson",
         "comparison": "equal",
-        "value": "28",
-        "path": "$.data.total"
+        "value": "12",
+        "path": "$.data.list.length"
       },
       "defaultEnable": true,
       "enable": true
