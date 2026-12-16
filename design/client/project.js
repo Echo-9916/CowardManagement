@@ -3,10 +3,15 @@ const app = document.querySelector("#app");
 const requestedId = Number(new URLSearchParams(window.location.search).get("id"));
 const project = projects.find((item) => item.id === requestedId) || projects[0];
 
-// 是否已签署：本地凭证优先，URL 里的 signed=1 作为兜底（换浏览器也能回显）
-const isSigned =
-  Boolean(signedRecord(project.id)) ||
-  new URLSearchParams(window.location.search).get("signed") === "1";
+// 是否已签署：必须同时有登录用户和属于该用户的签署凭证；未登录一律显示未支持
+const currentUser = readUser();
+const storedSigned = signedRecord(project.id);
+const isSigned = Boolean(
+  currentUser &&
+    storedSigned &&
+    storedSigned.investorEmail &&
+    storedSigned.investorEmail === currentUser.email,
+);
 
 const MATERIAL_ICONS = {
   PDF: "ri-file-text-line",

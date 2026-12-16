@@ -446,7 +446,8 @@ function buildSignedRecord(amount) {
   const dateText = `${at.getFullYear()}年${at.getMonth() + 1}月${at.getDate()}日`;
   const timeText = `${dateText} ${pad(at.getHours())}:${pad(at.getMinutes())}:${pad(at.getSeconds())}`;
 
-  return { amount, contractNo, dateText, timeText, signedAt: at.toISOString() };
+  const investorEmail = readUser()?.email;
+  return { amount, contractNo, investorEmail, dateText, timeText, signedAt: at.toISOString() };
 }
 
 function applySignedRecord(record) {
@@ -537,10 +538,18 @@ submitButton.addEventListener("click", () => {
   openDialog();
 });
 
-// 已签署过（或从详情页带 signed=1 进来）直接回显签署后的合同
+// 只有当前登录用户自己的签署凭证才回显；未登录或其他用户的旧凭证一律重新填写
 const storedRecord = signedRecord(project.id);
-if (storedRecord) {
-  applySignedRecord(storedRecord);
+const signedOwner = readUser();
+const ownedRecord =
+  storedRecord &&
+  signedOwner &&
+  storedRecord.investorEmail &&
+  storedRecord.investorEmail === signedOwner.email
+    ? storedRecord
+    : null;
+if (ownedRecord) {
+  applySignedRecord(ownedRecord);
 } else {
   refresh();
 }

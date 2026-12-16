@@ -106,6 +106,24 @@ const materialRows = computed(() => {
   return rows.sort((a, b) => order[a.action] - order[b.action])
 })
 
+function readSignedRecord(id) {
+  try {
+    return JSON.parse(window.localStorage.getItem(`crowd:signed:${id}`) || 'null')
+  } catch {
+    return null
+  }
+}
+
+function refreshSigned() {
+  const record = project.value ? readSignedRecord(project.value.projectId) : null
+  isSigned.value = Boolean(
+    user?.value &&
+      record &&
+      record.investorEmail &&
+      record.investorEmail === user.value.email,
+  )
+}
+
 const supportRate = computed(() => Math.round(Number(project.value?.successRate || 0)))
 const supportBarWidth = computed(() => Math.min(100, Number(project.value?.successRate || 0)))
 
@@ -144,8 +162,7 @@ async function load() {
     project.value = data.data
     activeIndex.value = 0
     playing.value = false
-    isSigned.value =
-      Boolean(window.localStorage.getItem(`crowd:signed:${id}`)) || route.query.signed === '1'
+    refreshSigned()
     document.title = `${project.value.title} · 双创众筹管理系统`
     await loadRelated(project.value)
   } catch (err) {
@@ -175,11 +192,7 @@ function closeLightbox() {
 }
 
 function signedRecord() {
-  try {
-    return JSON.parse(window.localStorage.getItem(`crowd:signed:${project.value.projectId}`) || '{}')
-  } catch {
-    return {}
-  }
+  return readSignedRecord(project.value.projectId) || {}
 }
 
 function support() {
@@ -212,6 +225,7 @@ function onKeydown(event) {
 }
 
 watch(() => route.params.id, load, { immediate: true })
+watch(() => user?.value, refreshSigned)
 
 onMounted(() => {
   document.addEventListener('keydown', onKeydown)

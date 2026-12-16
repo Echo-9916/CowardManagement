@@ -9,6 +9,11 @@ desktop.ini
 *.tmp
 *.bak
 *.log
+~$*.docx
+
+# 本地环境与密钥
+.env
+.env.*
 
 # 设计工作台的本地参考截图（原型不引用，仅本地比对用）
 design/admin/refs/
@@ -28,14 +33,8 @@ backend/uploads/
 # Apifox CLI local branch cache
 .apifox/
 
+# 演示录屏等本地大文件
+display/
+
 # 性能测试运行产物
-docs/perf/results/*.jtl
-docs/perf/results/jmeter-html/
-docs/perf/results/jmeter-coverage-html/
-docs/perf/results/readonly-*.json
-docs/perf/results/sessions/
-docs/perf/results/stress/*.jtl
-docs/perf/results/stress/html-*/
-docs/perf/results/write/
-docs/perf/results/soak/
-docs/perf/results/split/
+docs/perf/results/

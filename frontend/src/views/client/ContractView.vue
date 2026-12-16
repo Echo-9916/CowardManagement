@@ -255,6 +255,13 @@ async function load() {
       const project = data.data
       const record = window.localStorage.getItem(`crowd:signed:${projectId}`)
       const stored = record ? JSON.parse(record) : null
+      const ownedStored =
+        stored &&
+        user.value &&
+        stored.investorEmail &&
+        stored.investorEmail === user.value.email
+          ? stored
+          : null
 
       Object.assign(view, {
         projectId: project.projectId,
@@ -266,16 +273,16 @@ async function load() {
         targetAmount: project.targetAmount,
         limitAmount: project.limitAmount,
         projectCreateTime: project.projectCreateTime,
-        contractNo: stored?.contractNo || provisionalContractNo(),
-        signTime: stored?.signTime || stored?.timeText || '',
-        amount: stored?.amount || 0,
-        amountUpper: stored?.amount ? toChineseAmount(stored.amount) : '',
+        contractNo: ownedStored?.contractNo || provisionalContractNo(),
+        signTime: ownedStored?.signTime || ownedStored?.timeText || '',
+        amount: ownedStored?.amount || 0,
+        amountUpper: ownedStored?.amount ? toChineseAmount(ownedStored.amount) : '',
       })
 
-      if (stored) {
+      if (ownedStored) {
         signed.value = true
         agree.value = true
-        amount.value = String(stored.amount)
+        amount.value = String(ownedStored.amount)
       } else {
         amount.value = ''
         agree.value = false
@@ -327,6 +334,7 @@ async function sign() {
         contractNo: contract.contractNo,
         amount: Number(contract.supportAmount),
         signTime: contract.signTime,
+        investorEmail: contract.investorEmail,
         dateText: parts?.dateText,
         timeText: parts?.timeText,
         signedAt: new Date().toISOString(),
